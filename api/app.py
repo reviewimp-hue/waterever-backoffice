@@ -15,7 +15,7 @@ load_dotenv()
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("FLASK_SECRET_KEY", "dev")
-CORS(app)
+CORS(app, origins=["http://localhost:3000"])
 
 # --- Blueprints ---
 from routes.leads import leads_bp

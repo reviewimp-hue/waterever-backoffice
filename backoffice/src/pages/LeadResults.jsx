@@ -1,115 +1,133 @@
 import { useState } from "react";
 import { Star, Import, Download } from "lucide-react";
-import Badge from "../components/ui/Badge";
 
-// Demo data — replaced by API when connected
-export const DEMO_LEADS = [
-  {
-    id: "1",
-    name: "Studio Move Pilates",
-    category: "Pilates Studio",
-    address: "R. Oscar Freire, 123 — Jardins, SP",
-    phone: "(11) 99999-0001",
-    rating: 4.8,
-    cnpj: "12.345.678/0001-99",
-    enrichment_status: "full",
-  },
-  {
-    id: "2",
-    name: "Café Origem",
-    category: "Café Premium",
-    address: "Av. Paulista, 900 — Bela Vista, SP",
-    phone: null,
-    rating: 4.5,
-    cnpj: null,
-    enrichment_status: "partial",
-  },
-  {
-    id: "3",
-    name: "YogaLab SP",
-    category: "Yoga Studio",
-    address: "R. Haddock Lobo, 55 — Cerqueira César, SP",
-    phone: "(11) 99999-0003",
-    rating: 4.2,
-    cnpj: "98.765.432/0001-11",
-    enrichment_status: "full",
-  },
-  {
-    id: "4",
-    name: "Wellness Club Itaim",
-    category: "Wellness Space",
-    address: "Av. Brigadeiro Faria Lima, 2232 — Itaim, SP",
-    phone: "(11) 98765-4321",
-    rating: 4.6,
-    cnpj: null,
-    enrichment_status: "none",
-  },
-  {
-    id: "5",
-    name: "Empório Natural",
-    category: "Natural Store",
-    address: "R. Augusta, 450 — Consolação, SP",
-    phone: "(11) 91234-5678",
-    rating: 4.4,
-    cnpj: "45.678.901/0001-22",
-    enrichment_status: "partial",
-  },
-  {
-    id: "6",
-    name: "Forma Pilates Studio",
-    category: "Pilates Studio",
-    address: "R. Teodoro Sampaio, 850 — Pinheiros, SP",
-    phone: "(11) 97654-3210",
-    rating: 4.9,
-    cnpj: "77.654.321/0001-33",
-    enrichment_status: "full",
-  },
-];
+// ─── Enrichment badge ─────────────────────────────────────────────────────────
 
-const ENRICHMENT_LABEL = { full: "Enriquecido", partial: "Parcial", none: "Não encontrado" };
+const ENRICHMENT = {
+  full:    { label: "Enriquecido",   bg: "#F5EDD6", color: "#8A6820" },
+  partial: { label: "Parcial",       bg: "#F5F0E8", color: "#6B6868" },
+  none:    { label: "Não encontrado",bg: "#F0EDE8", color: "#B0ADA8" },
+};
+
+function EnrichmentBadge({ status }) {
+  const cfg = ENRICHMENT[status] ?? ENRICHMENT.none;
+  return (
+    <span
+      style={{
+        display: "inline-block",
+        background: cfg.bg,
+        color: cfg.color,
+        fontFamily: "DM Sans, sans-serif",
+        fontSize: 11,
+        fontWeight: 500,
+        letterSpacing: "0.04em",
+        padding: "3px 9px",
+        borderRadius: 999,
+      }}
+    >
+      {cfg.label}
+    </span>
+  );
+}
+
+// ─── Star rating ──────────────────────────────────────────────────────────────
 
 function StarRating({ value }) {
-  const full = Math.floor(value);
+  const num = parseFloat(value) || 0;
+  const full = Math.floor(num);
   return (
     <span className="inline-flex items-center gap-0.5">
       {[1, 2, 3, 4, 5].map((i) => (
         <Star
           key={i}
           size={12}
-          className={i <= full ? "text-we-gold" : "text-we-light-gray"}
           fill={i <= full ? "#C9A84C" : "none"}
+          style={{ color: i <= full ? "#C9A84C" : "#D0C5B2" }}
         />
       ))}
-      <span className="font-mono text-xs text-we-charcoal ml-1">{value.toFixed(1)}</span>
+      <span className="font-mono text-xs text-we-charcoal ml-1">{num.toFixed(1)}</span>
     </span>
   );
 }
 
+// ─── Empty state ──────────────────────────────────────────────────────────────
+
+function EmptyState() {
+  return (
+    <div
+      className="bg-we-pure-white rounded-md flex flex-col items-center justify-center py-16"
+      style={{ border: "1px solid #E8E5E0" }}
+    >
+      <p style={{ fontFamily: "DM Sans, sans-serif", fontSize: 14, color: "#B0ADA8" }}>
+        Nenhum lead encontrado com os parâmetros informados.
+      </p>
+      <p style={{ fontFamily: "DM Sans, sans-serif", fontSize: 12, color: "#D0C5B2", marginTop: 4 }}>
+        Tente ampliar o raio, reduzir o rating mínimo ou adicionar mais categorias.
+      </p>
+    </div>
+  );
+}
+
+// ─── Main component ───────────────────────────────────────────────────────────
+
 /**
- * LeadResults — embeddable table.
- * Props: leads (array), onImport (fn called with selected IDs)
+ * LeadResults — displays real API leads in a selectable table.
+ * Props:
+ *   leads    — array of lead objects from /api/leads/generate
+ *   onImport — optional callback called with selected lead objects after import
  */
-export default function LeadResults({ leads = DEMO_LEADS, onImport }) {
-  const [checked, setChecked] = useState(new Set());
+export default function LeadResults({ leads = [], onImport }) {
+  const [checked, setChecked]     = useState(new Set());
+  const [importing, setImporting] = useState(false);
 
-  const toggleAll = (e) => {
-    setChecked(e.target.checked ? new Set(leads.map((l) => l.id)) : new Set());
-  };
+  const toggleAll = (e) =>
+    setChecked(e.target.checked ? new Set(leads.map((l) => l.place_id)) : new Set());
 
-  const toggleOne = (id) => {
+  const toggleOne = (pid) => {
     const next = new Set(checked);
-    next.has(id) ? next.delete(id) : next.add(id);
+    next.has(pid) ? next.delete(pid) : next.add(pid);
     setChecked(next);
   };
 
-  const handleImport = () => {
-    const selected = leads.filter((l) => checked.has(l.id));
-    onImport?.(selected);
+  const handleImport = async (placeIds) => {
+    setImporting(true);
+    try {
+      const resp = await fetch("http://localhost:5000/api/leads/import", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ place_ids: placeIds }),
+      });
+      const data = await resp.json();
+      if (data.status === "ok") {
+        onImport?.(leads.filter((l) => placeIds.includes(l.place_id)));
+        setChecked(new Set());
+      }
+    } catch {
+      // silently ignore — user sees no state change, can retry
+    } finally {
+      setImporting(false);
+    }
   };
+
+  const handleExportCSV = async () => {
+    const resp = await fetch("http://localhost:5000/api/leads/export");
+    const blob = await resp.blob();
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement("a");
+    a.href     = url;
+    a.download = "leads.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  if (leads.length === 0) return <EmptyState />;
+
+  const selectedIds = [...checked];
+  const allChecked  = checked.size === leads.length && leads.length > 0;
 
   return (
     <div className="space-y-4">
-      {/* Results header */}
+      {/* ── Header bar ── */}
       <div className="flex items-center justify-between">
         <p className="font-sans text-sm text-we-gray">
           <span className="font-medium text-we-black">{leads.length}</span> leads encontrados
@@ -120,6 +138,7 @@ export default function LeadResults({ leads = DEMO_LEADS, onImport }) {
 
         <div className="flex gap-2">
           <button
+            onClick={handleExportCSV}
             className="inline-flex items-center gap-1.5 font-sans text-xs tracking-widest uppercase text-we-charcoal px-3 h-8 rounded hover:bg-we-warm-white transition-colors"
             style={{ border: "1px solid #D0C5B2" }}
           >
@@ -128,18 +147,25 @@ export default function LeadResults({ leads = DEMO_LEADS, onImport }) {
 
           {checked.size > 0 && (
             <button
-              onClick={handleImport}
-              className="inline-flex items-center gap-2 font-sans text-xs tracking-widest uppercase bg-we-gold text-we-black px-4 h-8 rounded transition-colors hover:bg-we-charcoal hover:text-we-soft-white"
+              onClick={() => handleImport(selectedIds)}
+              disabled={importing}
+              className="inline-flex items-center gap-2 font-sans text-xs tracking-widest uppercase px-4 h-8 rounded transition-colors"
+              style={{
+                background: importing ? "#D0C5B2" : "#111110",
+                color: "#FFFFFF",
+                border: "none",
+                cursor: importing ? "not-allowed" : "pointer",
+              }}
             >
               <Import size={13} />
-              Importar {checked.size} para CRM
+              {importing ? "Importando…" : `Importar ${checked.size} para CRM`}
             </button>
           )}
         </div>
       </div>
 
-      {/* Table */}
-      <div className="bg-we-pure-white rounded-md overflow-hidden" style={{ border: "1px solid #E8E5E0" }}>
+      {/* ── Table ── */}
+      <div className="bg-we-pure-white rounded-md overflow-x-auto" style={{ border: "1px solid #E8E5E0" }}>
         <table className="w-full">
           <thead>
             <tr className="bg-we-soft-white">
@@ -148,13 +174,13 @@ export default function LeadResults({ leads = DEMO_LEADS, onImport }) {
                   type="checkbox"
                   className="accent-we-gold"
                   onChange={toggleAll}
-                  checked={checked.size === leads.length && leads.length > 0}
+                  checked={allChecked}
                 />
               </th>
-              {["Empresa", "Categoria", "Endereço", "Telefone", "Rating", "CNPJ", ""].map((h) => (
+              {["Empresa", "Categoria", "Cidade / Estado", "Telefone", "Rating", "Enriquecimento", ""].map((h) => (
                 <th
                   key={h}
-                  className="px-4 py-3 text-left font-sans text-2xs uppercase tracking-widest text-we-mid-gray font-medium"
+                  className="px-4 py-3 text-left font-sans text-2xs uppercase tracking-widest text-we-mid-gray font-medium whitespace-nowrap"
                 >
                   {h}
                 </th>
@@ -162,61 +188,85 @@ export default function LeadResults({ leads = DEMO_LEADS, onImport }) {
             </tr>
           </thead>
           <tbody>
-            {leads.map((lead) => (
-              <tr
-                key={lead.id}
-                onClick={() => toggleOne(lead.id)}
-                className="cursor-pointer transition-colors"
-                style={{
-                  borderTop: "1px solid #E8E5E0",
-                  background: checked.has(lead.id) ? "#F5EDD6" : undefined,
-                }}
-                onMouseEnter={(e) => {
-                  if (!checked.has(lead.id)) e.currentTarget.style.background = "#F8F6F3";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = checked.has(lead.id) ? "#F5EDD6" : "";
-                }}
-              >
-                <td className="px-4 py-4" onClick={(e) => e.stopPropagation()}>
-                  <input
-                    type="checkbox"
-                    className="accent-we-gold"
-                    checked={checked.has(lead.id)}
-                    onChange={() => toggleOne(lead.id)}
-                  />
-                </td>
-                <td className="px-4 py-4 font-sans text-sm font-medium text-we-black whitespace-nowrap">
-                  {lead.name}
-                </td>
-                <td className="px-4 py-4 font-sans text-xs text-we-mid-gray whitespace-nowrap">
-                  {lead.category}
-                </td>
-                <td className="px-4 py-4 font-sans text-xs text-we-gray max-w-48 truncate">
-                  {lead.address}
-                </td>
-                <td className="px-4 py-4 font-mono text-xs text-we-gray whitespace-nowrap">
-                  {lead.phone ?? <span className="text-we-mid-gray">—</span>}
-                </td>
-                <td className="px-4 py-4">
-                  <StarRating value={lead.rating} />
-                </td>
-                <td className="px-4 py-4">
-                  <Badge
-                    status={lead.enrichment_status}
-                    label={ENRICHMENT_LABEL[lead.enrichment_status]}
-                  />
-                </td>
-                <td className="px-4 py-4 text-right">
-                  <button
-                    onClick={(e) => { e.stopPropagation(); onImport?.([lead]); }}
-                    className="font-sans text-2xs uppercase tracking-widest text-we-gold hover:text-we-charcoal transition-colors whitespace-nowrap"
-                  >
-                    Importar →
-                  </button>
-                </td>
-              </tr>
-            ))}
+            {leads.map((lead) => {
+              const pid      = lead.place_id;
+              const isChecked = checked.has(pid);
+              return (
+                <tr
+                  key={pid || lead.id}
+                  onClick={() => toggleOne(pid)}
+                  className="cursor-pointer transition-colors"
+                  style={{
+                    borderTop: "1px solid #E8E5E0",
+                    background: isChecked ? "#F5EDD6" : undefined,
+                  }}
+                  onMouseEnter={(e) => {
+                    if (!isChecked) e.currentTarget.style.background = "#F8F6F3";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.background = isChecked ? "#F5EDD6" : "";
+                  }}
+                >
+                  {/* Checkbox */}
+                  <td className="px-4 py-4" onClick={(e) => e.stopPropagation()}>
+                    <input
+                      type="checkbox"
+                      className="accent-we-gold"
+                      checked={isChecked}
+                      onChange={() => toggleOne(pid)}
+                    />
+                  </td>
+
+                  {/* Name */}
+                  <td className="px-4 py-4 font-sans text-sm font-medium text-we-black whitespace-nowrap">
+                    {lead.name}
+                  </td>
+
+                  {/* Category */}
+                  <td className="px-4 py-4 font-sans text-xs text-we-mid-gray whitespace-nowrap">
+                    {lead.category || "—"}
+                  </td>
+
+                  {/* City / State */}
+                  <td className="px-4 py-4 font-sans text-xs text-we-gray whitespace-nowrap">
+                    {[lead.city, lead.state].filter(Boolean).join(", ") || lead.address || "—"}
+                  </td>
+
+                  {/* Phone */}
+                  <td className="px-4 py-4 font-mono text-xs text-we-gray whitespace-nowrap">
+                    {lead.phone
+                      ? lead.phone
+                      : <span className="text-we-mid-gray">—</span>
+                    }
+                  </td>
+
+                  {/* Rating */}
+                  <td className="px-4 py-4">
+                    {lead.google_rating
+                      ? <StarRating value={lead.google_rating} />
+                      : <span className="text-we-mid-gray text-xs">—</span>
+                    }
+                  </td>
+
+                  {/* Enrichment badge */}
+                  <td className="px-4 py-4">
+                    <EnrichmentBadge status={lead.enrichment_status} />
+                  </td>
+
+                  {/* Row action */}
+                  <td className="px-4 py-4 text-right">
+                    <button
+                      onClick={(e) => { e.stopPropagation(); handleImport([pid]); }}
+                      disabled={importing}
+                      className="font-sans text-2xs uppercase tracking-widest text-we-gold hover:text-we-charcoal transition-colors whitespace-nowrap"
+                      style={{ background: "none", border: "none", cursor: "pointer" }}
+                    >
+                      Importar →
+                    </button>
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>

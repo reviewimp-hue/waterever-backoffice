@@ -1,24 +1,34 @@
-import { useState } from "react";
-import { Search, Star } from "lucide-react";
-import LeadResults, { DEMO_LEADS } from "./LeadResults";
+import { useState, useRef } from "react";
+import { Search, Star, X, ChevronDown } from "lucide-react";
+import LeadResults from "./LeadResults";
 
-const BR_STATES = ["AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG","PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO"];
+// ─── Constants ───────────────────────────────────────────────────────────────
+
+const COUNTRIES = [
+  { code: "BR", label: "Brasil 🇧🇷" },
+  { code: "PT", label: "Portugal 🇵🇹" },
+  { code: "US", label: "USA 🇺🇸" },
+];
+
+const BR_STATES = ["SP","RJ","MG","RS","PR","SC","BA","GO","DF","PE","CE","AM","PA"];
 
 const CATEGORIES = [
+  "Academia",
   "Pilates Studio",
   "Yoga Studio",
   "Café Premium",
   "Natural Store",
   "Wellness Space",
   "Spa",
-  "Academia Premium",
+  "Hotel",
+  "Resort",
 ];
 
-// Shared input style — 44px, 8px radius, 1px #D0C5B2, DM Sans 14px
-const inputStyle = {
+// ─── Style tokens ─────────────────────────────────────────────────────────────
+
+const inputBase = {
   height: 44,
   borderRadius: 8,
-  border: "1px solid #D0C5B2",
   fontFamily: "DM Sans, sans-serif",
   fontSize: 14,
   color: "#3A3838",
@@ -28,6 +38,7 @@ const inputStyle = {
   paddingRight: 14,
   outline: "none",
   transition: "border 150ms",
+  boxSizing: "border-box",
 };
 
 const labelStyle = {
@@ -41,109 +52,278 @@ const labelStyle = {
   marginBottom: 6,
 };
 
-function GoldFocusInput(props) {
+// ─── Micro-components ─────────────────────────────────────────────────────────
+
+/** Single-select dropdown with gold focus */
+function GoldSelect({ value, onChange, children }) {
   const [focused, setFocused] = useState(false);
   return (
-    <input
-      {...props}
-      style={{
-        ...inputStyle,
-        border: focused ? "1.5px solid #C9A84C" : "1px solid #D0C5B2",
-      }}
-      onFocus={() => setFocused(true)}
-      onBlur={() => setFocused(false)}
-    />
+    <div className="relative">
+      <select
+        value={value}
+        onChange={onChange}
+        style={{
+          ...inputBase,
+          border: focused ? "1.5px solid #C9A84C" : "1px solid #D0C5B2",
+          appearance: "none",
+          cursor: "pointer",
+          paddingRight: 36,
+        }}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
+      >
+        {children}
+      </select>
+      <ChevronDown size={13} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-we-mid-gray" />
+    </div>
   );
 }
 
-function GoldFocusSelect({ children, ...props }) {
-  const [focused, setFocused] = useState(false);
+/** Multi-select state dropdown with checkboxes */
+function StateMultiSelect({ selected, onChange }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+
+  const toggle = (s) => {
+    onChange(selected.includes(s) ? selected.filter((x) => x !== s) : [...selected, s]);
+  };
+  const clearAll = (e) => { e.stopPropagation(); onChange([]); };
+
   return (
-    <select
-      {...props}
-      style={{
-        ...inputStyle,
-        border: focused ? "1.5px solid #C9A84C" : "1px solid #D0C5B2",
-        appearance: "none",
-        cursor: "pointer",
-        paddingRight: 36,
-      }}
-      onFocus={() => setFocused(true)}
-      onBlur={() => setFocused(false)}
-    >
-      {children}
-    </select>
+    <div className="relative" ref={ref}>
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        style={{
+          ...inputBase,
+          border: open ? "1.5px solid #C9A84C" : "1px solid #D0C5B2",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          cursor: "pointer",
+          paddingRight: 12,
+        }}
+      >
+        <span style={{ color: selected.length ? "#3A3838" : "#B0ADA8" }}>
+          {selected.length === 0
+            ? "Selecione estados…"
+            : `${selected.length} estado${selected.length > 1 ? "s" : ""} selecionado${selected.length > 1 ? "s" : ""}`}
+        </span>
+        <span className="flex items-center gap-1">
+          {selected.length > 0 && (
+            <span
+              onClick={clearAll}
+              style={{ fontSize: 11, color: "#B0ADA8", cursor: "pointer", lineHeight: 1 }}
+            >
+              <X size={12} />
+            </span>
+          )}
+          <ChevronDown size={13} className="text-we-mid-gray" />
+        </span>
+      </button>
+
+      {open && (
+        <div
+          className="absolute z-50 w-full bg-white rounded-md mt-1 shadow-md overflow-auto"
+          style={{ border: "1px solid #D0C5B2", maxHeight: 220 }}
+        >
+          {BR_STATES.map((s) => (
+            <label
+              key={s}
+              className="flex items-center gap-3 px-4 py-2.5 cursor-pointer hover:bg-[#F8F6F3]"
+              style={{ fontFamily: "DM Sans, sans-serif", fontSize: 13, color: "#3A3838" }}
+            >
+              <input
+                type="checkbox"
+                className="accent-we-gold"
+                checked={selected.includes(s)}
+                onChange={() => toggle(s)}
+              />
+              {s}
+            </label>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
+
+/** City tag input — type + Enter or comma to add */
+function CityTagInput({ cities, onChange }) {
+  const [draft, setDraft] = useState("");
+
+  const addCity = (raw) => {
+    const trimmed = raw.trim();
+    if (trimmed && !cities.includes(trimmed)) {
+      onChange([...cities, trimmed]);
+    }
+    setDraft("");
+  };
+
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter" || e.key === ",") {
+      e.preventDefault();
+      addCity(draft);
+    } else if (e.key === "Backspace" && draft === "" && cities.length > 0) {
+      onChange(cities.slice(0, -1));
+    }
+  };
+
+  const removeCity = (city) => onChange(cities.filter((c) => c !== city));
+
+  return (
+    <div
+      style={{
+        minHeight: 44,
+        borderRadius: 8,
+        border: "1px solid #D0C5B2",
+        background: "#FFFFFF",
+        display: "flex",
+        flexWrap: "wrap",
+        alignItems: "center",
+        gap: 6,
+        padding: "6px 10px",
+        cursor: "text",
+        transition: "border 150ms",
+        boxSizing: "border-box",
+      }}
+      onClick={(e) => e.currentTarget.querySelector("input")?.focus()}
+    >
+      {cities.map((city) => (
+        <span
+          key={city}
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 5,
+            background: "#F5EDD6",
+            color: "#8A6820",
+            fontFamily: "DM Sans, sans-serif",
+            fontSize: 12,
+            fontWeight: 500,
+            padding: "3px 8px 3px 10px",
+            borderRadius: 999,
+          }}
+        >
+          {city}
+          <button type="button" onClick={() => removeCity(city)} style={{ lineHeight: 0, color: "#C9A84C", background: "none", border: "none", cursor: "pointer", padding: 0 }}>
+            <X size={11} />
+          </button>
+        </span>
+      ))}
+      <input
+        type="text"
+        value={draft}
+        onChange={(e) => setDraft(e.target.value)}
+        onKeyDown={handleKeyDown}
+        onBlur={() => { if (draft.trim()) addCity(draft); }}
+        placeholder={cities.length === 0 ? "Digite uma cidade e pressione Enter…" : ""}
+        style={{
+          flex: 1,
+          minWidth: 160,
+          border: "none",
+          outline: "none",
+          background: "transparent",
+          fontFamily: "DM Sans, sans-serif",
+          fontSize: 14,
+          color: "#3A3838",
+        }}
+      />
+    </div>
+  );
+}
+
+// ─── Main component ───────────────────────────────────────────────────────────
 
 export default function LeadGeneration({ onImport }) {
-  const [city, setCity]         = useState("");
-  const [state, setState]       = useState("SP");
-  const [radius, setRadius]     = useState(5);
+  const [country, setCountry]     = useState("BR");
+  const [states, setStates]       = useState([]);
+  const [cities, setCities]       = useState([]);
+  const [radius, setRadius]       = useState(25);
   const [categories, setCategories] = useState([]);
-  const [minRating, setMinRating]   = useState(4.0);
-  const [searched, setSearched] = useState(false);
+  const [minRating, setMinRating] = useState(4.0);
+
   const [loading, setLoading]   = useState(false);
+  const [leads, setLeads]       = useState(null);   // null = not searched yet
+  const [error, setError]       = useState("");
 
-  const toggleCategory = (cat) => {
-    setCategories((prev) =>
-      prev.includes(cat) ? prev.filter((c) => c !== cat) : [...prev, cat]
-    );
-  };
+  const canSearch = cities.length > 0 && categories.length > 0 && !loading;
 
-  const handleSearch = () => {
-    if (!city.trim()) return;
+  const toggleCategory = (cat) =>
+    setCategories((prev) => prev.includes(cat) ? prev.filter((c) => c !== cat) : [...prev, cat]);
+
+  const handleSearch = async () => {
+    if (!canSearch) return;
     setLoading(true);
-    // Simulate API call — replace with POST /api/leads/generate
-    setTimeout(() => {
-      setLoading(false);
-      setSearched(true);
-    }, 800);
-  };
+    setError("");
+    setLeads(null);
 
-  const filteredLeads = DEMO_LEADS.filter(
-    (l) =>
-      (categories.length === 0 || categories.includes(l.category)) &&
-      l.rating >= minRating
-  );
+    try {
+      const resp = await fetch("http://localhost:5000/api/leads/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          countries: [country],
+          states,
+          cities,
+          radius_km: radius,
+          categories,
+          min_rating: minRating,
+        }),
+      });
+
+      const data = await resp.json();
+
+      if (!resp.ok || data.status === "error") {
+        setError(data.message || "Erro ao buscar leads. Verifique a API.");
+      } else {
+        setLeads(data.leads || []);
+      }
+    } catch (e) {
+      setError("Não foi possível conectar ao servidor. Verifique se a API está rodando.");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className="space-y-8">
-      {/* Search form */}
+      {/* ── Search form ── */}
       <div className="bg-we-pure-white rounded-md p-8 max-w-2xl" style={{ border: "1px solid #E8E5E0" }}>
         <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray mb-6">
           Parâmetros de busca
         </p>
 
         <div className="grid grid-cols-2 gap-5">
-          {/* City */}
-          <div className="col-span-1">
-            <label style={labelStyle}>Cidade</label>
-            <GoldFocusInput
-              type="text"
-              placeholder="São Paulo"
-              value={city}
-              onChange={(e) => setCity(e.target.value)}
-            />
+
+          {/* Country */}
+          <div className="col-span-2">
+            <label style={labelStyle}>País</label>
+            <GoldSelect value={country} onChange={(e) => setCountry(e.target.value)}>
+              {COUNTRIES.map((c) => (
+                <option key={c.code} value={c.code}>{c.label}</option>
+              ))}
+            </GoldSelect>
           </div>
 
-          {/* State */}
-          <div className="col-span-1 relative">
-            <label style={labelStyle}>Estado</label>
-            <div className="relative">
-              <GoldFocusSelect value={state} onChange={(e) => setState(e.target.value)}>
-                {BR_STATES.map((s) => (
-                  <option key={s} value={s}>{s}</option>
-                ))}
-              </GoldFocusSelect>
-              {/* Chevron */}
-              <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-we-mid-gray" style={{ fontSize: 10 }}>
-                ▾
-              </span>
-            </div>
+          {/* States multi-select */}
+          <div className="col-span-2">
+            <label style={labelStyle}>Estados</label>
+            <StateMultiSelect selected={states} onChange={setStates} />
           </div>
 
-          {/* Radius slider — full width */}
+          {/* Cities tag input */}
+          <div className="col-span-2">
+            <label style={labelStyle}>Cidades</label>
+            <CityTagInput cities={cities} onChange={setCities} />
+            {cities.length === 0 && (
+              <p style={{ fontFamily: "DM Sans", fontSize: 11, color: "#B0ADA8", marginTop: 4 }}>
+                Adicione ao menos uma cidade para buscar.
+              </p>
+            )}
+          </div>
+
+          {/* Radius slider */}
           <div className="col-span-2">
             <label style={labelStyle}>
               Raio de busca —{" "}
@@ -154,17 +334,17 @@ export default function LeadGeneration({ onImport }) {
               <input
                 type="range"
                 min={1}
-                max={50}
+                max={100}
                 value={radius}
                 onChange={(e) => setRadius(Number(e.target.value))}
                 className="flex-1 accent-we-gold"
                 style={{ height: 4, cursor: "pointer" }}
               />
-              <span className="font-mono text-xs text-we-mid-gray">50km</span>
+              <span className="font-mono text-xs text-we-mid-gray">100km</span>
             </div>
           </div>
 
-          {/* Category multi-select pills */}
+          {/* Category pills */}
           <div className="col-span-2">
             <label style={labelStyle}>Categoria (múltipla seleção)</label>
             <div className="flex flex-wrap gap-2 mt-1">
@@ -183,8 +363,8 @@ export default function LeadGeneration({ onImport }) {
                       padding: "6px 14px",
                       borderRadius: 999,
                       border: active ? "1px solid #C9A84C" : "1px solid #D0C5B2",
-                      background: active ? "#F5EDD6" : "#FFFFFF",
-                      color: active ? "#8A6820" : "#6B6868",
+                      background: active ? "#C9A84C" : "#FFFFFF",
+                      color: active ? "#FFFFFF" : "#6B6868",
                       cursor: "pointer",
                       transition: "all 150ms",
                     }}
@@ -194,9 +374,14 @@ export default function LeadGeneration({ onImport }) {
                 );
               })}
             </div>
+            {categories.length === 0 && (
+              <p style={{ fontFamily: "DM Sans", fontSize: 11, color: "#B0ADA8", marginTop: 4 }}>
+                Selecione ao menos uma categoria.
+              </p>
+            )}
           </div>
 
-          {/* Min Rating star selector */}
+          {/* Min Rating */}
           <div className="col-span-2">
             <label style={labelStyle}>Rating mínimo Google</label>
             <div className="flex items-center gap-3 mt-1">
@@ -220,7 +405,7 @@ export default function LeadGeneration({ onImport }) {
                   <Star
                     size={13}
                     fill={minRating === r ? "#C9A84C" : "none"}
-                    className={minRating === r ? "text-we-gold" : "text-we-mid-gray"}
+                    style={{ color: minRating === r ? "#C9A84C" : "#B0ADA8" }}
                   />
                   <span
                     style={{
@@ -241,21 +426,21 @@ export default function LeadGeneration({ onImport }) {
         {/* Search button */}
         <button
           onClick={handleSearch}
-          disabled={!city.trim() || loading}
+          disabled={!canSearch}
           style={{
             marginTop: 28,
             width: "100%",
             height: 44,
             borderRadius: 8,
-            background: city.trim() ? "#C9A84C" : "#E8E5E0",
-            color: city.trim() ? "#111110" : "#B0ADA8",
+            background: canSearch ? "#111110" : "#E8E5E0",
+            color: canSearch ? "#FFFFFF" : "#B0ADA8",
             fontFamily: "DM Sans, sans-serif",
             fontSize: 13,
             fontWeight: 500,
-            letterSpacing: "0.1em",
+            letterSpacing: "0.12em",
             textTransform: "uppercase",
             border: "none",
-            cursor: city.trim() ? "pointer" : "not-allowed",
+            cursor: canSearch ? "pointer" : "not-allowed",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -264,7 +449,20 @@ export default function LeadGeneration({ onImport }) {
           }}
         >
           {loading ? (
-            <span style={{ opacity: 0.6 }}>Buscando…</span>
+            <>
+              <span
+                style={{
+                  width: 14,
+                  height: 14,
+                  borderRadius: "50%",
+                  border: "2px solid rgba(255,255,255,0.3)",
+                  borderTopColor: "#FFFFFF",
+                  animation: "spin 0.7s linear infinite",
+                  display: "inline-block",
+                }}
+              />
+              Buscando…
+            </>
           ) : (
             <>
               <Search size={15} />
@@ -273,24 +471,27 @@ export default function LeadGeneration({ onImport }) {
           )}
         </button>
 
-        {city.trim() === "" && (
-          <p style={{ fontFamily: "DM Sans", fontSize: 12, color: "#B0ADA8", marginTop: 8, textAlign: "center" }}>
-            Digite uma cidade para habilitar a busca
+        {/* Inline error */}
+        {error && (
+          <p style={{ fontFamily: "DM Sans", fontSize: 12, color: "#C0504D", marginTop: 10, textAlign: "center" }}>
+            {error}
           </p>
         )}
       </div>
 
-      {/* Results — appear below form after search */}
-      {searched && (
+      {/* ── Results ── */}
+      {leads !== null && (
         <div className="space-y-3">
           <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray">
-            Resultados — {city}, {state} · {radius}km
-            {categories.length > 0 && ` · ${categories.join(", ")}`}
-            {` · ★ ${minRating.toFixed(1)}+`}
+            Resultados — {cities.join(", ")}
+            {states.length > 0 && ` · ${states.join(", ")}`}
+            {` · ${radius}km · ★ ${minRating.toFixed(1)}+`}
           </p>
-          <LeadResults leads={filteredLeads} onImport={onImport} />
+          <LeadResults leads={leads} onImport={onImport} />
         </div>
       )}
+
+      <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
     </div>
   );
 }
