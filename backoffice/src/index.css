@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base ─────────────────────────────────────────────── */
+@layer base {
+  body {
+    @apply bg-we-soft-white font-sans text-we-black antialiased;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+  }
+
+  h2, h3 {
+    @apply font-sans font-medium tracking-wide;
+  }
+
+  /* Input focus — gold border 1.5px, no ring, no shadow */
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: #C9A84C;
+    border-width: 1.5px;
+    box-shadow: none;
+  }
+}
+
+/* ─── Components ────────────────────────────────────────── */
+@layer components {
+
+  /* Primary button — gold bg, deep-black text, 4px radius */
+  .btn-primary {
+    @apply bg-we-gold text-we-black font-sans font-medium
+           px-6 py-2.5 text-sm tracking-wide
+           border border-we-gold
+           transition-colors duration-150
+           hover:bg-we-charcoal hover:border-we-charcoal hover:text-we-soft-white
+           focus:outline-none;
+    border-radius: 4px;
+  }
+
+  /* Ghost button — deep-black border, no fill */
+  .btn-ghost {
+    @apply bg-transparent text-we-black font-sans font-medium
+           px-5 py-2.5 text-sm tracking-wide
+           border border-we-black
+           transition-colors duration-150
+           hover:bg-we-warm-white
+           focus:outline-none;
+    border-radius: 4px;
+  }
+
+  /* Card — pure-white bg, light-gray border, 8px radius, no shadow */
+  .card {
+    @apply bg-we-pure-white border border-we-light-gray p-6;
+    border-radius: 8px;
+    box-shadow: none;
+  }
+
+  /* Input field — pure-white bg, 44px height, 4px radius */
+  .input {
+    @apply w-full bg-we-pure-white border border-we-light-gray
+           px-4 text-sm font-sans text-we-black
+           placeholder:text-we-mid-gray
+           transition-colors duration-150;
+    height: 44px;
+    border-radius: 4px;
+  }
+
+  /* Select field */
+  .select {
+    @apply input appearance-none cursor-pointer;
+  }
+
+  /* Table */
+  .table-header {
+    @apply text-2xs font-sans font-medium tracking-widest uppercase
+           text-we-gray border-b border-we-light-gray
+           bg-we-soft-white;
+  }
+
+  .table-row {
+    @apply border-b border-we-light-gray last:border-0
+           hover:bg-we-warm-white transition-colors duration-100;
+  }
+}
