@@ -1,4 +1,7 @@
+import { useState } from "react";
 import Badge from "../components/ui/Badge";
+import AgentFeed from "../components/AgentFeed";
+import ApprovalCard from "../components/ApprovalCard";
 import {
   ComposedChart, Bar, Line, XAxis, YAxis, Tooltip, ResponsiveContainer,
   CartesianGrid, PieChart, Pie, Cell, LineChart, BarChart, Legend,
@@ -66,6 +69,87 @@ const EXECUTION_LOG = [
   { task: "Enviar proposta B2B — Café Ritual",   due: "Esta semana",   priority: "medium" },
 ];
 
+// ─── Agent Activity mock data ─────────────────────────────────────────────────
+
+const AGENT_FEED_ITEMS = [
+  {
+    id: "af1",
+    agent_name: "inventory_tracker",
+    department: "Supply Chain",
+    status: "warning",
+    description: "WE-001 below reorder threshold (240 un) — draft PO created for 12,000 units, awaiting approval.",
+    timestamp: "09:14",
+    requires_approval: true,
+    approved: false,
+    output_preview: "Purchase Order — WE-001 Noir Citrus 269ml\nQuantity: 12,000 units\nCopacker: Fábrica Premium SP\nRequested delivery: 12 May 2026\nEstimated cost: R$ 21,600",
+    context: "Stock fell below the 500-unit reorder point. Agent auto-drafted PO based on standard lead time (14 days).",
+  },
+  {
+    id: "af2",
+    agent_name: "content_calendar",
+    department: "Marketing",
+    status: "success",
+    description: "Weekly plan generated — 12 content slots created for Instagram and TikTok.",
+    timestamp: "08:55",
+    requires_approval: false,
+    approved: true,
+  },
+  {
+    id: "af3",
+    agent_name: "email_outreach",
+    department: "Sales",
+    status: "success",
+    description: "3 emails sent to B2B leads — 1 opened, 0 replies so far.",
+    timestamp: "08:30",
+    requires_approval: false,
+    approved: true,
+  },
+  {
+    id: "af4",
+    agent_name: "cogs_tracker",
+    department: "Finance",
+    status: "success",
+    description: "WE-002 Pure Mineral margin: 58.2% — within target range.",
+    timestamp: "08:00",
+    requires_approval: false,
+    approved: true,
+  },
+  {
+    id: "af5",
+    agent_name: "low_stock_alert",
+    department: "Supply Chain",
+    status: "failed",
+    description: "WE-001 critical stock level — 80 units remaining. Alert dispatch failed: no active WhatsApp session.",
+    timestamp: "Yesterday, 23:50",
+    requires_approval: false,
+    approved: false,
+  },
+  {
+    id: "af6",
+    agent_name: "lead_qualifier",
+    department: "Sales",
+    status: "success",
+    description: "5 leads qualified from last prospecting run — 2 flagged as high-value (Spa Harmonia, Wellness Club SP).",
+    timestamp: "Yesterday, 18:02",
+    requires_approval: false,
+    approved: true,
+  },
+  {
+    id: "af7",
+    agent_name: "instagram_caption",
+    department: "Marketing",
+    status: "pending",
+    description: "Caption generated for 'Noir Citrus — rotina matinal' Reels post — awaiting approval before scheduling.",
+    timestamp: "Yesterday, 16:45",
+    requires_approval: true,
+    approved: false,
+    output_preview: "The morning ritual, refined.\n\nNoir Citrus — a touch of protein, a moment of intention.\n269ml of clarity before the day begins.\n\n#WaterEver #HydrationWithIntention #QuietLuxury",
+    context: "Scheduled for 14 Apr 2026 — Instagram Reels. Brand tone: quiet luxury, sensorial, no explicit claims.",
+  },
+];
+
+const PENDING_APPROVALS = AGENT_FEED_ITEMS.filter((i) => i.requires_approval && !i.approved);
+
 // ─── Tooltip customizado ──────────────────────────────────────────────────────
 const ChartTooltip = ({ active, payload, label, prefix = "", suffix = "" }) => {
   if (!active || !payload?.length) return null;
@@ -86,6 +170,15 @@ const GRID_STYLE = { stroke: "#E5E2DD", strokeDasharray: "0" };
 
 // ─── Component ───────────────────────────────────────────────────────────────
 export default function Dashboard() {
+  const [pendingItems, setPendingItems] = useState(PENDING_APPROVALS);
+
+  const handleApprove = (id) => {
+    setPendingItems((prev) => prev.filter((i) => i.id !== id));
+  };
+  const handleReject = (id) => {
+    setPendingItems((prev) => prev.filter((i) => i.id !== id));
+  };
+
   return (
     <div className="space-y-8">
       {/* Page Title */}
@@ -264,6 +357,61 @@ export default function Dashboard() {
           </div>
         </div>
       </div>
+
+      {/* Agent Activity */}
+      <section>
+        <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray mb-5">
+          Agent Activity
+        </p>
+        <div className="grid gap-5" style={{ gridTemplateColumns: "60% 1fr" }}>
+          {/* Feed — last 15 executions */}
+          <div>
+            <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray mb-3">
+              Recent executions
+            </p>
+            <AgentFeed items={AGENT_FEED_ITEMS} maxItems={15} showDepartment />
+          </div>
+
+          {/* Pending approvals */}
+          <div>
+            <div className="flex items-center gap-2 mb-3">
+              <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray">
+                Pending approvals
+              </p>
+              {pendingItems.length > 0 && (
+                <span
+                  className="font-sans font-medium rounded-full"
+                  style={{ fontSize: 10, padding: "1px 8px", background: "#C9A84C", color: "#111110" }}
+                >
+                  {pendingItems.length}
+                </span>
+              )}
+            </div>
+
+            {pendingItems.length === 0 ? (
+              <div
+                className="bg-we-pure-white rounded-md py-12 text-center"
+                style={{ border: "1px solid #E8E5E0" }}
+              >
+                <p className="font-display font-light text-we-mid-gray" style={{ fontSize: 18 }}>
+                  All clear — no pending approvals
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {pendingItems.map((item) => (
+                  <ApprovalCard
+                    key={item.id}
+                    item={item}
+                    onApprove={handleApprove}
+                    onReject={handleReject}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
 
       <p className="font-sans text-2xs text-we-mid-gray tracking-widest uppercase text-right">
         Última sincronização: hoje, 08:00 · Water Ever Backoffice v0.2.0

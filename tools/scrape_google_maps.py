@@ -17,6 +17,9 @@ Usage:
 import os
 import time
 import requests
+from tools.load_config import config
+
+_MAX_RESULTS = config["lead_generation"]["max_results_per_search"]
 
 
 GEOCODE_URL = "https://maps.googleapis.com/maps/api/geocode/json"
@@ -148,5 +151,7 @@ def scrape_google_maps(
                     "contact_missing": phone is None,
                 }
                 all_leads.append(lead)
+                if len(all_leads) >= _MAX_RESULTS:
+                    return all_leads
 
     return all_leads

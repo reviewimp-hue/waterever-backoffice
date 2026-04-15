@@ -14,7 +14,12 @@ from tools.scrape_google_maps import scrape_google_maps
 from tools.fetch_receitaws import fetch_receitaws
 from tools.enrich_lead import enrich_lead
 from tools.save_lead import save_lead, load_leads, update_lead_field, leads_as_csv_string
+from tools.load_config import config, get_b2b_categories
 import time
+
+_lead_gen = config["lead_generation"]
+_DEFAULT_RADIUS_KM = _lead_gen["default_radius_km"]
+_DEFAULT_MIN_RATING = _lead_gen["default_min_rating"]
 
 leads_bp = Blueprint("leads", __name__)
 
@@ -42,9 +47,9 @@ def generate_leads():
     countries   = body.get("countries", ["BR"])
     states      = body.get("states", [])
     cities      = body.get("cities", [])
-    radius_km   = int(body.get("radius_km", 5))
+    radius_km   = int(body.get("radius_km", _DEFAULT_RADIUS_KM))
     categories  = body.get("categories", [])
-    min_rating  = float(body.get("min_rating", 3.5))
+    min_rating  = float(body.get("min_rating", _DEFAULT_MIN_RATING))
 
     if not cities:
         return jsonify({"status": "error", "message": "cities list is required"}), 400

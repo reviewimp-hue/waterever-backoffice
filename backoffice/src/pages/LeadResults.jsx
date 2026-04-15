@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Star, Import, Download } from "lucide-react";
+import { Star, ArrowDownToLine, Download } from "lucide-react";
 
 // ─── Enrichment badge ─────────────────────────────────────────────────────────
 
@@ -92,7 +92,7 @@ export default function LeadResults({ leads = [], onImport }) {
   const handleImport = async (placeIds) => {
     setImporting(true);
     try {
-      const resp = await fetch("http://localhost:5000/api/leads/import", {
+      const resp = await fetch("http://localhost:5002/api/leads/import", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ place_ids: placeIds }),
@@ -110,7 +110,7 @@ export default function LeadResults({ leads = [], onImport }) {
   };
 
   const handleExportCSV = async () => {
-    const resp = await fetch("http://localhost:5000/api/leads/export");
+    const resp = await fetch("http://localhost:5002/api/leads/export");
     const blob = await resp.blob();
     const url  = URL.createObjectURL(blob);
     const a    = document.createElement("a");
@@ -157,7 +157,7 @@ export default function LeadResults({ leads = [], onImport }) {
                 cursor: importing ? "not-allowed" : "pointer",
               }}
             >
-              <Import size={13} />
+              <ArrowDownToLine size={13} />
               {importing ? "Importando…" : `Importar ${checked.size} para CRM`}
             </button>
           )}

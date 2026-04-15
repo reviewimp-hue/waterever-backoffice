@@ -259,7 +259,7 @@ export default function LeadGeneration({ onImport }) {
     setLeads(null);
 
     try {
-      const resp = await fetch("http://localhost:5000/api/leads/generate", {
+      const resp = await fetch("http://localhost:5002/api/leads/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

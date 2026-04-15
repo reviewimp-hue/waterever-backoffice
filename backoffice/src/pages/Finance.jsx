@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { Download } from "lucide-react";
+import AgentLogTable from "../components/AgentLogTable";
 import {
   LineChart, Line, BarChart, Bar, AreaChart, Area,
   XAxis, YAxis, Tooltip, CartesianGrid, ResponsiveContainer,
@@ -77,8 +79,30 @@ const ChartTooltip = ({ active, payload, label, prefix = "", suffix = "" }) => {
 const AXIS_STYLE = { fontFamily: "DM Sans, sans-serif", fontSize: 11, fill: "#B0ADA8" };
 const GRID_STYLE = { stroke: "#E5E2DD", strokeDasharray: "0" };
 
+// ─── Agent Log mock data ──────────────────────────────────────────────────────
+
+const FIN_AGENT_LOGS = [
+  { id: "fi1",  agent: "cogs_tracker",           status: "success", input_summary: "Daily COGS scan — all SKUs",               output_summary: "WE-002 margin 58.2% · WE-001 margin 62.1% · WE-003 margin 55.8%",   duration: "4.1s",  timestamp: "14 Abr 08:00", output_json: { WE001: 0.621, WE002: 0.582, WE003: 0.558 } },
+  { id: "fi2",  agent: "cogs_tracker",           status: "success", input_summary: "Daily COGS scan — all SKUs",               output_summary: "All SKUs within target margin range",                                duration: "3.8s",  timestamp: "13 Abr 08:00" },
+  { id: "fi3",  agent: "revenue_consolidator",   status: "success", input_summary: "Weekly revenue — Apr 7–13",                output_summary: "R$ 54.2k consolidated · B2B 64% · D2C 36%",                         duration: "6.2s",  timestamp: "13 Abr 09:00" },
+  { id: "fi4",  agent: "cogs_tracker",           status: "warning", input_summary: "Daily COGS scan — all SKUs",               output_summary: "WE-003 margin dropped to 54.1% — below 55% floor",                  duration: "4.0s",  timestamp: "12 Abr 08:00" },
+  { id: "fi5",  agent: "cashflow_projection",    status: "success", input_summary: "90-day projection — Apr 14 baseline",      output_summary: "Projected cash R$ 233k at day 90 — positive trajectory",            duration: "7.4s",  timestamp: "14 Abr 07:00" },
+  { id: "fi6",  agent: "pl_report",              status: "success", input_summary: "Q1 2026 P&L consolidation",                output_summary: "EBITDA R$ 182.4k · Margin 42.4% · Report PDF exported",             duration: "12.1s", timestamp: "01 Abr 09:00" },
+  { id: "fi7",  agent: "revenue_consolidator",   status: "success", input_summary: "Weekly revenue — Mar 31–Apr 6",            output_summary: "R$ 51.8k consolidated",                                              duration: "5.9s",  timestamp: "06 Abr 09:00" },
+  { id: "fi8",  agent: "pl_report",              status: "success", input_summary: "Q3 2024 P&L consolidation",                output_summary: "EBITDA R$ 182.4k · Report PDF exported",                            duration: "11.8s", timestamp: "01 Jan 09:00" },
+];
+
+const FIN_AGENT_FILTERS = ["cogs_tracker", "revenue_consolidator", "pl_report", "cashflow_projection"];
+
+const FIN_TABS = [
+  { id: "overview",  label: "Overview" },
+  { id: "agent_log", label: "Agent Log" },
+];
+
 // ─── Component ───────────────────────────────────────────────────────────────
 export default function Finance() {
+  const [activeTab, setActiveTab] = useState("overview");
+
   return (
     <div className="space-y-8">
       {/* Header */}
@@ -97,6 +121,29 @@ export default function Finance() {
           Exportar PDF
         </button>
       </div>
+
+      {/* Tabs */}
+      <div className="flex gap-0" style={{ borderBottom: "1px solid #E8E5E0" }}>
+        {FIN_TABS.map((t) => (
+          <button
+            key={t.id}
+            onClick={() => setActiveTab(t.id)}
+            className={`font-sans text-sm px-6 pb-3 tracking-wide transition-colors ${
+              activeTab === t.id
+                ? "text-we-black border-b-2 border-we-gold"
+                : "text-we-mid-gray hover:text-we-charcoal border-b-2 border-transparent"
+            }`}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+
+      {activeTab === "agent_log" && (
+        <AgentLogTable logs={FIN_AGENT_LOGS} department="finance" agentFilters={FIN_AGENT_FILTERS} />
+      )}
+
+      {activeTab === "overview" && (<>
 
       {/* KPI row */}
       <div className="grid grid-cols-3 gap-4">
@@ -239,6 +286,7 @@ export default function Finance() {
       <p className="font-sans text-2xs text-we-mid-gray tracking-widest uppercase text-right">
         Última atualização: Dez 18, 2024 · Water Ever Finance
       </p>
+      </>)}
     </div>
   );
 }

@@ -22,6 +22,7 @@ psycopg2-binary==2.9.10
 
 # Data
 pandas==2.2.3
+pyyaml==6.0.3
 
 # Google APIs (Gmail + Maps)
 google-auth==2.38.0

@@ -1,0 +1,256 @@
+# ============================================================
+# config/company.yaml — Company configuration
+# ============================================================
+# This file is the single source of truth for all company-specific
+# settings. Agents, tools, and the backoffice read from here.
+# When replicating this system for another company, only this file
+# (and .env) needs to change.
+# ============================================================
+
+# ------------------------------------------------------------
+# 1. COMPANY IDENTITY
+# ------------------------------------------------------------
+company:
+  name: "Water Ever"
+  legal_name: "Water Ever Ltda"
+  cnpj: ""                          # fill before production
+  website: "https://waterever.com.br"
+  backoffice_url: "https://app.waterever.com.br"
+  country: "BR"
+  currency: "BRL"
+  currency_symbol: "R$"
+  language: "pt-BR"
+  timezone: "America/Sao_Paulo"
+
+# ------------------------------------------------------------
+# 2. BRAND
+# ------------------------------------------------------------
+brand:
+  positioning: "quiet luxury"
+  slogan: "Hydration with intention"
+  tone: "calm, elegant, minimalist"
+  category: "functional hydration"
+  not: "sports drink, protein supplement, mass market"
+
+# ------------------------------------------------------------
+# 3. PRODUCTS (SKUs)
+# ------------------------------------------------------------
+products:
+  - id: "WE-001"
+    name: "Noir Citrus"
+    size_ml: 269
+    protein_g: 35
+    price_brl: 18.90
+    cost_brl: 6.50
+    active: true
+
+  - id: "WE-002"
+    name: "Pure Mineral"
+    size_ml: 269
+    protein_g: 35
+    price_brl: 18.90
+    cost_brl: 6.50
+    active: true
+
+  - id: "WE-003"
+    name: "Soft Bergamot"
+    size_ml: 269
+    protein_g: 35
+    price_brl: 18.90
+    cost_brl: 6.50
+    active: true
+
+# ------------------------------------------------------------
+# 4. SALES CHANNELS
+# ------------------------------------------------------------
+channels:
+  - id: "whatsapp"
+    name: "WhatsApp Business"
+    type: "d2c"
+    active: true
+
+  - id: "instagram"
+    name: "Instagram Shop"
+    type: "d2c"
+    active: true
+
+  - id: "tiktok"
+    name: "TikTok Shop"
+    type: "d2c"
+    active: true
+
+  - id: "ecommerce"
+    name: "E-commerce"
+    type: "d2c"
+    active: true
+
+  - id: "b2b"
+    name: "B2B"
+    type: "b2b"
+    active: true
+
+# ------------------------------------------------------------
+# 5. B2B — LEAD GENERATION
+# ------------------------------------------------------------
+lead_generation:
+  default_radius_km: 10
+  default_min_rating: 3.5
+  max_results_per_search: 60
+
+  target_categories:
+    - label: "Pilates Studio"
+      google_maps_query: "pilates studio"
+    - label: "Yoga Studio"
+      google_maps_query: "yoga studio"
+    - label: "Academia"
+      google_maps_query: "academia fitness"
+    - label: "Café Premium"
+      google_maps_query: "café especialidade"
+    - label: "Natural Store"
+      google_maps_query: "loja produtos naturais"
+    - label: "Wellness Space"
+      google_maps_query: "spa wellness"
+    - label: "Hotel"
+      google_maps_query: "hotel boutique"
+    - label: "Resort"
+      google_maps_query: "resort"
+
+  target_states:
+    - "SP"
+    - "RJ"
+    - "MG"
+    - "RS"
+    - "PR"
+    - "SC"
+    - "DF"
+
+# ------------------------------------------------------------
+# 6. SALES MODELS
+# ------------------------------------------------------------
+sales_models:
+  - id: "unit"
+    name: "Unit sale"
+    discount_pct: 0
+
+  - id: "weekly_pack"
+    name: "Weekly pack (7 units)"
+    units: 7
+    discount_pct: 10
+
+  - id: "monthly_subscription"
+    name: "Monthly subscription (30 units)"
+    units: 30
+    discount_pct: 20
+
+# ------------------------------------------------------------
+# 7. INVENTORY THRESHOLDS
+# ------------------------------------------------------------
+inventory:
+  low_stock_threshold_units: 500      # alert when below this
+  critical_stock_threshold_units: 100 # urgent alert
+  reorder_lead_time_days: 14          # typical copacker lead time
+  batch_size_units: 5000              # standard production batch
+
+# ------------------------------------------------------------
+# 8. FINANCE
+# ------------------------------------------------------------
+finance:
+  gross_margin_target_pct: 55         # target gross margin
+  cogs_method: "weighted_average"     # weighted_average | fifo
+  fiscal_year_start_month: 1          # January
+  payment_terms_days: 30              # standard supplier payment terms
+
+# ------------------------------------------------------------
+# 9. MARKETING
+# ------------------------------------------------------------
+marketing:
+  instagram_handle: "@waterever"
+  tiktok_handle: "@waterever"
+  whatsapp_number: ""                 # fill before production
+  posting_frequency:
+    instagram: 4                      # posts per week
+    tiktok: 3
+    whatsapp_broadcast: 1             # campaigns per week
+
+  content_pillars:
+    - "Hydration ritual"
+    - "Quiet luxury lifestyle"
+    - "Urban wellness"
+    - "Self-care intention"
+    - "Functional simplicity"
+
+# ------------------------------------------------------------
+# 10. SUPPLY CHAIN
+# ------------------------------------------------------------
+supply_chain:
+  copacker_name: ""                   # fill before production
+  copacker_lead_time_days: 14
+  packaging_type: "aluminum can 269ml"
+  shelf_life_days: 365
+
+  supplier_types:
+    - "Protein supplier"
+    - "Flavoring supplier"
+    - "Packaging supplier"
+    - "Water source"
+    - "Copacker"
+
+# ------------------------------------------------------------
+# 11. HR
+# ------------------------------------------------------------
+hr:
+  review_cycle: "quarterly"
+  probation_days: 90
+  departments:
+    - "Founders"
+    - "Operations"
+    - "Marketing"
+    - "Sales"
+    - "Finance"
+    - "Supply Chain"
+
+# ------------------------------------------------------------
+# 12. AGENTS — ACTIVE MODULES
+# ------------------------------------------------------------
+# Set to false to disable an agent without deleting it
+agents:
+  finance:
+    cogs_tracker: true
+    revenue_consolidator: true
+    pl_report: true
+    cashflow_projection: true
+
+  sales:
+    lead_generation: true
+    lead_enrichment: true
+    email_outreach: true
+    contact_form_responder: true
+    whatsapp_inbox: true
+    lead_qualifier: true
+    order_tracker: true
+    b2b_prospecting: true
+
+  marketing:
+    instagram_caption: true
+    tiktok_script: true
+    whatsapp_campaign: true
+    content_calendar: true
+    performance_report: true
+
+  supply_chain:
+    supplier_directory: true
+    purchase_order: true
+    supplier_tracker: true
+    production_scheduler: true
+    batch_controller: true
+    copacker_log: true
+    inventory_tracker: true
+    low_stock_alert: true
+    dispatch_log: true
+    expiry_monitor: true
+
+  hr:
+    team_directory: true
+    performance_review: true
+    payroll_summary: true
+    onboarding_checklist: true
