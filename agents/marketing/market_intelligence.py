@@ -60,8 +60,12 @@ def _build_search_queries(
     custom_segment: str,
     custom_countries: list,
     config: dict
-) -> list[str]:
-    """Build Google News search queries from selected segments and countries."""
+) -> tuple[list[str], list[str]]:
+    """
+    Build Google News search queries.
+    Returns (segment_queries, competitor_queries) separately so they can
+    be fetched with different article budgets.
+    """
     segment_keywords = []
     for seg_id in segments:
         seg = next((s for s in config['segments'] if s['id'] == seg_id), None)
@@ -77,13 +81,18 @@ def _build_search_queries(
             country_labels.append(country['label'])
     country_labels.extend(custom_countries or [])
 
-    queries = []
+    segment_queries = []
     for keyword in segment_keywords[:3]:
-        queries.append(keyword)
+        segment_queries.append(keyword)
         if country_labels:
-            queries.append(f"{keyword} {country_labels[0]}")
+            segment_queries.append(f"{keyword} {country_labels[0]}")
+    segment_queries = segment_queries[:6]
 
-    return queries[:6]
+    # One explicit query per competitor (max 5)
+    competitor_names = [c['name'] for c in config.get('competitors', [])]
+    competitor_queries = competitor_names[:5]
+
+    return segment_queries, competitor_queries
 
 
 TIMEFRAME_MAP = {
@@ -219,8 +228,9 @@ def _analyze_with_claude(
 
     articles_text = ""
     for i, a in enumerate(articles[:max_articles]):
+        competitor_flag = " [COMPETITOR SEARCH]" if a.get('_competitor_search') else ""
         articles_text += (
-            f"\nArticle {i+1}:"
+            f"\nArticle {i+1}{competitor_flag}:"
             f"\nTitle: {_safe(a.get('title', ''))}"
             f"\nSource: {_safe(a.get('source', ''))}"
             f"\nURL: {a.get('url', '')}"
@@ -235,6 +245,7 @@ CRITICAL: Return ONLY a single valid JSON object. No markdown, no code fences, n
 
 Analyze these {len(articles[:max_articles])} news articles about {', '.join(segment_labels)} in {', '.join(country_labels)}.
 Known competitors: {', '.join(competitor_names[:6])}
+Note: articles tagged [COMPETITOR SEARCH] were fetched via a direct search for that competitor's name — classify them as category "competitor" and prioritize extracting competitor_activity from them.
 
 For each relevant article, classify and extract insights.
 Return ONLY valid JSON:
@@ -395,14 +406,22 @@ def run(params=None) -> dict:
 
     try:
         # Step 1: Build search queries
-        queries = _build_search_queries(
+        segment_queries, competitor_queries = _build_search_queries(
             segments, countries, custom_segment, custom_countries, config
         )
-        print(f"[market_intelligence] Running {len(queries)} searches via SerpAPI")
+        print(f"[market_intelligence] {len(segment_queries)} segment queries, {len(competitor_queries)} competitor queries")
 
-        # Step 2: Fetch articles from Google News
-        max_per_query = max(1, max_articles // len(queries)) if queries else 1
-        raw_articles = _fetch_news_serpapi(queries, max_per_query=max_per_query, timeframe=timeframe)
+        # Step 2: Fetch articles — segment budget + competitor budget (2 articles each)
+        segment_budget = max(1, max_articles // len(segment_queries)) if segment_queries else 1
+        raw_articles = _fetch_news_serpapi(segment_queries, max_per_query=segment_budget, timeframe=timeframe)
+
+        if competitor_queries:
+            print(f"[market_intelligence] Searching competitors: {competitor_queries}")
+            competitor_articles = _fetch_news_serpapi(competitor_queries, max_per_query=2, timeframe=timeframe)
+            # Tag competitor articles so Claude knows they came from a direct competitor search
+            for a in competitor_articles:
+                a['_competitor_search'] = True
+            raw_articles = raw_articles + competitor_articles
 
         if not raw_articles:
             print(f"[market_intelligence] No articles fetched")

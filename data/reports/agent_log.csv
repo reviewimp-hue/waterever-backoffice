@@ -320,3 +320,6 @@ timestamp,agent,department,status,summary
 2026-04-28T11:55:32.424885+00:00,market_intelligence,marketing,warning,"Market intelligence: 0 articles, 0 trends found."
 2026-04-28T11:57:55.088992+00:00,market_intelligence,marketing,ok,"Market intelligence: 10 articles, 3 trends found."
 2026-04-28T12:00:29.360542+00:00,market_intelligence,marketing,ok,"Market intelligence: 10 articles, 3 trends found."
+2026-04-29T16:44:02.662781+00:00,mi_report,marketing,ok,"MI Report: 5 topics, 5 trends, 6 recommendations."
+2026-04-29T17:30:41.473192+00:00,market_intelligence,marketing,warning,"Market intelligence: 0 articles, 0 trends found."
+2026-04-29T17:34:56.397538+00:00,market_intelligence,marketing,ok,"Market intelligence: 20 articles, 3 trends found."

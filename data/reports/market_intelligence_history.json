@@ -1,5 +1,29 @@
 [
   {
+    "run_at": "2026-04-29T17:34:56.391483+00:00",
+    "segments": [
+      "Protein Water",
+      "Wellness & Hydration",
+      "Functional Beverages"
+    ],
+    "countries": [
+      "Brazil"
+    ],
+    "articles_found": 20,
+    "trends_found": 3
+  },
+  {
+    "run_at": "2026-04-29T17:30:41.467930+00:00",
+    "segments": [
+      "Protein Water"
+    ],
+    "countries": [
+      "Brazil"
+    ],
+    "articles_found": 0,
+    "trends_found": 0
+  },
+  {
     "run_at": "2026-04-28T12:00:29.356343+00:00",
     "segments": [
       "Functional Beverages"
@@ -89,30 +113,6 @@
     "countries": [
       "Brazil",
       "United States"
-    ],
-    "articles_found": 0,
-    "trends_found": 0
-  },
-  {
-    "run_at": "2026-04-28T11:48:53.196810+00:00",
-    "segments": [
-      "Functional Beverages",
-      "Protein Water"
-    ],
-    "countries": [
-      "Brazil"
-    ],
-    "articles_found": 0,
-    "trends_found": 0
-  },
-  {
-    "run_at": "2026-04-28T11:20:44.836419+00:00",
-    "segments": [
-      "Functional Beverages",
-      "Protein Water"
-    ],
-    "countries": [
-      "Brazil"
     ],
     "articles_found": 0,
     "trends_found": 0
