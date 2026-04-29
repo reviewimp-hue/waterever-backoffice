@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import { useParams, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Search, GitBranch, ShoppingCart, Plus, Mail, X, ChevronRight, Download, Send, Loader2 } from "lucide-react";
 import Badge from "../components/ui/Badge";
@@ -1024,7 +1025,8 @@ const TABS = [
 
 export default function SalesCRM() {
   const { t } = useTranslation();
-  const [activeTab, setActiveTab] = useState("leads");
+  const { tab: activeTab = "leads" } = useParams();
+  const navigate = useNavigate();
   const [importedCount, setImportedCount] = useState(0);
 
   const handleImport = (leads) => {
@@ -1047,7 +1049,7 @@ export default function SalesCRM() {
 
       <div className="flex gap-0" style={{ borderBottom: "1px solid #E8E5E0" }}>
         {TABS.map(({ id, key, Icon }) => (
-          <button key={id} onClick={() => setActiveTab(id)}
+          <button key={id} onClick={() => navigate(`/sales/${id}`)}
             className={`inline-flex items-center gap-2 font-sans text-sm px-6 pb-3 tracking-wide transition-colors ${
               activeTab === id ? "text-we-black border-b-2 border-we-gold" : "text-we-mid-gray hover:text-we-charcoal border-b-2 border-transparent"
             }`}

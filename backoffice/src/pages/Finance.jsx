@@ -1,4 +1,5 @@
 import { useState, useCallback, useEffect } from "react";
+import { useParams, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ChevronDown, ChevronUp, Download, Loader2 } from "lucide-react";
 import {
@@ -9,13 +10,14 @@ import {
 // ─── Constants ────────────────────────────────────────────────────────────────
 
 const TABS = [
-  { id: "P&L",          key: "finance.tab_pl" },
-  { id: "COGS",         key: "finance.tab_cogs" },
-  { id: "Revenue",      key: "finance.tab_revenue" },
-  { id: "Cash Flow",    key: "finance.tab_cashflow" },
-  { id: "Fixed Costs",  key: "finance.tab_fixed_costs" },
-  { id: "Projections",  key: "finance.tab_projections" },
+  { id: "P&L",          slug: "pl",           key: "finance.tab_pl" },
+  { id: "COGS",         slug: "cogs",         key: "finance.tab_cogs" },
+  { id: "Revenue",      slug: "revenue",      key: "finance.tab_revenue" },
+  { id: "Cash Flow",    slug: "cash-flow",    key: "finance.tab_cashflow" },
+  { id: "Fixed Costs",  slug: "fixed-costs",  key: "finance.tab_fixed_costs" },
+  { id: "Projections",  slug: "projections",  key: "finance.tab_projections" },
 ];
+const SLUG_TO_ID = Object.fromEntries(TABS.map((t) => [t.slug, t.id]));
 
 const MONTHS = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
 const QUARTERS = ["Q1", "Q2", "Q3", "Q4"];
@@ -2471,7 +2473,9 @@ function FixedCostsTab() {
 
 export default function Finance() {
   const { t } = useTranslation();
-  const [activeTab, setActiveTab] = useState("P&L");
+  const { tab: tabSlug = "pl" } = useParams();
+  const navigate = useNavigate();
+  const activeTab = SLUG_TO_ID[tabSlug] ?? "P&L";
   const [toast, setToast] = useState(null); // { type: "success"|"error", msg: string }
 
   // Agent data state
@@ -2517,7 +2521,7 @@ export default function Finance() {
       const data = await res.json();
       if (data.status === "ok" || data.status === "warning") {
         await fetchAllFinanceData();
-        setActiveTab("P&L");
+        navigate("/finance/pl");
         showToast(data.status === "warning" ? "warning" : "success", "Agents ran successfully — data updated");
       } else {
         showToast("error", data.reason || "Agent run failed");
@@ -2682,8 +2686,8 @@ export default function Finance() {
 
       {/* Sub-navigation */}
       <div style={{ display: "flex", gap: 0, borderBottom: `1px solid ${BORDER}`, marginBottom: 28 }}>
-        {TABS.map(({ id, key }) => (
-          <button key={id} style={tabStyle(id)} onClick={() => setActiveTab(id)}>
+        {TABS.map(({ id, slug, key }) => (
+          <button key={id} style={tabStyle(id)} onClick={() => navigate(`/finance/${slug}`)}>
             {t(key)}
           </button>
         ))}

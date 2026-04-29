@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import { useParams, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { TrendingUp, Plus, X, Bookmark } from "lucide-react";
 
@@ -668,13 +669,14 @@ const FEED_TABS = ["all", "trend", "competitor", "market_data", "consumer_behavi
 
 export default function MarketIntelligence() {
   const { t } = useTranslation();
+  const { tab: viewTab = "articles" } = useParams();
+  const navigate = useNavigate();
   const [config, setConfig] = useState(null);
   const [report, setReport] = useState(null);
   const [history, setHistory] = useState([]);
   const [running, setRunning] = useState(false);
   const [toast, setToast] = useState(null);
   const [activeTab, setActiveTab] = useState("all");
-  const [viewTab, setViewTab] = useState("articles");
   const [miReport, setMiReport] = useState(null);
   const [generatingReport, setGeneratingReport] = useState(false);
 
@@ -729,7 +731,7 @@ export default function MarketIntelligence() {
 
   const generateMiReport = async () => {
     setGeneratingReport(true);
-    setViewTab("report");
+    navigate("/market-intelligence/report");
     try {
       const res = await fetch(`${API}/market-intelligence/generate-report`, { method: "POST" });
       const data = await res.json();
@@ -863,7 +865,7 @@ export default function MarketIntelligence() {
             ].map((tab) => (
               <button
                 key={tab.id}
-                onClick={() => setViewTab(tab.id)}
+                onClick={() => navigate(`/market-intelligence/${tab.id}`)}
                 style={{
                   padding: "8px 16px",
                   fontSize: 12,
