@@ -1,50 +1,21 @@
-/**
- * Badge — quiet luxury status indicator.
- * Black, white, and gold palette only. No bright colors.
- */
-
-const VARIANTS = {
-  // CRM lead statuses
-  new:        { bg: "#F0EDE8", color: "#B0ADA8" },   // Draft
-  contacted:  { bg: "#F8F6F3", color: "#3A3838" },   // In progress
-  replied:    { bg: "#F5F0E8", color: "#6B6868" },   // Warning / Pending
-  qualified:  { bg: "#F5EDD6", color: "#8A6820" },   // Active / OK
-  closed:     { bg: "#111110", color: "#F8F6F3" },   // Closed — deep-black
-
-  // Enrichment statuses
-  full:       { bg: "#F5EDD6", color: "#8A6820" },   // Active / OK
-  partial:    { bg: "#F5F0E8", color: "#6B6868" },   // Warning
-  none:       { bg: "#F0EDE8", color: "#B0ADA8" },   // Draft
-
-  // Generic statuses
-  active:     { bg: "#F5EDD6", color: "#8A6820" },   // Active / OK
-  warning:    { bg: "#F5F0E8", color: "#6B6868" },   // Warning
-  error:      { bg: "#F5F0F0", color: "#8A3030" },   // Error / Critical
-  inactive:   { bg: "#F0EDE8", color: "#B0ADA8" },   // Draft / Inactive
-  unknown:    { bg: "#F0EDE8", color: "#B0ADA8" },   // Draft fallback
+const STATUS_STYLES = {
+  success:   { bg: "#F0F7F0", color: "#3A7A3A" },
+  warning:   { bg: "#F5EDD6", color: "#8A6820" },
+  error:     { bg: "#F5F0F0", color: "#8A3030" },
+  pending:   { bg: "#E8EFF6", color: "#2C5F7A" },
+  active:    { bg: "#F0F7F0", color: "#3A7A3A" },
+  inactive:  { bg: "#F5F0F0", color: "#8A3030" },
+  contacted: { bg: "#E8EFF6", color: "#2C5F7A" },
 };
 
-export default function Badge({ status, label }) {
-  const style = VARIANTS[status] ?? VARIANTS.unknown;
-  const text = label ?? status;
-
+export default function Badge({ status = "pending", label }) {
+  const style = STATUS_STYLES[status] ?? { bg: "#F0EDE8", color: "#6B6867" };
   return (
     <span
-      style={{
-        backgroundColor: style.bg,
-        color: style.color,
-        borderRadius: "4px",
-        padding: "2px 10px",
-        fontSize: "10px",
-        fontWeight: 500,
-        letterSpacing: "0.08em",
-        textTransform: "uppercase",
-        display: "inline-flex",
-        alignItems: "center",
-        fontFamily: "DM Sans, sans-serif",
-      }}
+      className="inline-block font-sans text-2xs uppercase tracking-widest px-2.5 py-1 rounded"
+      style={{ background: style.bg, color: style.color, fontSize: 10, letterSpacing: "0.08em" }}
     >
-      {text}
+      {label ?? status}
     </span>
   );
 }

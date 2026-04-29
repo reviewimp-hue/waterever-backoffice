@@ -1,0 +1,129 @@
+{
+  "run_at": "2026-04-28T08:51:04.178448+00:00",
+  "week_start": "2026-05-04",
+  "week_end": "2026-05-10",
+  "strategy_note": "Leverage Noir Citrus momentum to anchor the week while systematically elevating Soft Bergamot visibility across Friday and Sunday.",
+  "posts": [
+    {
+      "day": "Monday",
+      "date": "2026-05-04",
+      "channel": "instagram",
+      "format": "reels",
+      "sku_focus": "WE-001",
+      "objective": "brand_awareness",
+      "caption_brief": "Dark citrus. Quiet confidence. Start your week with intention.",
+      "hashtags": [
+        "#WaterEver",
+        "#NoirCitrus",
+        "#HydrationWithIntention",
+        "#QuietLuxury",
+        "#LuxuryWater"
+      ],
+      "best_time": "09:00"
+    },
+    {
+      "day": "Tuesday",
+      "date": "2026-05-05",
+      "channel": "tiktok",
+      "format": "reels",
+      "sku_focus": "WE-003",
+      "objective": "engagement",
+      "caption_brief": "Soft Bergamot hits different. Can you guess the mood?",
+      "hashtags": [
+        "#WaterEver",
+        "#SoftBergamot",
+        "#HydrationCheck",
+        "#WaterTok",
+        "#LuxuryLifestyle"
+      ],
+      "best_time": "18:00"
+    },
+    {
+      "day": "Wednesday",
+      "date": "2026-05-06",
+      "channel": "instagram",
+      "format": "feed",
+      "sku_focus": "WE-002",
+      "objective": "conversion",
+      "caption_brief": "Pure Mineral. Nothing added. Nothing taken away. Shop now.",
+      "hashtags": [
+        "#WaterEver",
+        "#PureMineral",
+        "#CleanHydration",
+        "#HydrationWithIntention",
+        "#MineralWater"
+      ],
+      "best_time": "12:00"
+    },
+    {
+      "day": "Thursday",
+      "date": "2026-05-07",
+      "channel": "tiktok",
+      "format": "reels",
+      "sku_focus": "WE-001",
+      "objective": "brand_awareness",
+      "caption_brief": "This is what luxury tastes like. Noir Citrus, 269ml.",
+      "hashtags": [
+        "#WaterEver",
+        "#NoirCitrus",
+        "#QuietLuxury",
+        "#WaterTok",
+        "#LuxuryDrinks"
+      ],
+      "best_time": "19:00"
+    },
+    {
+      "day": "Friday",
+      "date": "2026-05-08",
+      "channel": "instagram",
+      "format": "carousel",
+      "sku_focus": "WE-003",
+      "objective": "engagement",
+      "caption_brief": "5 moments made better by Soft Bergamot. Swipe to feel it.",
+      "hashtags": [
+        "#WaterEver",
+        "#SoftBergamot",
+        "#HydrationWithIntention",
+        "#QuietLuxury",
+        "#BergamotVibes"
+      ],
+      "best_time": "17:00"
+    },
+    {
+      "day": "Saturday",
+      "date": "2026-05-09",
+      "channel": "instagram",
+      "format": "story",
+      "sku_focus": "WE-002",
+      "objective": "retention",
+      "caption_brief": "Your weekend ritual deserves Pure Mineral. Tap to reorder.",
+      "hashtags": [
+        "#WaterEver",
+        "#PureMineral",
+        "#WeekendWellness",
+        "#HydrationWithIntention"
+      ],
+      "best_time": "10:00"
+    },
+    {
+      "day": "Sunday",
+      "date": "2026-05-10",
+      "channel": "tiktok",
+      "format": "reels",
+      "sku_focus": "WE-003",
+      "objective": "brand_awareness",
+      "caption_brief": "Sundays are soft. So is Bergamot. Meet your new ritual.",
+      "hashtags": [
+        "#WaterEver",
+        "#SoftBergamot",
+        "#SundayRitual",
+        "#HydrationWithIntention",
+        "#WaterTok"
+      ],
+      "best_time": "11:00"
+    }
+  ],
+  "total_posts": 7,
+  "status": "ok",
+  "summary": "Content calendar generated: 7 posts for week 2026-05-04."
+}

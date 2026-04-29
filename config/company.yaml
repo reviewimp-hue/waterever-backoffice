@@ -95,7 +95,7 @@ channels:
 lead_generation:
   default_radius_km: 10
   default_min_rating: 3.5
-  max_results_per_search: 60
+  max_results_per_search: 300
 
   target_categories:
     - label: "Pilates Studio"

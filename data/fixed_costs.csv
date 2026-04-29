@@ -1,0 +1,15 @@
+id,category,subcategory,description,amount,valid_from,valid_until,frequency,active,notes,updated_at
+fc01-sal-001,Salaries & Benefits,Founder,Egidio (Founder),0,2026-01,,monthly,true,Founder — currently not drawing salary,2026-04-20T00:00:00-03:00
+fc02-sal-002,Salaries & Benefits,Marketing,Ana Lima (Marketing),6500,2026-01,,monthly,true,,2026-04-20T00:00:00-03:00
+fc03-sal-003,Salaries & Benefits,Sales,Carlos Mendes (Sales fixed),5000,2026-01,,monthly,true,,2026-04-20T00:00:00-03:00
+fc04-sal-004,Salaries & Benefits,Operations,Beatriz Santos (Operations),4500,2026-01,,monthly,true,,2026-04-20T00:00:00-03:00
+fc05-sal-005,Salaries & Benefits,Finance,Marina Costa (Finance),5500,2026-01,,monthly,true,,2026-04-20T00:00:00-03:00
+fc06-sal-006,Salaries & Benefits,Customer Success,Pedro Alves (CS fixed),3800,2026-01,,monthly,true,,2026-04-20T00:00:00-03:00
+fc07-mkt-001,Marketing & Advertising,Digital,Digital marketing & ads,1500,2026-01,,monthly,true,Meta Ads + Google Ads,2026-04-20T00:00:00-03:00
+fc08-log-001,Logistics & Fulfillment,Operations,Logistics & fulfillment fixed,800,2026-01,,monthly,true,Fixed logistics contracts,2026-04-20T00:00:00-03:00
+fc09-tec-001,Technology & Tools,SaaS,Technology & SaaS tools,400,2026-01,2026-02,monthly,false,React stack + APIs + hosting,2026-04-20T00:00:00-03:00
+fc09-tec-002,Technology & Tools,SaaS,Technology & SaaS tools,600,2026-03,,monthly,true,React stack + APIs + hosting — expanded plan,2026-04-21T00:00:00-03:00
+fc10-gna-001,General & Admin,Admin,General & administrative,600,2026-01,,monthly,true,Office + legal + accounting,2026-04-20T00:00:00-03:00
+fc11-ren-001,Rent,Warehouse,Warehouse,2500,2026-01,2026-03,monthly,false,Initial warehouse contract,2026-04-21T00:00:00-03:00
+fc12-ren-002,Rent,Warehouse,Warehouse,3000,2026-04,2026-03,monthly,false,Renewed contract — larger space,2026-04-21T09:16:11.944548+02:00
+563cfd88-8a87-4a30-b790-e3704d7adb6c,Rent,Warehouse,Warehouse,3200.0,2026-04,,monthly,true,reajuste,2026-04-21T09:16:11.944548+02:00

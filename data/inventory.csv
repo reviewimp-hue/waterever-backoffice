@@ -1,0 +1,10 @@
+id,sku_id,batch_id,quantity,quantity_reserved,quantity_available,unit_cost,production_date,expiry_date,status,copacker,location,created_at
+f1a2b3c4-d5e6-4f7a-8b9c-0d1e2f3a4b5c,WE-001,WE-001-B089,2400,0,0,6.10,2026-01-15,2026-07-15,depleted,Fábrica Premium SP,Galpão SP - Zona Sul,2026-01-15T08:00:00-03:00
+f2b3c4d5-e6f7-4a8b-9c0d-1e2f3a4b5c6d,WE-001,WE-001-B091,6000,0,0,6.15,2026-02-20,2026-08-20,depleted,Fábrica Premium SP,Galpão SP - Zona Sul,2026-02-20T08:00:00-03:00
+f3c4d5e6-f7a8-4b9c-0d1e-2f3a4b5c6d7e,WE-001,WE-001-B092,12000,240,8400,6.20,2026-04-12,2026-10-12,active,Fábrica Premium SP,Galpão SP - Zona Sul,2026-04-12T08:00:00-03:00
+f4d5e6f7-a8b9-4c0d-1e2f-3a4b5c6d7e8f,WE-002,WE-002-B088,3000,0,0,5.70,2026-01-10,2026-07-10,depleted,Fábrica Premium SP,Galpão SP - Zona Sul,2026-01-10T08:00:00-03:00
+f5e6f7a8-b9c0-4d1e-2f3a-4b5c6d7e8f9a,WE-002,WE-002-B090,6000,120,3720,5.75,2026-02-18,2026-08-18,active,Fábrica Premium SP,Galpão SP - Zona Sul,2026-02-18T08:00:00-03:00
+f6f7a8b9-c0d1-4e2f-3a4b-5c6d7e8f9a0b,WE-002,WE-002-B093,6000,0,5760,5.80,2026-04-14,2026-10-14,active,Fábrica Premium SP,Galpão SP - Zona Sul,2026-04-14T08:00:00-03:00
+f7a8b9c0-d1e2-4f3a-4b5c-6d7e8f9a0b1c,WE-003,WE-003-B087,2400,0,480,6.40,2025-12-20,2026-06-20,warning,Fábrica Premium SP,Galpão SP - Zona Sul,2025-12-20T08:00:00-03:00
+f8b9c0d1-e2f3-4a4b-5c6d-7e8f9a0b1c2d,WE-003,WE-003-B088,3600,96,2784,6.45,2026-01-25,2026-07-25,active,Fábrica Premium SP,Galpão SP - Zona Sul,2026-01-25T08:00:00-03:00
+f9c0d1e2-f3a4-4b5c-6d7e-8f9a0b1c2d3e,WE-003,WE-003-B090,6000,0,5280,6.50,2026-03-10,2026-09-10,active,Fábrica Premium SP,Galpão SP - Zona Sul,2026-03-10T08:00:00-03:00

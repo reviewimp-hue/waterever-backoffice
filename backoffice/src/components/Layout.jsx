@@ -1,6 +1,8 @@
+import { useTranslation } from "react-i18next";
 import Sidebar from "./Sidebar";
 
 export default function Layout({ children }) {
+  const { t } = useTranslation();
   return (
     <div className="flex min-h-screen bg-we-soft-white">
       <Sidebar />
@@ -15,7 +17,7 @@ export default function Layout({ children }) {
             <div className="relative">
               <input
                 type="text"
-                placeholder="Search"
+                placeholder={t('common.search')}
                 className="w-52 h-8 bg-we-soft-white text-sm font-sans text-we-charcoal placeholder-we-mid-gray
                   px-3 pr-8 rounded focus:outline-none focus:ring-0"
                 style={{ border: "1px solid #E8E5E0" }}

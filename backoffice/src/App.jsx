@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Layout from "./components/Layout";
+import { RefreshProvider } from "./context/RefreshContext";
 
 // Legacy routes (kept for direct access)
 import LeadGeneration from "./pages/LeadGeneration";
@@ -10,28 +11,33 @@ import CRM            from "./pages/CRM";
 import Dashboard     from "./pages/Dashboard";
 import Finance       from "./pages/Finance";
 import SalesCRM      from "./pages/SalesCRM";
+import Quotes        from "./pages/Quotes";
 import Customers     from "./pages/Customers";
 import WhatsAppInbox from "./pages/WhatsAppInbox";
-import Marketing     from "./pages/Marketing";
+import Marketing          from "./pages/Marketing";
+import MarketIntelligence from "./pages/MarketIntelligence";
 import SupplyChain   from "./pages/SupplyChain";
 import HR            from "./pages/HR";
 import Settings      from "./pages/Settings";
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <RefreshProvider>
+    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <Layout>
         <Routes>
           <Route path="/"                element={<Navigate to="/dashboard" replace />} />
           <Route path="/dashboard"       element={<Dashboard />} />
           <Route path="/finance"         element={<Finance />} />
           <Route path="/sales"           element={<SalesCRM />} />
+          <Route path="/quotes"          element={<Quotes />} />
           <Route path="/crm"             element={<CRM />} />
           <Route path="/leads"           element={<LeadGeneration />} />
           <Route path="/leads/results"   element={<LeadResults />} />
           <Route path="/customers"       element={<Customers />} />
           <Route path="/whatsapp"        element={<WhatsAppInbox />} />
-          <Route path="/marketing"       element={<Marketing />} />
+          <Route path="/marketing"            element={<Marketing />} />
+          <Route path="/market-intelligence" element={<MarketIntelligence />} />
           <Route path="/supply-chain"    element={<SupplyChain />} />
           <Route path="/hr"              element={<HR />} />
           <Route path="/settings"        element={<Settings />} />
@@ -39,5 +45,6 @@ export default function App() {
         </Routes>
       </Layout>
     </BrowserRouter>
+    </RefreshProvider>
   );
 }

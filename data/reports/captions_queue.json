@@ -1,0 +1,117 @@
+[
+  {
+    "id": "ca60fc72-b0ec-4124-88d0-e9e0c4e768b7",
+    "created_at": "2026-04-21T15:11:36.852110+00:00",
+    "agent": "instagram_caption",
+    "sku_id": "WE-001",
+    "sku_name": "Noir Citrus",
+    "format": "reels",
+    "objective": "brand_awareness",
+    "status": "pending_review",
+    "caption": "Antes do mundo começar, existe esse momento.\n\nA luz ainda é suave. O silêncio, intacto. E há algo no gesto de escolher com cuidado o que entra no seu corpo — antes de qualquer pressa, antes de qualquer ruído.\n\nNoir Citrus nasceu aqui. Nesse intervalo precioso entre o sono e o dia. Bergamota, limão, clareza.\n\nNão é sobre hidratação. É sobre como você começa.\n\n#WaterEver #HydrationWithIntention #QuietLuxury #MorningRitual #IntentionalLiving #ÁguaComIntenção #LuxoSilencioso",
+    "hook": "Antes do mundo começar, existe esse momento.",
+    "char_count": 475,
+    "hashtags": [
+      "#WaterEver",
+      "#HydrationWithIntention",
+      "#QuietLuxury",
+      "#MorningRitual",
+      "#IntentionalLiving",
+      "#ÁguaComIntenção",
+      "#LuxoSilencioso"
+    ],
+    "tone_notes": "O tom evita qualquer linguagem de produto ou benefício funcional. A escolha de 'intervalo precioso' e 'silêncio intacto' cria atmosfera sensorial e editorial, alinhada ao universo The Row/Aesop. O hook é curto e poético — provoca pausa antes do scroll. A virada final ('Não é sobre hidratação. É sobre como você começa.') reforça o posicionamento de lifestyle sem soar comercial. Emojis omitidos intencionalmente para manter a sobriedade visual do texto."
+  },
+  {
+    "id": "7b0b74e1-35cd-4489-bd63-0c9b2d1a676a",
+    "created_at": "2026-04-21T15:13:02.524163+00:00",
+    "agent": "instagram_caption",
+    "sku_id": "WE-001",
+    "sku_name": "Noir Citrus",
+    "format": "reels",
+    "objective": "brand_awareness",
+    "status": "pending_review",
+    "caption": "Algumas manhãs pedem silêncio — e um cítrico que acorda devagar.\n\nNoir Citrus não é sobre pressa. É sobre escolher como o dia começa. O limão que clareia. O bergamota que ancora. O ritual que você constrói antes de tudo o mais.\n\nHidratação com intenção.\n\n#WaterEver #HydrationWithIntention #QuietLuxury #RitualDaManhã #BemEstarComIntenção #ViverBem #LuxoSilencioso",
+    "hook": "Algumas manhãs pedem silêncio — e um cítrico que acorda devagar.",
+    "char_count": 364,
+    "hashtags": [
+      "#WaterEver",
+      "#HydrationWithIntention",
+      "#QuietLuxury",
+      "#RitualDaManhã",
+      "#BemEstarComIntenção",
+      "#ViverBem",
+      "#LuxoSilencioso"
+    ],
+    "tone_notes": "A abertura é sensorial e pausada, evitando qualquer energia de performance ou urgência. O uso de 'acorda devagar' espelha a filosofia quiet luxury — nada grita. A descrição dos ingredientes (limão, bergamota) é poética e emocional, não funcional ou clínica. O encerramento com o slogan foi tratado como assinatura editorial, não como tagline comercial."
+  },
+  {
+    "id": "0428edd3-718e-4ab3-b361-3ba7a094b30e",
+    "created_at": "2026-04-21T15:13:12.893063+00:00",
+    "agent": "instagram_caption",
+    "sku_id": "WE-002",
+    "sku_name": "Pure Mineral",
+    "format": "feed",
+    "objective": "conversion",
+    "status": "pending_review",
+    "caption": "Há uma elegância silenciosa no que não precisa se explicar.\n\nWE-002 Pure Mineral não carrega aroma, nem cor, nem promessas excessivas. Carrega apenas o essencial — minerais em equilíbrio, pureza que se sente no primeiro gole, uma clareza que o corpo reconhece antes da mente.\n\nAlgumas escolhas não são sobre o que se acrescenta. São sobre o que se preserva.\n\nDisponível agora via link na bio. Para parcerias e pedidos corporativos, entre em contato pelo e-mail em nosso perfil.\n\n#WaterEver #HydrationWithIntention #AguaMineral #LuxoSilencioso #WellnessIntencional #Pureza #BeberBem",
+    "hook": "Há uma elegância silenciosa no que não precisa se explicar.",
+    "char_count": 581,
+    "hashtags": [
+      "#WaterEver",
+      "#HydrationWithIntention",
+      "#AguaMineral",
+      "#LuxoSilencioso",
+      "#WellnessIntencional",
+      "#Pureza",
+      "#BeberBem"
+    ],
+    "tone_notes": "Chosen an aphoristic, meditative rhythm to mirror the product's silence and restraint. Avoided any clinical or performance language. The CTA is embedded naturally in the final paragraph without breaking the editorial flow — 'link na bio' for D2C, corporate inquiry mention for B2B. Paragraphs are deliberately short to create white space and breath, echoing the quiet luxury references (The Row, Aesop)."
+  },
+  {
+    "id": "24093b68-8dc4-4b72-a80b-b66466543ae5",
+    "created_at": "2026-04-21T15:13:22.914122+00:00",
+    "agent": "instagram_caption",
+    "sku_id": "WE-003",
+    "sku_name": "Soft Bergamot",
+    "format": "carousel",
+    "objective": "engagement",
+    "status": "pending_review",
+    "caption": "Existe um cheiro que a memória guarda antes mesmo que a mente perceba.\n\nO bergamota é assim — ele não chega. Ele já estava lá.\n\nWE-003 Soft Bergamot foi pensada para quem hidrata com presença. Para quem escolhe o que toca o corpo com o mesmo cuidado com que escolhe o que toca a casa, a pele, o dia.\n\nO que desperta em você quando o aroma antecede o gesto?\n\n#WaterEver #HydrationWithIntention #QuietLuxury #ÁguaComIntenção #LuxoSensorial #FuncionalComElegância #BergamotaMood",
+    "hook": "Existe um cheiro que a memória guarda antes mesmo que a mente perceba.",
+    "char_count": 475,
+    "hashtags": [
+      "#WaterEver",
+      "#HydrationWithIntention",
+      "#QuietLuxury",
+      "#ÁguaComIntenção",
+      "#LuxoSensorial",
+      "#FuncionalComElegância",
+      "#BergamotaMood"
+    ],
+    "tone_notes": "A abertura convoca memória sensorial antes de nomear o produto — estratégia de quiet luxury que evita a abordagem direta e comercial. O bergamota é tratado como presença, não como sabor. A pergunta final é filosófica e íntima, convidando à reflexão sem jamais pedir ação explícita. Nenhuma palavra do universo esportivo ou clínico foi usada. O ritmo é pausado, com frases curtas e espaçadas para criar respiro editorial."
+  },
+  {
+    "id": "fe985b57-d19e-4036-ba84-55a260946cfa",
+    "created_at": "2026-04-21T15:35:05.524530+00:00",
+    "agent": "instagram_caption",
+    "sku_id": "WE-001",
+    "sku_name": "Noir Citrus",
+    "format": "reels",
+    "objective": "brand_awareness",
+    "status": "pending_review",
+    "caption": "Algumas manhãs pedem silêncio — e um cítrico que acorda devagar.\n\nNoir Citrus não é uma bebida. É o momento antes de tudo começar. Bergamota que se abre como luz entre cortinas. Limão que clareia sem gritar.\n\nUma intenção, antes do primeiro passo.\n\n— Water Ever\n\n#WaterEver #HydrationWithIntention #QuietLuxury #RitualDaManhã #FuncionalComEstilo #ÁguaComIntenção #NirCitrus",
+    "hook": "Algumas manhãs pedem silêncio — e um cítrico que acorda devagar.",
+    "char_count": 373,
+    "hashtags": [
+      "#WaterEver",
+      "#HydrationWithIntention",
+      "#QuietLuxury",
+      "#RitualDaManhã",
+      "#FuncionalComEstilo",
+      "#ÁguaComIntenção",
+      "#NoirCitrus"
+    ],
+    "tone_notes": "Escolhi uma cadência contemplativa — frases curtas, quase respiradas — para evocar o silêncio de uma manhã intencional. A bergamota e o limão são descritos de forma sensorial e visual ('luz entre cortinas', 'clareia sem gritar') sem nenhuma linguagem clínica ou esportiva. O encerramento com travessão e o nome da marca reforça a assinatura editorial, como uma linha final de um poema de moda. Nenhum emoji, para manter a sobriedade do universo quiet luxury."
+  }
+]

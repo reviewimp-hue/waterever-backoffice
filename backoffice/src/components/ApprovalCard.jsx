@@ -1,10 +1,12 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { CheckCircle, Edit3 } from "lucide-react";
 
 // ─── ApprovalCard ─────────────────────────────────────────────────────────────
 // Shows agent-generated output that requires human approval before execution.
 
-export default function ApprovalCard({ item, onApprove, onReject, onEdit }) {
+export default function ApprovalCard({ item, onApprove, onReject }) {
+  const { t } = useTranslation();
   const [editMode, setEditMode]     = useState(false);
   const [editedPreview, setEdited]  = useState(item.output_preview ?? "");
   const [resolved, setResolved]     = useState(false);
@@ -12,7 +14,7 @@ export default function ApprovalCard({ item, onApprove, onReject, onEdit }) {
   const [resolvedAt, setResolvedAt] = useState(null);
 
   const handleApprove = () => {
-    if (!window.confirm(`Approve and execute "${item.agent_name}"?`)) return;
+    if (!window.confirm(t('agent.approve_execute_confirm', { agent: item.agent_name }))) return;
     const ts = new Date().toLocaleString("en-GB", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "short" });
     setResolved(true);
     setResolvedBy("You");
@@ -21,7 +23,7 @@ export default function ApprovalCard({ item, onApprove, onReject, onEdit }) {
   };
 
   const handleReject = () => {
-    if (!window.confirm("Reject and discard this action?")) return;
+    if (!window.confirm(t('agent.reject_confirm'))) return;
     onReject?.(item.id);
   };
 
@@ -58,7 +60,7 @@ export default function ApprovalCard({ item, onApprove, onReject, onEdit }) {
             color:      resolved ? "#8A6820"  : "#2C5F7A",
           }}
         >
-          {resolved ? "Approved" : "Pending approval"}
+          {resolved ? t('agent.approved_badge') : t('agent.pending_badge')}
         </span>
       </div>
 
@@ -101,7 +103,7 @@ export default function ApprovalCard({ item, onApprove, onReject, onEdit }) {
         {resolved ? (
           <p className="font-sans text-we-mid-gray" style={{ fontSize: 11 }}>
             <CheckCircle size={12} style={{ display: "inline", marginRight: 5, color: "#C9A84C" }} />
-            Approved by {resolvedBy} · {resolvedAt}
+            {t('agent.approved_by', { who: resolvedBy, when: resolvedAt })}
           </p>
         ) : (
           <div className="flex items-center gap-5">
@@ -116,7 +118,7 @@ export default function ApprovalCard({ item, onApprove, onReject, onEdit }) {
                 border: "none",
               }}
             >
-              Approve &amp; Execute
+              {t('agent.approve_execute')}
             </button>
 
             {item.output_preview && !editMode && (
@@ -125,7 +127,7 @@ export default function ApprovalCard({ item, onApprove, onReject, onEdit }) {
                 className="inline-flex items-center gap-1.5 font-sans text-we-charcoal rounded transition-colors hover:bg-we-warm-white"
                 style={{ fontSize: 12, padding: "7px 16px", border: "1px solid #E8E5E0" }}
               >
-                <Edit3 size={12} /> Edit before approving
+                <Edit3 size={12} /> {t('agent.edit_before')}
               </button>
             )}
 
@@ -135,7 +137,7 @@ export default function ApprovalCard({ item, onApprove, onReject, onEdit }) {
                 className="inline-flex items-center gap-1.5 font-sans text-we-charcoal rounded transition-colors"
                 style={{ fontSize: 12, padding: "7px 16px", border: "1px solid #C9A84C", color: "#8A6820" }}
               >
-                Save &amp; Approve
+                {t('agent.save_approve')}
               </button>
             )}
 
@@ -144,7 +146,7 @@ export default function ApprovalCard({ item, onApprove, onReject, onEdit }) {
               className="font-sans transition-colors"
               style={{ fontSize: 12, color: "#8A3030" }}
             >
-              Reject
+              {t('dashboard.reject')}
             </button>
           </div>
         )}

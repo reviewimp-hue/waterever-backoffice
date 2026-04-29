@@ -1,0 +1,41 @@
+{
+  "run_at": "2026-04-21T12:35:37.119755+00:00",
+  "skus": [
+    {
+      "sku_id": "WE-001",
+      "sku_name": "Noir Citrus 269ml",
+      "total_quantity": 12000,
+      "reserved": 240,
+      "available": 11760,
+      "stock_status": "normal",
+      "batches_count": 1,
+      "inventory_value": 74400.0
+    },
+    {
+      "sku_id": "WE-002",
+      "sku_name": "Pure Mineral 269ml",
+      "total_quantity": 12000,
+      "reserved": 120,
+      "available": 11880,
+      "stock_status": "normal",
+      "batches_count": 2,
+      "inventory_value": 69600.0
+    },
+    {
+      "sku_id": "WE-003",
+      "sku_name": "Soft Bergamot 269ml",
+      "total_quantity": 12000,
+      "reserved": 96,
+      "available": 11904,
+      "stock_status": "normal",
+      "batches_count": 3,
+      "inventory_value": 78000.0
+    }
+  ],
+  "total_units": 36000,
+  "total_value": 222000.0,
+  "alerts": [],
+  "draft_pos_created": [],
+  "status": "ok",
+  "summary": "Stock scan: 3 SKUs. 0 alerts. 0 POs created."
+}

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { CheckCircle, AlertTriangle, XCircle, Clock } from "lucide-react";
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -12,17 +13,19 @@ function StatusIcon({ status }) {
 }
 
 function PendingBadge() {
+  const { t } = useTranslation();
   return (
     <span
       className="font-sans text-2xs uppercase tracking-widest px-2 py-0.5 rounded"
       style={{ background: "#E8EFF6", color: "#2C5F7A", letterSpacing: "0.08em", fontSize: 9 }}
     >
-      Pending approval
+      {t('agent.pending_badge')}
     </span>
   );
 }
 
 function FeedItem({ item, onApprove, onReject }) {
+  const { t } = useTranslation();
   return (
     <div
       className="px-5 py-4 flex items-start gap-3 hover:bg-we-soft-white transition-colors"
@@ -59,14 +62,14 @@ function FeedItem({ item, onApprove, onReject }) {
               className="font-sans font-medium transition-colors"
               style={{ fontSize: 12, color: "#8A6820" }}
             >
-              Approve
+              {t('dashboard.approve')}
             </button>
             <button
               onClick={() => onReject?.(item.id)}
               className="font-sans transition-colors"
               style={{ fontSize: 12, color: "#8A3030" }}
             >
-              Reject
+              {t('dashboard.reject')}
             </button>
           </div>
         )}
@@ -85,17 +88,18 @@ function FeedItem({ item, onApprove, onReject }) {
 // ─── AgentFeed ────────────────────────────────────────────────────────────────
 
 export default function AgentFeed({ items = [], maxItems = 20, showDepartment = false }) {
+  const { t } = useTranslation();
   const [localItems, setLocalItems] = useState(items);
 
   const handleApprove = (id) => {
-    if (!window.confirm("Approve this action?")) return;
+    if (!window.confirm(t('agent.approve_confirm'))) return;
     setLocalItems((prev) =>
       prev.map((it) => (it.id === id ? { ...it, approved: true, requires_approval: false } : it))
     );
   };
 
   const handleReject = (id) => {
-    if (!window.confirm("Reject and discard this action?")) return;
+    if (!window.confirm(t('agent.reject_confirm'))) return;
     setLocalItems((prev) => prev.filter((it) => it.id !== id));
   };
 
@@ -105,7 +109,7 @@ export default function AgentFeed({ items = [], maxItems = 20, showDepartment = 
     return (
       <div className="py-12 text-center">
         <p className="font-display font-light text-we-mid-gray" style={{ fontSize: 18 }}>
-          No agent activity yet
+          {t('agent.no_activity')}
         </p>
       </div>
     );

@@ -1,0 +1,64 @@
+{
+  "run_at": "2026-04-21T15:35:52.176754+00:00",
+  "social_metrics": {
+    "instagram": {
+      "reach": 12400,
+      "impressions": 18600,
+      "engagement_rate": 4.8,
+      "saves": 312,
+      "profile_visits": 890,
+      "link_clicks": 134
+    },
+    "tiktok": {
+      "views": 8200,
+      "likes": 410,
+      "shares": 89,
+      "comments": 43,
+      "engagement_rate": 6.7,
+      "profile_visits": 340
+    },
+    "whatsapp": {
+      "messages_sent": 0,
+      "open_rate": 0,
+      "replies": 0
+    }
+  },
+  "content_queue": {
+    "instagram_captions": 5,
+    "tiktok_scripts": 3,
+    "pending_review": 5,
+    "approved": 0
+  },
+  "analysis": {
+    "period": "Week ending April 2026",
+    "highlights": [
+      "Noir Citrus 269ml continues to lead with 57% of total revenue ($2,983.50) and 221 units sold, confirming strong product-market fit and repeat demand.",
+      "Instagram is delivering solid organic traction with a 4.8% engagement rate, 312 saves, and 890 profile visits — signaling genuine audience interest in the brand.",
+      "Average ticket value has grown consistently from $410.76 in February to $523.01 in April, indicating successful upsell behavior or larger B2B order sizes driving basket growth."
+    ],
+    "concerns": [
+      "April revenue declined 9.1% MoM ($5,752 → $5,230) after two strong months of 36–40% growth, suggesting early signs of demand softening or pipeline depletion that require immediate attention.",
+      "B2B Direct represents 66.2% of total revenue across only 3 orders — extreme concentration risk; the loss of even one account would materially impact weekly performance.",
+      "TikTok and Instagram combined account for only 6.4% of revenue despite active content production, revealing a significant gap between social engagement and actual conversion to sales."
+    ],
+    "channel_recommendations": {
+      "instagram": "Increase investment here. With 4.8% engagement, 312 saves, and 134 link clicks, the audience is warm but conversion is underdeveloped. Prioritize shoppable posts, story CTAs with swipe-up links, and a direct link-in-bio funnel tied to D2C ecommerce to close the gap between engagement and revenue.",
+      "tiktok": "Maintain but optimize. The 6.7% engagement rate is strong and shares (89) indicate viral potential. Focus next week's 3 scripts on product education and flavor storytelling for Soft Bergamot to test new audience segments. Add a clear CTA driving to the D2C store on every video.",
+      "whatsapp": "Activate immediately. Zero activity this week represents a completely untapped retention and B2B nurture channel. Build a broadcast list from existing B2B clients and D2C buyers, and launch a first message sequence with a weekly hydration tip and a soft reorder prompt.",
+      "b2b": "Protect and expand, but reduce dependency. B2B Direct is the revenue engine — ensure existing 3 accounts are on retention protocols (check-ins, loyalty terms). Simultaneously, actively prospect 2–3 new B2B accounts per week to diversify and reduce single-account concentration risk."
+    },
+    "sku_recommendations": {
+      "WE-001": "Maintain momentum with social proof content. Noir Citrus is the hero SKU — leverage its dominance by creating customer testimonials, UGC reposts, and a 'bestseller' badge in D2C listings. Avoid discounting; protect the $13.50 ASP.",
+      "WE-002": "Push volume through bundling. Pure Mineral is the second SKU by revenue but has a lower ASP ($12.64). Create a bundle offer pairing WE-002 with WE-001 to increase basket size and introduce Pure Mineral to Noir Citrus buyers who haven't tried it yet.",
+      "WE-003": "Prioritize for content this week. Soft Bergamot has the highest ASP ($16.30) but only 9.5% of units sold — it is underperforming its price positioning. Assign at least 1 dedicated TikTok script and 1 Instagram carousel explaining the Bergamot flavor profile, functional benefits, and premium positioning to drive trial."
+    },
+    "next_week_priorities": [
+      "Launch WhatsApp channel: build a broadcast list of all existing B2B and D2C contacts, and send the first message sequence including a brand story, weekly hydration tip, and a reorder or referral CTA to activate this dormant high-ROI channel.",
+      "Publish Soft Bergamot-focused content on both TikTok and Instagram to address its unit underperformance — focus on flavor education and premium value justification to convert the high engagement audience into first-time WE-003 buyers.",
+      "Initiate outreach to at least 2 new prospective B2B accounts to begin reducing revenue concentration risk, while scheduling check-in calls with all 3 current B2B clients to secure next order commitments and reverse the April revenue dip."
+    ],
+    "overall_score": 67
+  },
+  "status": "ok",
+  "summary": "Performance report generated. Overall score: 67/100."
+}

@@ -1,18 +1,26 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { CheckCircle, AlertTriangle, XCircle, Clock, ChevronRight, X, Play } from "lucide-react";
 
 // ─── Status config ────────────────────────────────────────────────────────────
 
 const STATUS_CONFIG = {
-  success: { bg: "#F5EDD6", color: "#8A6820", label: "Success",  Icon: CheckCircle  },
-  warning: { bg: "#F5F0E8", color: "#6B6868", label: "Warning",  Icon: AlertTriangle },
-  failed:  { bg: "#F5F0F0", color: "#8A3030", label: "Failed",   Icon: XCircle      },
-  pending: { bg: "#E8EFF6", color: "#2C5F7A", label: "Pending",  Icon: Clock        },
+  success: { bg: "#F5EDD6", color: "#8A6820", labelKey: "agent.status_success", Icon: CheckCircle  },
+  warning: { bg: "#F5F0E8", color: "#6B6868", labelKey: "agent.status_warning", Icon: AlertTriangle },
+  failed:  { bg: "#F5F0F0", color: "#8A3030", labelKey: "agent.status_failed",  Icon: XCircle      },
+  pending: { bg: "#E8EFF6", color: "#2C5F7A", labelKey: "agent.status_pending", Icon: Clock        },
 };
 
-const FILTER_OPTIONS = ["All", "Success", "Warning", "Failed", "Pending"];
+const FILTER_OPTIONS = [
+  { id: "All",     key: "agent.filter_all" },
+  { id: "success", key: "agent.filter_success" },
+  { id: "warning", key: "agent.filter_warning" },
+  { id: "failed",  key: "agent.filter_failed" },
+  { id: "pending", key: "agent.filter_pending" },
+];
 
 function StatusBadge({ status }) {
+  const { t } = useTranslation();
   const cfg = STATUS_CONFIG[status] ?? STATUS_CONFIG.warning;
   return (
     <span
@@ -20,7 +28,7 @@ function StatusBadge({ status }) {
       style={{ background: cfg.bg, color: cfg.color, fontSize: 9, padding: "2px 8px", letterSpacing: "0.08em" }}
     >
       <cfg.Icon size={10} />
-      {cfg.label}
+      {t(cfg.labelKey)}
     </span>
   );
 }
@@ -28,6 +36,7 @@ function StatusBadge({ status }) {
 // ─── Slide-over ───────────────────────────────────────────────────────────────
 
 function SlideOver({ log, onClose }) {
+  const { t } = useTranslation();
   if (!log) return null;
   return (
     <div
@@ -56,15 +65,15 @@ function SlideOver({ log, onClose }) {
         {/* Body */}
         <div className="px-8 py-6 space-y-6">
           <div>
-            <p className="font-sans uppercase tracking-widest text-we-mid-gray mb-2" style={{ fontSize: 10 }}>Status</p>
+            <p className="font-sans uppercase tracking-widest text-we-mid-gray mb-2" style={{ fontSize: 10 }}>{t('agent.col_status')}</p>
             <StatusBadge status={log.status} />
           </div>
           <div>
-            <p className="font-sans uppercase tracking-widest text-we-mid-gray mb-2" style={{ fontSize: 10 }}>Input summary</p>
+            <p className="font-sans uppercase tracking-widest text-we-mid-gray mb-2" style={{ fontSize: 10 }}>{t('agent.col_input')}</p>
             <p className="font-sans text-we-charcoal" style={{ fontSize: 13 }}>{log.input_summary}</p>
           </div>
           <div>
-            <p className="font-sans uppercase tracking-widest text-we-mid-gray mb-2" style={{ fontSize: 10 }}>Output summary</p>
+            <p className="font-sans uppercase tracking-widest text-we-mid-gray mb-2" style={{ fontSize: 10 }}>{t('agent.col_output')}</p>
             <p className="font-sans text-we-charcoal" style={{ fontSize: 13 }}>{log.output_summary}</p>
           </div>
           {log.output_json && (
@@ -79,7 +88,7 @@ function SlideOver({ log, onClose }) {
             </div>
           )}
           <div>
-            <p className="font-sans uppercase tracking-widest text-we-mid-gray mb-2" style={{ fontSize: 10 }}>Duration</p>
+            <p className="font-sans uppercase tracking-widest text-we-mid-gray mb-2" style={{ fontSize: 10 }}>{t('agent.col_duration')}</p>
             <p className="font-sans text-we-charcoal" style={{ fontSize: 13 }}>{log.duration}</p>
           </div>
         </div>
@@ -91,18 +100,19 @@ function SlideOver({ log, onClose }) {
 // ─── AgentLogTable ────────────────────────────────────────────────────────────
 
 export default function AgentLogTable({ logs = [], department = "", agentFilters = [] }) {
+  const { t } = useTranslation();
   const [statusFilter, setStatusFilter] = useState("All");
   const [agentFilter, setAgentFilter]   = useState("All");
   const [selected, setSelected]         = useState(null);
 
   const filtered = logs.filter((l) => {
-    const byStatus = statusFilter === "All" || l.status === statusFilter.toLowerCase();
+    const byStatus = statusFilter === "All" || l.status === statusFilter;
     const byAgent  = agentFilter  === "All" || l.agent  === agentFilter;
     return byStatus && byAgent;
   });
 
   const handleRunNow = (agent) => {
-    if (!window.confirm(`Run agent "${agent}" now?`)) return;
+    if (!window.confirm(t('agent.run_confirm', { agent }))) return;
     // production: POST /api/agents/run { agent, department }
     alert(`Agent "${agent}" queued for execution.`);
   };
@@ -112,21 +122,21 @@ export default function AgentLogTable({ logs = [], department = "", agentFilters
       {/* Filters */}
       <div className="flex items-center gap-2 flex-wrap mb-5">
         {/* Status pills */}
-        {FILTER_OPTIONS.map((f) => (
+        {FILTER_OPTIONS.map(({ id, key }) => (
           <button
-            key={f}
-            onClick={() => setStatusFilter(f)}
+            key={id}
+            onClick={() => setStatusFilter(id)}
             className="font-sans font-medium rounded-full transition-colors"
             style={{
               fontSize: 11,
               padding: "4px 14px",
               letterSpacing: "0.04em",
-              background: statusFilter === f ? "#111110" : "#F0EDE8",
-              color:      statusFilter === f ? "#F8F6F3" : "#6B6868",
+              background: statusFilter === id ? "#111110" : "#F0EDE8",
+              color:      statusFilter === id ? "#F8F6F3" : "#6B6868",
               border: "none",
             }}
           >
-            {f}
+            {t(key)}
           </button>
         ))}
 
@@ -160,7 +170,7 @@ export default function AgentLogTable({ logs = [], department = "", agentFilters
         <table className="w-full">
           <thead>
             <tr className="bg-we-soft-white">
-              {["Agent", "Status", "Input summary", "Output summary", "Duration", "Timestamp", "Actions"].map((h) => (
+              {[t('agent.col_agent'), t('agent.col_status'), t('agent.col_input'), t('agent.col_output'), t('agent.col_duration'), t('agent.col_timestamp'), t('agent.col_actions')].map((h) => (
                 <th
                   key={h}
                   className="px-5 py-3 text-left font-sans uppercase tracking-widest text-we-mid-gray font-medium"
@@ -176,7 +186,7 @@ export default function AgentLogTable({ logs = [], department = "", agentFilters
               <tr>
                 <td colSpan={7} className="px-5 py-12 text-center">
                   <p className="font-display font-light text-we-mid-gray" style={{ fontSize: 16 }}>
-                    No log entries match this filter
+                    {t('agent.no_log_entries')}
                   </p>
                 </td>
               </tr>
@@ -204,14 +214,14 @@ export default function AgentLogTable({ logs = [], department = "", agentFilters
                       className="font-sans text-we-charcoal hover:text-we-black transition-colors inline-flex items-center gap-1"
                       style={{ fontSize: 12 }}
                     >
-                      View details <ChevronRight size={11} />
+                      {t('agent.view_details')} <ChevronRight size={11} />
                     </button>
                     <button
                       onClick={() => handleRunNow(log.agent)}
                       className="inline-flex items-center gap-1 font-sans text-we-mid-gray hover:text-we-charcoal transition-colors rounded"
                       style={{ fontSize: 11, padding: "2px 8px", border: "1px solid #E8E5E0" }}
                     >
-                      <Play size={10} /> Run
+                      <Play size={10} /> {t('agent.run_now')}
                     </button>
                   </div>
                 </td>

@@ -1,0 +1,65 @@
+{
+  "run_at": "2026-04-21T12:35:37.126370+00:00",
+  "period": "2026-04",
+  "suppliers_evaluated": 4,
+  "scorecards": [
+    {
+      "supplier_name": "BioProtein SP",
+      "supplier_type": "ingredients",
+      "total_pos": 1,
+      "delivered_pos": 1,
+      "delivery_rate_pct": 100.0,
+      "avg_lead_time_score": 85.7,
+      "price_stability_score": 80.0,
+      "total_score": 90.3,
+      "grade": "A",
+      "flag": false,
+      "recommendation": "Preferred supplier \u2014 maintain relationship"
+    },
+    {
+      "supplier_name": "EmbalaFlex",
+      "supplier_type": "packaging",
+      "total_pos": 1,
+      "delivered_pos": 1,
+      "delivery_rate_pct": 100.0,
+      "avg_lead_time_score": 78.6,
+      "price_stability_score": 80.0,
+      "total_score": 87.4,
+      "grade": "B",
+      "flag": false,
+      "recommendation": "Preferred supplier \u2014 maintain relationship"
+    },
+    {
+      "supplier_name": "F\u00e1brica Premium SP",
+      "supplier_type": "copacker",
+      "total_pos": 1,
+      "delivered_pos": 0,
+      "delivery_rate_pct": 0.0,
+      "avg_lead_time_score": 80.0,
+      "price_stability_score": 80.0,
+      "total_score": 48.0,
+      "grade": "D",
+      "flag": true,
+      "recommendation": "Renegotiate or find alternative supplier"
+    },
+    {
+      "supplier_name": "LogFast",
+      "total_pos": 0,
+      "score": null,
+      "note": "No PO history"
+    }
+  ],
+  "alerts": [
+    {
+      "supplier": "F\u00e1brica Premium SP",
+      "score": 48.0,
+      "message": "F\u00e1brica Premium SP score 48.0/100 \u2014 Renegotiate or find alternative supplier"
+    }
+  ],
+  "top_supplier": "BioProtein SP",
+  "at_risk_suppliers": [
+    "F\u00e1brica Premium SP"
+  ],
+  "status": "warning",
+  "summary": "Supplier tracker: 4 evaluated. 1 flagged for review."
+}

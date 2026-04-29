@@ -1,286 +1,462 @@
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
+import { useTranslation } from "react-i18next";
 import { Plus, Download, Filter, Camera, MessageCircle, Check, X } from "lucide-react";
 import Badge from "../components/ui/Badge";
-import AgentLogTable from "../components/AgentLogTable";
 
-// ─── Static data ──────────────────────────────────────────────────────────────
+const API = "http://localhost:5002/api";
 
-const KPI_CARDS = [
-  { label: "Alcance Total",     value: "184k",  delta: "+22.4%", up: true },
-  { label: "Engajamento Médio", value: "4.8%",  delta: "+0.6pp", up: true },
-  { label: "Conversão (D2C)",   value: "2.3%",  delta: "-0.2pp", up: false },
-  { label: "CPL (Lead B2B)",    value: "R$ 18", delta: "-12%",   up: true },
-];
+// ─── Channel colours & icons ──────────────────────────────────────────────────
 
-const CAMPAIGNS = [
-  { name: "Noir Citrus — Lançamento",  channel: "Instagram", start: "01 Abr", end: "30 Abr", budget: "R$ 2.000", impressions: "42.5k", status: "active" },
-  { name: "Pilates Studio Pack",        channel: "WhatsApp",  start: "10 Abr", end: "30 Abr", budget: "R$ 800",   impressions: "6.2k",  status: "active" },
-  { name: "Pure Mineral — Outono",      channel: "Instagram", start: "15 Mar", end: "31 Mar", budget: "R$ 1.500", impressions: "38.1k", status: "inactive" },
-  { name: "Bergamot Sensorial",         channel: "TikTok",    start: "20 Mar", end: "10 Abr", budget: "R$ 1.200", impressions: "91.4k", status: "inactive" },
-  { name: "Soft Bergamot — B2B",        channel: "LinkedIn",  start: "01 Mai", end: "31 Mai", budget: "R$ 1.000", impressions: "—",     status: "inactive" },
-];
-
-// source: "ai" = gold left border, "manual" = charcoal left border
-const CONTENT_CALENDAR = [
-  { date: "14 Abr", content: "Reels — rotina matinal com Noir Citrus",      channel: "Instagram", status: "active",   source: "ai" },
-  { date: "17 Abr", content: "Story — bastidores de produção",               channel: "Instagram", status: "warning",  source: "manual" },
-  { date: "21 Abr", content: "TikTok — desafio 7 dias de hidratação",        channel: "TikTok",    status: "inactive", source: "ai" },
-  { date: "25 Abr", content: "E-mail — oferta assinatura mensal D2C",         channel: "Email",     status: "inactive", source: "manual" },
-  { date: "28 Abr", content: "Caption — Pure Mineral slow morning",           channel: "Instagram", status: "inactive", source: "ai" },
-];
-
-const CALENDAR_STATUS_LABEL = {
-  active:   "Aprovado",
-  warning:  "Rascunho",
-  inactive: "Agendado",
-  draft:    "Rascunho",
-};
-
-// ─── Approval Queue data ──────────────────────────────────────────────────────
-
-const APPROVAL_ITEMS_INIT = [
-  {
-    id: "aq1",
-    channel: "Instagram",
-    contentType: "Caption — Reels",
-    sku: "WE-001",
-    generatedAt: "14 Abr 09:30",
-    approvalStatus: "pending",
-    objective: "Brand awareness",
-    tone: "Quiet luxury",
-    fullContent: "The morning ritual, refined.\n\nNoir Citrus — a touch of protein, a moment of intention.\n269ml of clarity before the day begins.\n\n#WaterEver #HydrationWithIntention #QuietLuxury",
-    charLimit: 2200,
-  },
-  {
-    id: "aq2",
-    channel: "WhatsApp",
-    contentType: "Campaign message",
-    sku: "WE-001 · WE-002",
-    generatedAt: "13 Abr 18:00",
-    approvalStatus: "approved",
-    objective: "B2B lead nurture",
-    tone: "Professional, understated",
-    fullContent: "Olá,\n\nAqui é a Water Ever.\n\nGostaríamos de apresentar nossa linha premium de hidratação funcional — ideal para o perfil de clientes do seu estúdio.\n\nPositionamos como um ritual diário, não um suplemento. Nossos clientes buscam equilíbrio e elegância.\n\nPodemos agendar uma conversa rápida esta semana?",
-    charLimit: 1000,
-  },
-  {
-    id: "aq3",
-    channel: "Instagram",
-    contentType: "Caption — Carrossel",
-    sku: "WE-002",
-    generatedAt: "12 Abr 14:15",
-    approvalStatus: "rejected",
-    objective: "Product education",
-    tone: "Sensorial, minimalist",
-    fullContent: "Clarity in every sip.\n\nPure Mineral — stripped to its essence.\nWater, intention, and a quiet strength you carry through the day.\n\n#WaterEver #PureMineral #FunctionalHydration",
-    charLimit: 2200,
-  },
-  {
-    id: "aq4",
-    channel: "TikTok",
-    contentType: "Script — 30s",
-    sku: "WE-001",
-    generatedAt: "11 Abr 11:00",
-    approvalStatus: "pending",
-    objective: "D2C conversion",
-    tone: "Elevated lifestyle",
-    fullContent: "[OPENING — 0–3s]\nSlowly pour Noir Citrus. Glass surface. Morning light.\n\n[VO]\n\"Your morning routine deserves this.\"\n\n[MIDDLE — 3–20s]\nShow condensation. Hold the bottle. Minimal gestures.\n\n[VO]\n\"269ml. Protein. Intention. Nothing more.\"\n\n[CTA — 20–30s]\nBottle centre-frame. Clean white background.\n\n[VO]\n\"Water Ever. Hydration with intention.\"",
-    charLimit: null,
-  },
-];
-
-const STATUS_LABEL = { active: "Ativo", inactive: "Concluído", warning: "Pendente" };
-
-const APPROVAL_STATUS_STYLE = {
-  pending:  { bg: "#E8EFF6", color: "#2C5F7A", label: "Pending Review" },
-  approved: { bg: "#F5EDD6", color: "#8A6820", label: "Approved" },
-  rejected: { bg: "#F5F0F0", color: "#8A3030", label: "Rejected" },
-  published:{ bg: "#F0EDE8", color: "#3A3838", label: "Published" },
+const CHANNEL_STYLE = {
+  instagram: { bg: "#F9E8FF", color: "#9B3EC2", label: "Instagram" },
+  tiktok:    { bg: "#1A1A1A", color: "#FFFFFF", label: "TikTok" },
+  whatsapp:  { bg: "#E8F8EE", color: "#128C7E", label: "WhatsApp" },
+  email:     { bg: "#EEF2FF", color: "#4338CA", label: "Email" },
 };
 
 const CHANNEL_ICON = {
-  Instagram: <Camera size={13} style={{ color: "#3A3838" }} />,
-  WhatsApp:  <MessageCircle size={13} style={{ color: "#3A3838" }} />,
-  TikTok:    <span style={{ fontSize: 11, fontFamily: "DM Mono, monospace", color: "#3A3838" }}>TT</span>,
-  Email:     <span style={{ fontSize: 11, fontFamily: "DM Mono, monospace", color: "#3A3838" }}>EM</span>,
+  Instagram: <Camera size={13} />,
+  WhatsApp:  <MessageCircle size={13} />,
+  TikTok:    <span style={{ fontSize: 11, fontFamily: "DM Mono, monospace" }}>TT</span>,
 };
 
-// ─── Agent Log mock data ──────────────────────────────────────────────────────
+const OBJECTIVE_STYLE = {
+  brand_awareness: { bg: "#EEF2FF", color: "#4338CA" },
+  conversion:      { bg: "#F5EDD6", color: "#8A6820" },
+  engagement:      { bg: "#E8F5EE", color: "#4A9E6B" },
+  retention:       { bg: "#F5E8E8", color: "#8A3030" },
+};
 
-const MKT_AGENT_LOGS = [
-  { id: "mk1", agent: "content_calendar",   status: "success", input_summary: "Week of 14–20 Apr schedule request", output_summary: "12 content slots created — Instagram + TikTok",      duration: "8.1s",  timestamp: "14 Abr 08:55" },
-  { id: "mk2", agent: "instagram_caption",  status: "pending", input_summary: "SKU: WE-001, objective: brand awareness", output_summary: "Caption drafted — awaiting approval",           duration: "5.4s",  timestamp: "14 Abr 09:30" },
-  { id: "mk3", agent: "content_calendar",   status: "success", input_summary: "Week of 07–13 Apr schedule request", output_summary: "10 content slots created",                          duration: "7.2s",  timestamp: "07 Abr 09:00" },
-  { id: "mk4", agent: "whatsapp_campaign",  status: "success", input_summary: "B2B segment — pilates/yoga leads",    output_summary: "Campaign message drafted and approved",            duration: "4.8s",  timestamp: "13 Abr 18:00" },
-  { id: "mk5", agent: "instagram_caption",  status: "warning", input_summary: "SKU: WE-002, objective: education",   output_summary: "Caption generated — tone flag: slightly technical", duration: "5.1s",  timestamp: "12 Abr 14:15" },
-  { id: "mk6", agent: "tiktok_script",      status: "pending", input_summary: "SKU: WE-001, format: 30s D2C",        output_summary: "Script drafted — awaiting approval",               duration: "9.3s",  timestamp: "11 Abr 11:00" },
-  { id: "mk7", agent: "performance_report", status: "success", input_summary: "Weekly performance — Mar 31–Apr 06", output_summary: "Reach +22.4% · Engagement 4.8% · CPL R$ 18",       duration: "3.2s",  timestamp: "07 Abr 08:00" },
-  { id: "mk8", agent: "performance_report", status: "success", input_summary: "Weekly performance — Mar 24–30",     output_summary: "Reach +18.1% · Engagement 4.2% · CPL R$ 21",       duration: "3.0s",  timestamp: "31 Mar 08:00" },
-];
+const APPROVAL_STATUS_STYLE = {
+  pending_review: { bg: "#E8EFF6", color: "#2C5F7A", label: "Pending Review" },
+  approved:       { bg: "#F5EDD6", color: "#8A6820", label: "Approved" },
+  rejected:       { bg: "#F5F0F0", color: "#8A3030", label: "Rejected" },
+};
 
-const MKT_AGENT_FILTERS = [
-  "content_calendar", "instagram_caption", "tiktok_script",
-  "whatsapp_campaign", "performance_report",
-];
+// ─── Tiny helpers ─────────────────────────────────────────────────────────────
 
-// ─── Approval Queue component ────────────────────────────────────────────────
+function Pill({ label, bg, color }) {
+  return (
+    <span style={{ padding: "2px 8px", borderRadius: 999, fontSize: 10, fontWeight: 600, letterSpacing: "0.06em", background: bg, color, textTransform: "capitalize" }}>
+      {label}
+    </span>
+  );
+}
 
-function ApprovalQueue() {
-  const [items, setItems]     = useState(APPROVAL_ITEMS_INIT);
-  const [selectedId, setSelected] = useState(APPROVAL_ITEMS_INIT[0]?.id);
-  const [editMode, setEditMode]   = useState(false);
-  const [editedContent, setEditedContent] = useState({});
+function ScoreRing({ score }) {
+  const color = score >= 70 ? "#4A9E6B" : score >= 50 ? "#C9A84C" : "#8A3030";
+  return (
+    <div className="flex flex-col items-center">
+      <p className="font-display font-light" style={{ fontSize: 56, color, lineHeight: 1 }}>{score}</p>
+      <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray mt-1">/100</p>
+    </div>
+  );
+}
 
-  const selected = items.find((i) => i.id === selectedId);
+// ─── Overview tab ─────────────────────────────────────────────────────────────
 
-  const content = editMode && editedContent[selectedId] != null
-    ? editedContent[selectedId]
-    : selected?.fullContent ?? "";
-
-  const setStatus = (id, status) => {
-    setItems((prev) => prev.map((i) => i.id === id ? { ...i, approvalStatus: status } : i));
-  };
-
-  const handleApprove = () => {
-    if (!window.confirm(`Approve "${selected.contentType}" and move to Content Calendar?`)) return;
-    setStatus(selectedId, "approved");
-    setEditMode(false);
-  };
-  const handleReject = () => {
-    if (!window.confirm("Reject this content?")) return;
-    setStatus(selectedId, "rejected");
-    setEditMode(false);
-  };
+function Overview({ perfData, captionsQueue }) {
+  const { t } = useTranslation();
+  const analysis = perfData?.analysis ?? {};
+  const socialMetrics = perfData?.social_metrics ?? {};
+  const pendingCount = (captionsQueue ?? []).filter((c) => c.status === "pending_review").length;
 
   return (
-    <div className="grid gap-5" style={{ gridTemplateColumns: "340px 1fr" }}>
-      {/* Left list */}
-      <div className="bg-we-pure-white rounded-md overflow-hidden" style={{ border: "1px solid #E8E5E0" }}>
-        <div className="px-5 py-4" style={{ borderBottom: "1px solid #E8E5E0" }}>
-          <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray">Content awaiting review</p>
+    <div className="space-y-6">
+      {/* KPI row */}
+      <div className="grid grid-cols-4 gap-4">
+        {[
+          { label: t("marketing.overall_score"), value: analysis.overall_score != null ? <ScoreRing score={analysis.overall_score} /> : "—" },
+          { label: "Instagram Reach",      value: (socialMetrics.instagram?.reach ?? 0).toLocaleString("pt-BR") },
+          { label: "TikTok Views",         value: (socialMetrics.tiktok?.views ?? 0).toLocaleString("pt-BR") },
+          { label: t("marketing.pending_review"), value: pendingCount, valueColor: pendingCount > 0 ? "#8A6820" : "#4A9E6B" },
+        ].map((k) => (
+          <div key={k.label} className="bg-we-pure-white rounded-md px-5 py-5" style={{ border: "1px solid #E8E5E0" }}>
+            <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray mb-3">{k.label}</p>
+            {typeof k.value === "object" && !k.value?.$$typeof
+              ? k.value
+              : <p className="font-display font-light text-3xl" style={{ color: k.valueColor ?? "#1A1A1A" }}>{k.value}</p>
+            }
+          </div>
+        ))}
+      </div>
+
+      {!analysis.highlights ? (
+        <p className="font-sans text-sm text-we-gray py-8 text-center">{t("marketing.run_agents_hint")}</p>
+      ) : (
+        <div className="grid grid-cols-2 gap-6">
+          {/* Highlights */}
+          <div className="bg-we-pure-white rounded-md px-6 py-5" style={{ border: "1px solid #E8E5E0" }}>
+            <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray mb-4">{t("marketing.highlights")}</p>
+            <ul className="space-y-2">
+              {(analysis.highlights ?? []).map((h, i) => (
+                <li key={i} className="flex items-start gap-2">
+                  <span style={{ color: "#4A9E6B", fontSize: 14, lineHeight: 1.4 }}>✓</span>
+                  <span className="font-sans text-sm text-we-charcoal">{h}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Concerns */}
+          <div className="bg-we-pure-white rounded-md px-6 py-5" style={{ border: "1px solid #E8E5E0" }}>
+            <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray mb-4">{t("marketing.concerns")}</p>
+            <ul className="space-y-2">
+              {(analysis.concerns ?? []).map((c, i) => (
+                <li key={i} className="flex items-start gap-2">
+                  <span style={{ color: "#8A6820", fontSize: 14, lineHeight: 1.4 }}>⚠</span>
+                  <span className="font-sans text-sm text-we-charcoal">{c}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Next week priorities */}
+          <div className="bg-we-pure-white rounded-md px-6 py-5" style={{ border: "1px solid #E8E5E0" }}>
+            <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray mb-4">{t("marketing.next_week_priorities")}</p>
+            <ol className="space-y-2 list-none">
+              {(analysis.next_week_priorities ?? []).map((p, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <span className="font-mono text-xs text-we-mid-gray mt-0.5">{i + 1}.</span>
+                  <span className="font-sans text-sm text-we-charcoal">{p}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          {/* SKU recommendations */}
+          <div className="bg-we-pure-white rounded-md px-6 py-5" style={{ border: "1px solid #E8E5E0" }}>
+            <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray mb-4">{t("marketing.sku_recommendations")}</p>
+            <div className="space-y-3">
+              {Object.entries(analysis.sku_recommendations ?? {}).map(([sku, rec]) => (
+                <div key={sku}>
+                  <p className="font-mono text-xs text-we-mid-gray mb-0.5">{sku}</p>
+                  <p className="font-sans text-sm text-we-charcoal">{rec}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
-        {items.map((item) => {
-          const st = APPROVAL_STATUS_STYLE[item.approvalStatus] ?? APPROVAL_STATUS_STYLE.pending;
+      )}
+
+      {/* Channel recommendations */}
+      {analysis.channel_recommendations && (
+        <div className="bg-we-pure-white rounded-md px-6 py-5" style={{ border: "1px solid #E8E5E0" }}>
+          <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray mb-4">{t("marketing.channel_recommendations")}</p>
+          <div className="grid grid-cols-4 gap-4">
+            {Object.entries(analysis.channel_recommendations).map(([ch, rec]) => {
+              const cs = CHANNEL_STYLE[ch] ?? { bg: "#F0EDE8", color: "#3A3838" };
+              return (
+                <div key={ch} className="rounded-md px-4 py-3" style={{ background: cs.bg }}>
+                  <p className="font-sans font-medium capitalize mb-1" style={{ fontSize: 12, color: cs.color }}>{ch}</p>
+                  <p className="font-sans text-xs text-we-charcoal">{rec}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ─── Calendar tab ─────────────────────────────────────────────────────────────
+
+const DAYS_ORDER = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
+function CalendarTab({ calendarData }) {
+  const { t } = useTranslation();
+
+  if (!calendarData) {
+    return <p className="font-sans text-sm text-we-gray py-12 text-center">{t("marketing.run_agents_hint")}</p>;
+  }
+
+  const posts = calendarData.posts ?? [];
+  const byDay = {};
+  for (const p of posts) {
+    if (!byDay[p.day]) byDay[p.day] = [];
+    byDay[p.day].push(p);
+  }
+
+  return (
+    <div className="space-y-4">
+      {calendarData.strategy_note && (
+        <div className="rounded-md px-5 py-3" style={{ background: "#F8F3E8", border: "1px solid #E8D5A0" }}>
+          <span className="font-sans text-xs text-we-charcoal">
+            <span className="font-medium" style={{ color: "#8A6820" }}>Strategy: </span>
+            {calendarData.strategy_note}
+          </span>
+        </div>
+      )}
+
+      <div className="grid grid-cols-7 gap-3">
+        {DAYS_ORDER.map((day) => {
+          const dayPosts = byDay[day] ?? [];
+          const firstPost = posts.find((p) => p.day === day);
           return (
-            <button
-              key={item.id}
-              onClick={() => { setSelected(item.id); setEditMode(false); }}
-              className="w-full text-left px-5 py-4 transition-colors"
-              style={{
-                borderBottom: "1px solid #F0EDE8",
-                background: selectedId === item.id ? "#F8F6F3" : "#FFFFFF",
-              }}
-            >
-              <div className="flex items-center gap-2 mb-1">
-                {CHANNEL_ICON[item.channel]}
-                <span className="font-sans font-medium text-we-black" style={{ fontSize: 12 }}>{item.contentType}</span>
+            <div key={day} className="bg-we-pure-white rounded-md overflow-hidden" style={{ border: "1px solid #E8E5E0", minHeight: 180 }}>
+              <div className="px-3 py-2" style={{ borderBottom: "1px solid #E8E5E0", background: "#F8F6F3" }}>
+                <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray">{day.slice(0, 3)}</p>
+                {firstPost && <p className="font-mono text-xs text-we-gray">{firstPost.date?.slice(5)}</p>}
               </div>
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-we-mid-gray" style={{ fontSize: 10 }}>{item.sku}</span>
-                <span className="font-sans uppercase rounded" style={{ fontSize: 9, padding: "2px 7px", letterSpacing: "0.08em", background: st.bg, color: st.color }}>{st.label}</span>
+              <div className="p-2 space-y-2">
+                {dayPosts.length === 0 ? (
+                  <p className="font-sans text-xs text-we-mid-gray py-2 text-center">{t("marketing.no_posts")}</p>
+                ) : (
+                  dayPosts.map((p, i) => {
+                    const cs = CHANNEL_STYLE[p.channel] ?? { bg: "#F0EDE8", color: "#3A3838" };
+                    const os = OBJECTIVE_STYLE[p.objective] ?? { bg: "#F0EDE8", color: "#3A3838" };
+                    return (
+                      <div key={i} className="rounded p-2 space-y-1.5" style={{ background: "#F8F6F3", border: "1px solid #EEEBE6" }}>
+                        <div className="flex items-center gap-1 flex-wrap">
+                          <Pill label={p.channel} bg={cs.bg} color={cs.color} />
+                          <Pill label={p.format} bg="#F0EDE8" color="#3A3838" />
+                        </div>
+                        {p.sku_focus && p.sku_focus !== "brand" && (
+                          <p className="font-mono" style={{ fontSize: 9, color: "#8A8A8A" }}>{p.sku_focus}</p>
+                        )}
+                        <p className="font-sans text-we-charcoal leading-snug" style={{ fontSize: 10 }}>{p.caption_brief}</p>
+                        <Pill label={p.objective?.replace("_", " ")} bg={os.bg} color={os.color} />
+                        {p.best_time && (
+                          <p className="font-mono" style={{ fontSize: 9, color: "#8A8A8A" }}>{p.best_time}</p>
+                        )}
+                      </div>
+                    );
+                  })
+                )}
               </div>
-              <p className="font-sans text-we-mid-gray mt-0.5" style={{ fontSize: 10 }}>{item.generatedAt}</p>
-            </button>
+            </div>
           );
         })}
       </div>
 
-      {/* Right preview */}
-      {selected ? (
-        <div className="bg-we-pure-white rounded-md" style={{ border: "1px solid #E8E5E0" }}>
-          {/* Header */}
-          <div className="px-6 py-5 flex items-start justify-between" style={{ borderBottom: "1px solid #E8E5E0" }}>
-            <div>
-              <div className="flex items-center gap-2 mb-1">
-                {CHANNEL_ICON[selected.channel]}
-                <p className="font-sans font-medium text-we-black" style={{ fontSize: 14 }}>{selected.contentType}</p>
-              </div>
-              <div className="flex gap-3">
-                <span className="font-sans text-we-mid-gray" style={{ fontSize: 11 }}>SKU: <span className="font-mono">{selected.sku}</span></span>
-                <span className="font-sans text-we-mid-gray" style={{ fontSize: 11 }}>Objective: {selected.objective}</span>
-                <span className="font-sans text-we-mid-gray" style={{ fontSize: 11 }}>Tone: {selected.tone}</span>
-              </div>
-            </div>
-            <span className="font-sans uppercase rounded" style={{ fontSize: 9, padding: "3px 10px", letterSpacing: "0.08em", background: APPROVAL_STATUS_STYLE[selected.approvalStatus]?.bg, color: APPROVAL_STATUS_STYLE[selected.approvalStatus]?.color }}>
-              {APPROVAL_STATUS_STYLE[selected.approvalStatus]?.label}
-            </span>
-          </div>
+      <p className="font-sans text-2xs text-we-mid-gray text-right tracking-widest uppercase">
+        {calendarData.total_posts} posts · {calendarData.week_start} → {calendarData.week_end}
+      </p>
+    </div>
+  );
+}
 
-          {/* Content */}
-          <div className="px-6 py-5">
-            {editMode ? (
-              <textarea
-                className="w-full font-sans text-we-charcoal rounded-md p-4 resize-none"
-                style={{ fontSize: 13, border: "1.5px solid #C9A84C", background: "#FEFCF8", minHeight: 200, outline: "none", lineHeight: 1.7 }}
-                value={content}
-                onChange={(e) => setEditedContent((prev) => ({ ...prev, [selectedId]: e.target.value }))}
-              />
-            ) : (
-              <pre
-                className="font-sans text-we-charcoal rounded-md p-4 whitespace-pre-wrap"
-                style={{ fontSize: 13, background: "#F8F6F3", border: "1px solid #E8E5E0", lineHeight: 1.7 }}
-              >
-                {content}
-              </pre>
-            )}
+// ─── Approval Queue tab ───────────────────────────────────────────────────────
 
-            {/* Char count */}
-            {selected.charLimit && (
-              <p className="font-sans text-we-mid-gray mt-2 text-right" style={{ fontSize: 11 }}>
-                {content.length} / {selected.charLimit} characters
-              </p>
-            )}
-          </div>
+function ApprovalQueue({ captionsQueue, setCaptionsQueue }) {
+  const { t } = useTranslation();
+  const [selectedId, setSelectedId] = useState(null);
+  const [acting, setActing] = useState(false);
+  const [toast, setToast] = useState(null);
 
-          {/* Actions */}
-          <div className="px-6 pb-5">
-            {selected.approvalStatus === "pending" ? (
-              <div className="flex items-center gap-4">
-                <button
-                  onClick={handleApprove}
-                  className="inline-flex items-center gap-2 font-sans font-medium rounded"
-                  style={{ fontSize: 12, padding: "8px 22px", background: "#C9A84C", color: "#111110" }}
-                >
-                  <Check size={13} /> Approve
-                </button>
-                {!editMode && (
-                  <button
-                    onClick={() => setEditMode(true)}
-                    className="inline-flex items-center gap-1.5 font-sans text-we-charcoal rounded hover:bg-we-warm-white transition-colors"
-                    style={{ fontSize: 12, padding: "8px 16px", border: "1px solid #E8E5E0" }}
-                  >
-                    Edit
-                  </button>
-                )}
-                {editMode && (
-                  <button
-                    onClick={() => { setEditMode(false); handleApprove(); }}
-                    className="inline-flex items-center gap-1.5 font-sans rounded transition-colors"
-                    style={{ fontSize: 12, padding: "8px 16px", border: "1px solid #C9A84C", color: "#8A6820" }}
-                  >
-                    Save &amp; Approve
-                  </button>
-                )}
-                <button
-                  onClick={handleReject}
-                  className="inline-flex items-center gap-1.5 font-sans"
-                  style={{ fontSize: 12, color: "#8A3030" }}
-                >
-                  <X size={12} /> Reject
-                </button>
-              </div>
-            ) : (
-              <p className="font-sans text-we-mid-gray" style={{ fontSize: 12 }}>
-                {selected.approvalStatus === "approved"
-                  ? "✓ Approved — item added to Content Calendar"
-                  : "✗ Rejected — item will not be published"}
-              </p>
-            )}
-          </div>
+  const showToast = (msg) => { setToast(msg); setTimeout(() => setToast(null), 3000); };
+
+  const pending = (captionsQueue ?? []).filter((c) => c.status === "pending_review");
+  const reviewed = (captionsQueue ?? []).filter((c) => c.status !== "pending_review");
+
+  const selected = (captionsQueue ?? []).find((c) => c.id === selectedId) ?? pending[0];
+
+  const doAction = async (action) => {
+    if (!selected) return;
+    setActing(true);
+    try {
+      await fetch(`${API}/marketing/agents/captions-queue/${selected.id}/approve`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action }),
+      });
+      setCaptionsQueue((prev) =>
+        prev.map((c) => c.id === selected.id ? { ...c, status: action === "approve" ? "approved" : "rejected" } : c)
+      );
+      showToast(action === "approve" ? t("marketing.caption_approved") : t("marketing.caption_rejected"));
+      const next = pending.find((c) => c.id !== selected.id);
+      setSelectedId(next?.id ?? null);
+    } catch {
+      showToast("Error — please retry");
+    } finally {
+      setActing(false);
+    }
+  };
+
+  const displayItem = selected ?? pending[0];
+  const statusStyle = APPROVAL_STATUS_STYLE[displayItem?.status] ?? APPROVAL_STATUS_STYLE.pending_review;
+
+  return (
+    <div>
+      {toast && (
+        <div style={{ position: "fixed", bottom: 28, right: 28, zIndex: 99, background: "#F5EDD6", color: "#8A6820", border: "1px solid #E8D5A0", borderRadius: 6, padding: "12px 20px", fontFamily: "DM Sans, sans-serif", fontSize: 13 }}>
+          {toast}
         </div>
+      )}
+
+      {pending.length === 0 && (
+        <div className="mb-4 rounded-md px-5 py-3" style={{ background: "#E8F5EE", border: "1px solid #B0D9C0" }}>
+          <p className="font-sans text-sm" style={{ color: "#4A9E6B" }}>✓ No items pending review</p>
+        </div>
+      )}
+
+      <div className="grid gap-5" style={{ gridTemplateColumns: "320px 1fr" }}>
+        {/* Left list */}
+        <div className="bg-we-pure-white rounded-md overflow-hidden" style={{ border: "1px solid #E8E5E0" }}>
+          <div className="px-5 py-4" style={{ borderBottom: "1px solid #E8E5E0" }}>
+            <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray">{t("marketing.approval_queue_tab")}</p>
+          </div>
+          {(captionsQueue ?? []).length === 0 ? (
+            <p className="font-sans text-xs text-we-mid-gray px-5 py-6">{t("marketing.run_agents_hint")}</p>
+          ) : (
+            [...pending, ...reviewed].map((item) => {
+              const st = APPROVAL_STATUS_STYLE[item.status] ?? APPROVAL_STATUS_STYLE.pending_review;
+              const cs = CHANNEL_STYLE.instagram;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => setSelectedId(item.id)}
+                  className="w-full text-left px-5 py-4 transition-colors"
+                  style={{ borderBottom: "1px solid #F0EDE8", background: displayItem?.id === item.id ? "#F8F6F3" : "#FFFFFF" }}
+                >
+                  <div className="flex items-center gap-2 mb-1">
+                    <Camera size={11} style={{ color: cs.color }} />
+                    <span className="font-mono font-medium text-we-black" style={{ fontSize: 11 }}>{item.sku_id} — {item.format}</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="font-sans text-we-mid-gray" style={{ fontSize: 10 }}>{item.objective?.replace("_", " ")}</span>
+                    <span style={{ fontSize: 9, padding: "2px 6px", borderRadius: 999, background: st.bg, color: st.color, fontWeight: 600 }}>{st.label}</span>
+                  </div>
+                  <p className="font-mono text-we-mid-gray mt-0.5" style={{ fontSize: 9 }}>{item.created_at?.slice(0, 16).replace("T", " ")}</p>
+                </button>
+              );
+            })
+          )}
+        </div>
+
+        {/* Right preview */}
+        {displayItem ? (
+          <div className="bg-we-pure-white rounded-md" style={{ border: "1px solid #E8E5E0" }}>
+            <div className="px-6 py-5 flex items-start justify-between" style={{ borderBottom: "1px solid #E8E5E0" }}>
+              <div>
+                <div className="flex items-center gap-2 mb-1">
+                  <Camera size={13} style={{ color: "#9B3EC2" }} />
+                  <p className="font-sans font-medium text-we-black" style={{ fontSize: 14 }}>
+                    {displayItem.sku_id} — {displayItem.sku_name}
+                  </p>
+                </div>
+                <div className="flex gap-3 flex-wrap">
+                  <span className="font-sans text-we-mid-gray" style={{ fontSize: 11 }}>Format: <span className="font-mono">{displayItem.format}</span></span>
+                  <span className="font-sans text-we-mid-gray" style={{ fontSize: 11 }}>Objective: {displayItem.objective?.replace("_", " ")}</span>
+                  {displayItem.tone_notes && (
+                    <span className="font-sans text-we-mid-gray" style={{ fontSize: 11 }}>Tone: {displayItem.tone_notes?.slice(0, 60)}</span>
+                  )}
+                </div>
+              </div>
+              <span style={{ fontSize: 9, padding: "3px 10px", borderRadius: 999, background: statusStyle.bg, color: statusStyle.color, fontWeight: 600 }}>
+                {statusStyle.label}
+              </span>
+            </div>
+
+            <div className="px-6 py-5">
+              <pre className="font-sans text-we-charcoal rounded-md p-4 whitespace-pre-wrap" style={{ fontSize: 13, background: "#F8F6F3", border: "1px solid #E8E5E0", lineHeight: 1.7 }}>
+                {displayItem.caption}
+              </pre>
+              <p className="font-sans text-we-mid-gray mt-2 text-right" style={{ fontSize: 11 }}>
+                {displayItem.char_count} {t("marketing.char_count")}
+              </p>
+            </div>
+
+            <div className="px-6 pb-5">
+              {displayItem.status === "pending_review" ? (
+                <div className="flex items-center gap-4">
+                  <button
+                    onClick={() => doAction("approve")}
+                    disabled={acting}
+                    className="inline-flex items-center gap-2 font-sans font-medium rounded"
+                    style={{ fontSize: 12, padding: "8px 22px", background: acting ? "#E8E5E0" : "#C9A84C", color: acting ? "#B0ADA8" : "#111110" }}
+                  >
+                    <Check size={13} /> {t("marketing.approve")}
+                  </button>
+                  <button
+                    onClick={() => doAction("reject")}
+                    disabled={acting}
+                    className="inline-flex items-center gap-1.5 font-sans"
+                    style={{ fontSize: 12, color: "#8A3030" }}
+                  >
+                    <X size={12} /> {t("marketing.reject")}
+                  </button>
+                </div>
+              ) : (
+                <p className="font-sans text-we-mid-gray" style={{ fontSize: 12 }}>
+                  {displayItem.status === "approved" ? "✓ Approved" : "✗ Rejected"}
+                </p>
+              )}
+            </div>
+          </div>
+        ) : (
+          <div className="bg-we-pure-white rounded-md flex items-center justify-center" style={{ border: "1px solid #E8E5E0", minHeight: 300 }}>
+            <p className="font-display font-light text-we-mid-gray" style={{ fontSize: 18 }}>Select an item to preview</p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ─── Agent Log tab ─────────────────────────────────────────────────────────────
+
+function AgentLogTab() {
+  const { t } = useTranslation();
+  const [logs, setLogs] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  const fetchLogs = useCallback(async () => {
+    setLoading(true);
+    try {
+      const res = await fetch(`${API}/supply-chain/agents/log`);
+      const data = await res.json();
+      const mktLogs = (data.logs ?? []).filter((l) => l.department === "marketing");
+      setLogs(mktLogs);
+    } catch { /* keep */ } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => { fetchLogs(); }, [fetchLogs]);
+
+  return (
+    <div>
+      <div className="flex items-center justify-between mb-5">
+        <p className="font-sans text-sm text-we-gray">
+          <span className="font-medium text-we-black">{logs.length}</span> executions logged
+        </p>
+        <button onClick={fetchLogs} className="font-sans text-xs tracking-widest uppercase text-we-charcoal px-4 py-2 rounded" style={{ border: "1px solid #E8E5E0" }}>
+          ↻ {t("common.refresh")}
+        </button>
+      </div>
+      {loading ? (
+        <p className="font-sans text-sm text-we-gray py-8 text-center">{t("common.loading")}</p>
+      ) : logs.length === 0 ? (
+        <p className="font-sans text-sm text-we-gray py-8 text-center">{t("marketing.run_agents_hint")}</p>
       ) : (
-        <div className="bg-we-pure-white rounded-md flex items-center justify-center" style={{ border: "1px solid #E8E5E0", minHeight: 300 }}>
-          <p className="font-display font-light text-we-mid-gray" style={{ fontSize: 18 }}>Select an item to preview</p>
+        <div className="bg-we-pure-white rounded-md overflow-hidden" style={{ border: "1px solid #E8E5E0" }}>
+          <table className="w-full">
+            <thead>
+              <tr className="bg-we-soft-white">
+                {["Timestamp", "Agent", "Status", "Summary"].map((h) => (
+                  <th key={h} className="px-5 py-3 text-left font-sans text-2xs uppercase tracking-widest text-we-mid-gray font-medium">{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {logs.map((l, i) => {
+                const statusColor = l.status === "ok" ? "#4A9E6B" : l.status === "warning" ? "#8A6820" : "#8A3030";
+                const statusBg    = l.status === "ok" ? "#E8F5EE" : l.status === "warning" ? "#F5EDD6" : "#F5E8E8";
+                return (
+                  <tr key={i} style={{ borderTop: "1px solid #E8E5E0", background: i % 2 === 0 ? "#FFFFFF" : "#F8F6F3" }}>
+                    <td className="px-5 py-4 font-mono text-xs text-we-gray whitespace-nowrap">{l.timestamp?.replace("T", " ").slice(0, 19)}</td>
+                    <td className="px-5 py-4 font-mono text-xs text-we-charcoal">{l.agent}</td>
+                    <td className="px-5 py-4">
+                      <span style={{ padding: "3px 10px", borderRadius: 999, fontSize: 11, fontWeight: 600, background: statusBg, color: statusColor, textTransform: "capitalize" }}>{l.status}</span>
+                    </td>
+                    <td className="px-5 py-4 font-sans text-xs text-we-gray">{l.summary}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         </div>
       )}
     </div>
@@ -290,150 +466,121 @@ function ApprovalQueue() {
 // ─── Tabs ─────────────────────────────────────────────────────────────────────
 
 const TABS = [
-  { id: "overview",        label: "Overview" },
-  { id: "calendar",        label: "Calendário" },
-  { id: "agent_log",       label: "Agent Log" },
-  { id: "approval_queue",  label: "Approval Queue" },
+  { id: "overview",       key: "marketing.tab_overview" },
+  { id: "calendar",       key: "marketing.tab_calendar" },
+  { id: "approval_queue", key: "marketing.tab_approval" },
+  { id: "agent_log",      key: "marketing.tab_agent_log" },
 ];
 
 // ─── Main component ───────────────────────────────────────────────────────────
 
 export default function Marketing() {
+  const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState("overview");
+  const [running, setRunning] = useState(false);
+  const [toast, setToast] = useState(null);
+  const [calendarData, setCalendarData] = useState(null);
+  const [captionsQueue, setCaptionsQueue] = useState([]);
+  const [tiktokQueue, setTiktokQueue] = useState([]);
+  const [perfData, setPerfData] = useState(null);
+
+  const showToast = (msg) => { setToast(msg); setTimeout(() => setToast(null), 4000); };
+
+  const fetchMarketingData = useCallback(async () => {
+    try {
+      const [calendar, captions, tiktok, perf] = await Promise.all([
+        fetch(`${API}/marketing/agents/content-calendar`, { cache: "no-store" }).then((r) => r.json()).catch(() => ({})),
+        fetch(`${API}/marketing/agents/captions-queue`, { cache: "no-store" }).then((r) => r.json()).catch(() => ({})),
+        fetch(`${API}/marketing/agents/tiktok-queue`, { cache: "no-store" }).then((r) => r.json()).catch(() => ({})),
+        fetch(`${API}/marketing/agents/performance`, { cache: "no-store" }).then((r) => r.json()).catch(() => ({})),
+      ]);
+      if (calendar.data) setCalendarData(calendar.data);
+      setCaptionsQueue(captions.data ?? []);
+      setTiktokQueue(tiktok.data ?? []);
+      if (perf.data) setPerfData(perf.data);
+    } catch (err) {
+      console.error("Marketing data fetch error:", err);
+    }
+  }, []);
+
+  useEffect(() => { fetchMarketingData(); }, [fetchMarketingData]);
+
+  const runMarketingAgents = async () => {
+    setRunning(true);
+    try {
+      const res = await fetch(`${API}/marketing/agents/run-all`, { method: "POST" });
+      const data = await res.json();
+      if (data.status === "ok") {
+        showToast(t("marketing.agents_completed"));
+        await fetchMarketingData();
+      } else {
+        showToast(t("marketing.agents_failed"));
+      }
+    } catch {
+      showToast(t("marketing.agents_failed"));
+    } finally {
+      setRunning(false);
+    }
+  };
+
+  const pendingCount = captionsQueue.filter((c) => c.status === "pending_review").length;
 
   return (
     <div className="space-y-8">
+      {toast && (
+        <div style={{ position: "fixed", bottom: 28, right: 28, zIndex: 99, background: "#F5EDD6", color: "#8A6820", border: "1px solid #E8D5A0", borderRadius: 6, padding: "12px 20px", fontFamily: "DM Sans, sans-serif", fontSize: 13 }}>
+          {toast}
+        </div>
+      )}
+
       {/* Header */}
       <div className="flex items-end justify-between">
         <div>
-          <h1 className="font-display font-light text-3xl tracking-wide text-we-black">Marketing</h1>
-          <p className="font-sans text-sm text-we-gray mt-1 tracking-wide">
-            Campanhas, conteúdo e performance — Water Ever
-          </p>
+          <h1 className="font-display font-light text-3xl tracking-wide text-we-black">{t("marketing.title")}</h1>
+          <p className="font-sans text-sm text-we-gray mt-1 tracking-wide">{t("marketing.subtitle")}</p>
         </div>
-        <button className="inline-flex items-center gap-2 bg-we-black text-we-soft-white font-sans text-xs tracking-widest uppercase px-5 py-2.5 rounded">
-          <Plus size={13} /> Nova Campanha
-        </button>
+        <div className="flex gap-2">
+          <button
+            onClick={runMarketingAgents}
+            disabled={running}
+            className="inline-flex items-center gap-1.5 font-sans text-xs tracking-widest uppercase px-4 py-2.5 rounded transition-colors"
+            style={{ border: `1px solid ${running ? "#E8E5E0" : "#C9A84C"}`, color: running ? "#B0ADA8" : "#C9A84C", background: "transparent", cursor: running ? "not-allowed" : "pointer" }}
+          >
+            {running ? t("common.loading") : "▷ " + t("marketing.run_agents")}
+          </button>
+          <button className="inline-flex items-center gap-2 bg-we-black text-we-soft-white font-sans text-xs tracking-widest uppercase px-5 py-2.5 rounded">
+            <Plus size={13} /> {t("marketing.new_campaign")}
+          </button>
+        </div>
       </div>
 
       {/* Tabs */}
       <div className="flex gap-0" style={{ borderBottom: "1px solid #E8E5E0" }}>
-        {TABS.map((t) => (
+        {TABS.map((tab) => (
           <button
-            key={t.id}
-            onClick={() => setActiveTab(t.id)}
-            className={`font-sans text-sm px-6 pb-3 tracking-wide transition-colors ${
-              activeTab === t.id
+            key={tab.id}
+            onClick={() => setActiveTab(tab.id)}
+            className={`font-sans text-sm px-6 pb-3 tracking-wide transition-colors relative ${
+              activeTab === tab.id
                 ? "text-we-black border-b-2 border-we-gold"
                 : "text-we-mid-gray hover:text-we-charcoal border-b-2 border-transparent"
             }`}
           >
-            {t.label}
+            {t(tab.key)}
+            {tab.id === "approval_queue" && pendingCount > 0 && (
+              <span className="ml-1.5 inline-flex items-center justify-center font-sans font-bold rounded-full" style={{ fontSize: 9, width: 16, height: 16, background: "#C9A84C", color: "#FFF" }}>
+                {pendingCount}
+              </span>
+            )}
           </button>
         ))}
       </div>
 
-      {/* KPI Cards */}
-      <div className="grid grid-cols-4 gap-4">
-        {KPI_CARDS.map((k) => (
-          <div key={k.label} className="bg-we-pure-white rounded-md px-5 py-5" style={{ border: "1px solid #E8E5E0" }}>
-            <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray mb-3">{k.label}</p>
-            <p className="font-display font-light text-3xl text-we-black">{k.value}</p>
-            <p className={`font-sans text-xs mt-2 ${k.up ? "text-[#8A6820]" : "text-[#8A3030]"}`}>{k.delta}</p>
-          </div>
-        ))}
-      </div>
-
-      {/* Overview tab */}
-      {activeTab === "overview" && (
-        <div className="bg-we-pure-white rounded-md overflow-hidden" style={{ border: "1px solid #E8E5E0" }}>
-          <div className="px-6 py-4 flex items-center justify-between" style={{ borderBottom: "1px solid #E8E5E0" }}>
-            <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray">Campanhas</p>
-            <div className="flex gap-2">
-              <button className="inline-flex items-center gap-1.5 font-sans text-xs tracking-widest uppercase text-we-charcoal px-3 h-8 rounded hover:bg-we-warm-white transition-colors" style={{ border: "1px solid #E8E5E0" }}>
-                <Filter size={13} /> Filtrar
-              </button>
-              <button className="inline-flex items-center gap-1.5 font-sans text-xs tracking-widest uppercase text-we-charcoal px-3 h-8 rounded hover:bg-we-warm-white transition-colors" style={{ border: "1px solid #E8E5E0" }}>
-                <Download size={13} />
-              </button>
-            </div>
-          </div>
-          <table className="w-full">
-            <thead>
-              <tr className="bg-we-soft-white">
-                {["Campanha", "Canal", "Período", "Budget", "Impressões", "Status"].map((h) => (
-                  <th key={h} className="px-6 py-3 text-left font-sans text-2xs uppercase tracking-widest text-we-mid-gray font-medium">{h}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {CAMPAIGNS.map((c, i) => (
-                <tr key={i} className="hover:bg-we-soft-white transition-colors" style={{ borderTop: "1px solid #E8E5E0" }}>
-                  <td className="px-6 py-4 font-sans text-sm font-medium text-we-black">{c.name}</td>
-                  <td className="px-6 py-4 font-sans text-sm text-we-gray">{c.channel}</td>
-                  <td className="px-6 py-4 font-sans text-xs text-we-gray">{c.start} – {c.end}</td>
-                  <td className="px-6 py-4 font-mono text-sm text-we-black">{c.budget}</td>
-                  <td className="px-6 py-4 font-mono text-sm text-we-charcoal">{c.impressions}</td>
-                  <td className="px-6 py-4"><Badge status={c.status} label={STATUS_LABEL[c.status]} /></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-
-      {/* Calendar tab */}
-      {activeTab === "calendar" && (
-        <div className="bg-we-pure-white rounded-md overflow-hidden" style={{ border: "1px solid #E8E5E0" }}>
-          <div className="px-6 py-4 flex items-center justify-between" style={{ borderBottom: "1px solid #E8E5E0" }}>
-            <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray">Calendário de Conteúdo — Abril 2026</p>
-            <div className="flex items-center gap-4">
-              <div className="flex items-center gap-2">
-                <span className="inline-block w-3 h-3 rounded-sm" style={{ background: "#C9A84C" }} />
-                <span className="font-sans text-we-mid-gray" style={{ fontSize: 10 }}>AI Generated</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="inline-block w-3 h-3 rounded-sm" style={{ background: "#3A3838" }} />
-                <span className="font-sans text-we-mid-gray" style={{ fontSize: 10 }}>Manual</span>
-              </div>
-            </div>
-          </div>
-          <table className="w-full">
-            <thead>
-              <tr className="bg-we-soft-white">
-                {["Data", "Conteúdo", "Canal", "Status"].map((h) => (
-                  <th key={h} className="px-6 py-3 text-left font-sans text-2xs uppercase tracking-widest text-we-mid-gray font-medium">{h}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {CONTENT_CALENDAR.map((item, i) => (
-                <tr
-                  key={i}
-                  className="hover:bg-we-soft-white transition-colors"
-                  style={{
-                    borderTop: "1px solid #E8E5E0",
-                    borderLeft: `3px solid ${item.source === "ai" ? "#C9A84C" : "#3A3838"}`,
-                  }}
-                >
-                  <td className="px-6 py-4 font-mono text-sm text-we-charcoal">{item.date}</td>
-                  <td className="px-6 py-4 font-sans text-sm text-we-black">{item.content}</td>
-                  <td className="px-6 py-4 font-sans text-sm text-we-gray">{item.channel}</td>
-                  <td className="px-6 py-4"><Badge status={item.status} label={CALENDAR_STATUS_LABEL[item.status] ?? item.status} /></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-
-      {/* Agent Log tab */}
-      {activeTab === "agent_log" && (
-        <AgentLogTable logs={MKT_AGENT_LOGS} department="marketing" agentFilters={MKT_AGENT_FILTERS} />
-      )}
-
-      {/* Approval Queue tab */}
-      {activeTab === "approval_queue" && <ApprovalQueue />}
+      {/* Tab content */}
+      {activeTab === "overview"       && <Overview perfData={perfData} captionsQueue={captionsQueue} />}
+      {activeTab === "calendar"       && <CalendarTab calendarData={calendarData} />}
+      {activeTab === "approval_queue" && <ApprovalQueue captionsQueue={captionsQueue} setCaptionsQueue={setCaptionsQueue} />}
+      {activeTab === "agent_log"      && <AgentLogTab />}
     </div>
   );
 }

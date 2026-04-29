@@ -1,0 +1,59 @@
+{
+  "run_at": "2026-04-21T07:16:24.274187+00:00",
+  "opening_balance": 45000.0,
+  "growth_rate_assumed_pct": -9.1,
+  "projections": [
+    {
+      "horizon": "30d",
+      "period": "2026-05",
+      "projected_revenue": 4755.28,
+      "projected_cogs": 1997.22,
+      "projected_opex": 32000.0,
+      "net_cashflow": -29241.94,
+      "closing_balance": 15758.06,
+      "alert": true
+    },
+    {
+      "horizon": "60d",
+      "period": "2026-06",
+      "projected_revenue": 4323.58,
+      "projected_cogs": 1815.91,
+      "projected_opex": 32000.0,
+      "net_cashflow": -29492.32,
+      "closing_balance": -13734.26,
+      "alert": true
+    },
+    {
+      "horizon": "90d",
+      "period": "2026-07",
+      "projected_revenue": 3931.08,
+      "projected_cogs": 1651.05,
+      "projected_opex": 32000.0,
+      "net_cashflow": -29719.97,
+      "closing_balance": -43454.23,
+      "alert": true
+    }
+  ],
+  "balance_30d": 15758.06,
+  "balance_60d": -13734.26,
+  "balance_90d": -43454.23,
+  "alerts": [
+    {
+      "horizon": "30d",
+      "period": "2026-05",
+      "message": "Projected cash R$ 15,758.06 below threshold R$ 20,000.00"
+    },
+    {
+      "horizon": "60d",
+      "period": "2026-06",
+      "message": "Projected cash R$ -13,734.26 below threshold R$ 20,000.00"
+    },
+    {
+      "horizon": "90d",
+      "period": "2026-07",
+      "message": "Projected cash R$ -43,454.23 below threshold R$ 20,000.00"
+    }
+  ],
+  "status": "warning",
+  "summary": "Cash flow projected 90 days. 30d: R$ 15,758.06 | 60d: R$ -13,734.26 | 90d: R$ -43,454.23"
+}

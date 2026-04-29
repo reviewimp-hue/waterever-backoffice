@@ -1,0 +1,104 @@
+[
+  {
+    "id": "f7252404-ea61-4e6d-bf5d-5fe3d919d7f2",
+    "created_at": "2026-04-21T15:12:01.210098+00:00",
+    "agent": "tiktok_script",
+    "sku_id": "WE-003",
+    "sku_name": "Soft Bergamot",
+    "duration_seconds": 30,
+    "hook_style": "statement",
+    "status": "pending_review",
+    "hook": "Eu parei de tomar água com preguiça quando encontrei isso.",
+    "script": [
+      {
+        "timestamp": "0-3s",
+        "visual": "Close extremo nas mãos da criadora segurando a garrafa WE-003 Soft Bergamot em frente à janela de manhã cedo — luz natural suave, sombras delicadas, fundo desfocado com plantas. Movimento lento e intencional ao levantar a garrafa.",
+        "text_on_screen": "eu parei de tomar água com preguiça quando encontrei isso 🫧",
+        "audio": "Voz calma, quase sussurrada, direta: 'Eu parei de tomar água com preguiça quando encontrei isso.'"
+      },
+      {
+        "timestamp": "3-25s",
+        "visual": "Sequência de cortes suaves: [1] Mesa de trabalho minimalista — garrafa ao lado de um caderno aberto e café. Mão alcança a garrafa com naturalidade. [2] Luz da manhã no banheiro — garrafa na bancada durante skincare, vapor leve ao fundo. [3] Volta pra mesa: a criadora abre a tampa, fecha os olhos e respira o aroma antes de tomar o primeiro gole. Expressão de prazer genuíno, não performático. [4] Shot lateral da garrafa contra a luz — a embalagem translúcida brilha suavemente.",
+        "text_on_screen": "[corte 1] 'bergamota. de manhã. todo dia.' | [corte 3] 'o aroma muda tudo' | [corte 4] 'WE-003 Soft Bergamot — Water Ever'",
+        "audio": "Voz em tom de conversa íntima, como se falasse pra uma amiga: 'Essa aqui é a Soft Bergamot da Water Ever. Ela tem esse aroma de bergamota que é... leve, sofisticado, sabe? Não é aquele cheiro artificial de produto de academia. É aquele tipo de coisa que faz você querer tomar água só pelo ritual. Desde que eu comecei a usar, minha hidratação virou um momento — não uma obrigação.'"
+      },
+      {
+        "timestamp": "25-30s",
+        "visual": "A criadora olha diretamente para a câmera com um sorriso sutil, segurando a garrafa levemente inclinada. Último frame: produto em foco com fundo neutro e suave fade.",
+        "text_on_screen": "hidratação com intenção ✦ link na bio",
+        "audio": "Tom suave, sem urgência: 'Se você também precisa de um motivo pra tomar mais água — esse é o seu.' Fade suave na música."
+      }
+    ],
+    "caption": "o ritual de hidratação que eu não sabia que precisava 🫧✨ bergamota de manhã é outra coisa. #WaterEver #HydrationWithIntention #SoftBergamot #RotinaDaManhã #AguaComIntenção #QuietLuxury #WellnessBrasil #CuidadoPessoal #FuncionalEBonito",
+    "music_direction": "Música ambiente minimalista — estilo lo-fi suave ou piano acústico delicado, sem batida marcada. Referência de vibe: trilha de slow morning routine do Pinterest. Volume baixo, apenas como textura emocional por baixo da voz.",
+    "estimated_engagement": "Alta performance esperada por três razões: (1) o hook usa confissão de comportamento cotidiano identificável — 'beber água com preguiça' ressoa com praticamente toda a audiência feminina adulta urbana; (2) o formato imita conteúdo orgânico de rotina matinal, que é o tipo de vídeo com maior taxa de salvamento no TikTok wellness; (3) a ausência de linguagem comercial explícita e o tom de conversa entre amigas geram confiança e aumentam comentários do tipo 'onde compra?' — que são conversões orgânicas sem parecer anúncio."
+  },
+  {
+    "id": "eb36ff4b-b11b-4faa-9950-c673e89ecb94",
+    "created_at": "2026-04-21T15:13:46.018345+00:00",
+    "agent": "tiktok_script",
+    "sku_id": "WE-001",
+    "sku_name": "Noir Citrus",
+    "duration_seconds": 30,
+    "hook_style": "question",
+    "status": "pending_review",
+    "hook": "Você realmente sabe como começa um bom dia?",
+    "script": [
+      {
+        "timestamp": "0-3s",
+        "visual": "Close extremo nas mãos de uma mulher segurando a garrafa Noir Citrus — luz natural da manhã entrando pela janela, sombras suaves. Fundo levemente desfocado, ambiente minimalista de apartamento.",
+        "text_on_screen": "você realmente sabe como começa um bom dia?",
+        "audio": "Sem fala. Música lo-fi suave começa — batida limpa, introspectiva. Som ambiente leve de cidade ao fundo."
+      },
+      {
+        "timestamp": "3-25s",
+        "visual": "Sequência de cortes curtos e cinematográficos: (1) Ela abre a garrafa na bancada da cozinha — mármore branco, xícara de café ao lado, luz dourada. (2) Primeiro gole em close — olhos fechados, expressão de presença. (3) Garrafa apoiada na janela com vista para a cidade enquanto ela olha para fora — câmera lenta. (4) Ela pega a garrafa e a bolsa, sai de casa — movimento fluido, confiante. (5) Close na garrafa sobre a mesa do escritório ou café — laptop aberto, caderno ao lado, ambiente clean.",
+        "text_on_screen": "o ritual que antecede tudo | Noir Citrus — energia limpa pra começar | hidratação com intenção",
+        "audio": "Voiceover suave, calmo, em primeira pessoa: 'Antes do e-mail. Antes do café. Antes de qualquer coisa — eu hidrато com intenção. Noir Citrus tem cítrico que acorda, sem açúcar, sem ruído. Só o que precisa.' Música continua baixa por baixo."
+      },
+      {
+        "timestamp": "25-30s",
+        "visual": "Shot final: a garrafa Noir Citrus em close, centralizada, luz natural lateral criando brilho no design. Ela sorri discretamente ao fundo, fora de foco. Fade suave.",
+        "text_on_screen": "Water Ever. Link na bio.",
+        "audio": "Voiceover final, quase sussurrado: 'Começa com Water Ever.' Música resolve suavemente."
+      }
+    ],
+    "caption": "o ritual que ninguém te ensinou mas todo mundo precisa ☀️✨ hidratação com intenção — não é só beber água, é como você começa. Noir Citrus disponível no link da bio. 🖤🍋 #WaterEver #HydrationWithIntention #NoirCitrus #RotinaDaManhã #QuietLuxury #WellnessLife #FuncionalHydration #EstiloDeVida #MinimalistVibes #TikTokBrasil",
+    "music_direction": "Lo-fi beats com elementos jazzy — ritmo lento e sofisticado, sem letra. Referência: trilhas de vídeos de 'morning routine aesthetic' ou 'quiet luxury lifestyle'. BPM entre 70-85. Tom quente mas urbano.",
+    "estimated_engagement": "A hook em forma de pergunta filosófica sobre rotina ativa o instinto de reflexão do usuário — quem não quer acreditar que tem uma rotina intencional? O formato de mini-ritual matinal ressoa profundamente com o público de 22-35 anos urbano que valoriza estética e autocuidado. A ausência de linguagem de venda direta aumenta a credibilidade e o tempo de visualização. A sequência cinematográfica de cortes curtos mantém atenção. Alta probabilidade de salvamento ('salvar pra ver de novo') e compartilhamento em stories — dois dos maiores sinais de engajamento qualificado no TikTok."
+  },
+  {
+    "id": "33937147-e348-4477-b5a3-d9ed0302dab8",
+    "created_at": "2026-04-21T15:35:28.164742+00:00",
+    "agent": "tiktok_script",
+    "sku_id": "WE-003",
+    "sku_name": "Soft Bergamot",
+    "duration_seconds": 30,
+    "hook_style": "statement",
+    "status": "pending_review",
+    "hook": "Eu parei de tomar água com preguiça quando descobri isso.",
+    "script": [
+      {
+        "timestamp": "0-3s",
+        "visual": "Close extremo nas mãos segurando a garrafa Water Ever WE-003 — luz natural da manhã entrando pela janela, fundo desfocado de um apartamento clean. Movimento lento, quase cinematográfico.",
+        "text_on_screen": "eu parei de tomar água com preguiça quando descobri isso 🤍",
+        "audio": "Sem fala. Trilha suave começa — piano minimalista com textura ambient, quase sussurrante."
+      },
+      {
+        "timestamp": "3-25s",
+        "visual": "Sequência de cortes curtos e fluidos: (1) Mesa de trabalho em casa — MacBook aberto, vela acesa, a garrafa posicionada ao lado como parte intencional do setup. (2) Mão destampando a garrafa em slow motion — névoa leve visível, iluminação dourada. (3) Close no rosto da criadora — ela fecha os olhos ao beber, expressão de quem está realmente presente no momento. (4) Volta para a mesa: ela digita, a garrafa no canto do quadro. Tudo parece orgânico, não encenado.",
+        "text_on_screen": "bergamota. a nota que faz você querer beber de verdade. ✦ WE-003 Soft Bergamot",
+        "audio": "Voz suave, quase íntima, sem afetação: 'Sabe aquela sensação de cuidar de você mesma de um jeito pequeno, mas que muda o dia inteiro? Pra mim virou a Water Ever. O aroma de bergamota antes mesmo de beber — parece ritual. Parece intenção.'"
+      },
+      {
+        "timestamp": "25-30s",
+        "visual": "Shot final: a garrafa em cima de um livro, janela ao fundo com luz difusa. Câmera recua levemente — lifestyle shot completo, limpo, desejável. Fade suave.",
+        "text_on_screen": "hydration with intention 🔗 link na bio",
+        "audio": "Voz: 'Se você quer experimentar — link na bio.' Trilha resolve suavemente."
+      }
+    ],
+    "caption": "o ritual de hidratação que eu não sabia que precisava 🍋‍🟩✨ bergamota + intenção = o combo que mudou minha manhã. WE-003 Soft Bergamot disponível agora — link na bio. #waterever #hydrationwithintention #selfcareroutine #luxurywellness #rotinademanha #aguafuncional #quietluxury #bergamota #vidaurbana #wellnesstiktok",
+    "music_direction": "Piano minimalista ambient com leve textura de sintetizador — estilo 'quiet luxury playlist'. Referências: Nils Frahm no mood mais suave, ou trilhas lo-fi de wellness. BPM baixo (~65-75). Sem letra. Deve soar como um apartamento organizado num domingo de manhã.",
+    "estimated_engagement": "Alta performance esperada por três razões: (1) O hook usa gatilho de curiosidade + confissão pessoal — 'parei de fazer X quando descobri isso' tem taxa de retenção comprovada nos primeiros 3s. (2) A estética clean desk + morning light fala diretamente com o público de wellness urbano feminino 25-35 anos, que salva e compartilha conteúdo aspiracional que parece alcançável. (3) O produto nunca é empurrado — ele habita a cena como algo que a pessoa já tem, criando desejo por identificação, não por persuasão direta. Potencial alto de saves (conteúdo de rotina) e comentários do tipo 'onde compra?'."
+  }
+]

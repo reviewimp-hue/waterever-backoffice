@@ -1,0 +1,7 @@
+id,name,role,department,email,phone,salary_fixed,salary_variable,start_date,status,manager,location,notes
+t001aaaa-0001-4aaa-bbbb-000000000001,Renato Lager,CEO,Founders,renato@waterever.com.br,+55 11 99999-0001,0.00,,2025-09-01,active,,São Paulo SP,Fundador — remuneração via pro-labore futuro
+t002aaaa-0002-4bbb-cccc-000000000002,Ana Lima,Head of Marketing,Marketing,ana.lima@waterever.com.br,+55 11 99999-0002,6500.00,,2025-10-15,active,Renato Lager,São Paulo SP,
+t003aaaa-0003-4ccc-dddd-000000000003,Carlos Mendes,Sales Manager,Sales,carlos.mendes@waterever.com.br,+55 11 99999-0003,5000.00,3% sobre vendas B2B fechadas,2025-11-01,active,Renato Lager,São Paulo SP,Comissão calculada mensalmente
+t004aaaa-0004-4ddd-eeee-000000000004,Beatriz Santos,Supply Chain Analyst,Operations,beatriz.santos@waterever.com.br,+55 11 99999-0004,4500.00,,2025-11-15,active,Renato Lager,São Paulo SP,
+t005aaaa-0005-4eee-ffff-000000000005,Marina Costa,Finance Analyst,Finance,marina.costa@waterever.com.br,+55 11 99999-0005,5500.00,,2026-01-05,active,Renato Lager,São Paulo SP,
+t006aaaa-0006-4fff-0000-000000000006,Pedro Alves,Customer Success,Sales,pedro.alves@waterever.com.br,+55 11 99999-0006,3800.00,2% sobre renovações e upsell D2C,2026-01-15,active,Carlos Mendes,São Paulo SP,Comissão sobre assinaturas renovadas

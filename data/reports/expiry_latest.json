@@ -1,0 +1,9 @@
+{
+  "run_at": "2026-04-21T12:35:37.122383+00:00",
+  "batches_scanned": 6,
+  "at_risk_batches": [],
+  "alerts": [],
+  "total_value_at_risk": 0,
+  "status": "ok",
+  "summary": "Expiry scan: 0 at-risk batches, R$ 0.00 at risk."
+}

@@ -1,0 +1,96 @@
+{
+  "run_at": "2026-04-21T07:16:24.272219+00:00",
+  "period": "2026-04",
+  "revenue": {
+    "gross": 5230.07,
+    "returns_discounts": 104.6,
+    "net": 5125.47
+  },
+  "cogs": {
+    "total": 2384.91,
+    "units_sold": 388,
+    "avg_cost_per_unit": 6.15
+  },
+  "gross_profit": {
+    "value": 2740.56,
+    "margin_pct": 53.5
+  },
+  "opex": {
+    "marketing_advertising": 1500.0,
+    "salaries_benefits": 25300.0,
+    "logistics_fulfillment": 800.0,
+    "technology_tools": 400.0,
+    "general_admin": 600.0,
+    "total": 32000.0
+  },
+  "ebitda": {
+    "value": -29259.44,
+    "margin_pct": -570.9
+  },
+  "net_income": {
+    "value": -29259.44,
+    "margin_pct": -570.9
+  },
+  "monthly_comparison": [
+    {
+      "month": "2026-01",
+      "revenue": 3002.07,
+      "cogs": 1370.71,
+      "gross_profit": 1571.32,
+      "gross_margin_pct": 53.4,
+      "opex": 31100.0,
+      "ebitda": -29528.68,
+      "ebitda_margin_pct": -1003.7,
+      "ebitda_positive": false
+    },
+    {
+      "month": "2026-02",
+      "revenue": 4107.57,
+      "cogs": 1850.15,
+      "gross_profit": 2175.27,
+      "gross_margin_pct": 54.0,
+      "opex": 31100.0,
+      "ebitda": -28924.73,
+      "ebitda_margin_pct": -718.6,
+      "ebitda_positive": false
+    },
+    {
+      "month": "2026-03",
+      "revenue": 5752.27,
+      "cogs": 2624.63,
+      "gross_profit": 3012.59,
+      "gross_margin_pct": 53.4,
+      "opex": 31300.0,
+      "ebitda": -28287.41,
+      "ebitda_margin_pct": -501.8,
+      "ebitda_positive": false
+    },
+    {
+      "month": "2026-04",
+      "revenue": 5230.07,
+      "cogs": 2384.91,
+      "gross_profit": 2740.56,
+      "gross_margin_pct": 53.5,
+      "opex": 32000.0,
+      "ebitda": -29259.44,
+      "ebitda_margin_pct": -570.9,
+      "ebitda_positive": false
+    }
+  ],
+  "breakeven_analysis": {
+    "current_revenue": 5125.47,
+    "breakeven_revenue": 59847.27,
+    "revenue_gap": 54721.8,
+    "contribution_margin_pct": 53.5,
+    "months_to_breakeven": null,
+    "note": ""
+  },
+  "alerts": [
+    {
+      "type": "negative_ebitda",
+      "message": "EBITDA negative: R$ -29,259.44"
+    }
+  ],
+  "status": "warning",
+  "summary": "P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -29,259.44."
+}

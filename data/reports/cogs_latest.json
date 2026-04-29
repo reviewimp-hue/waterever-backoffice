@@ -1,0 +1,174 @@
+{
+  "run_at": "2026-04-21T07:16:24.268116+00:00",
+  "skus": [
+    {
+      "sku_id": "WE-001",
+      "sku_name": "Noir Citrus 269ml",
+      "weighted_avg_cost": 6.2,
+      "units_in_stock": 12000,
+      "inventory_value": 74400.0,
+      "cost_breakdown": {
+        "ingredients": 2.9,
+        "packaging": 1.8,
+        "copacker": 1.5,
+        "other": 0.0
+      },
+      "cost_breakdown_pct": {
+        "ingredients_pct": 46.8,
+        "packaging_pct": 29.0,
+        "copacker_pct": 24.2,
+        "other_pct": 0.0
+      },
+      "renegotiation_flags": [
+        {
+          "component": "ingredients",
+          "value": 2.9,
+          "pct_of_cogs": 46.8,
+          "recommendation": "Ingredients represents 46.8% of unit cost — consider renegotiating with supplier"
+        }
+      ],
+      "batch_cost_trend": {
+        "batches": [
+          {
+            "batch_id": "WE-001-B092",
+            "unit_cost": 6.2,
+            "production_date": "2026-04-12"
+          }
+        ],
+        "trend": "stable",
+        "trend_pct": 0
+      },
+      "margin_d2c_pct": 67.2,
+      "margin_b2b_pct": 51.9,
+      "margin_d2c_ok": true,
+      "margin_b2b_ok": true,
+      "breakeven": {
+        "units_d2c": 777,
+        "units_b2b": 1473,
+        "monthly_fixed_allocated": 9866.67
+      },
+      "alert": null
+    },
+    {
+      "sku_id": "WE-002",
+      "sku_name": "Pure Mineral 269ml",
+      "weighted_avg_cost": 5.78,
+      "units_in_stock": 12000,
+      "inventory_value": 69300.0,
+      "cost_breakdown": {
+        "ingredients": 2.5,
+        "packaging": 1.8,
+        "copacker": 1.5,
+        "other": -0.02
+      },
+      "cost_breakdown_pct": {
+        "ingredients_pct": 43.3,
+        "packaging_pct": 31.2,
+        "copacker_pct": 26.0,
+        "other_pct": -0.3
+      },
+      "renegotiation_flags": [
+        {
+          "component": "ingredients",
+          "value": 2.5,
+          "pct_of_cogs": 43.3,
+          "recommendation": "Ingredients represents 43.3% of unit cost — consider renegotiating with supplier"
+        },
+        {
+          "component": "packaging",
+          "value": 1.8,
+          "pct_of_cogs": 31.2,
+          "recommendation": "Packaging represents 31.2% of unit cost — consider renegotiating with supplier"
+        }
+      ],
+      "batch_cost_trend": {
+        "batches": [
+          {
+            "batch_id": "WE-002-B090",
+            "unit_cost": 5.75,
+            "production_date": "2026-02-18"
+          },
+          {
+            "batch_id": "WE-002-B093",
+            "unit_cost": 5.8,
+            "production_date": "2026-04-14"
+          }
+        ],
+        "trend": "stable",
+        "trend_pct": 0.9
+      },
+      "margin_d2c_pct": 67.7,
+      "margin_b2b_pct": 51.5,
+      "margin_d2c_ok": true,
+      "margin_b2b_ok": true,
+      "breakeven": {
+        "units_d2c": 814,
+        "units_b2b": 1611,
+        "monthly_fixed_allocated": 9866.67
+      },
+      "alert": null
+    },
+    {
+      "sku_id": "WE-003",
+      "sku_name": "Soft Bergamot 269ml",
+      "weighted_avg_cost": 6.46,
+      "units_in_stock": 12000,
+      "inventory_value": 77580.0,
+      "cost_breakdown": {
+        "ingredients": 3.2,
+        "packaging": 1.8,
+        "copacker": 1.5,
+        "other": -0.04
+      },
+      "cost_breakdown_pct": {
+        "ingredients_pct": 49.5,
+        "packaging_pct": 27.8,
+        "copacker_pct": 23.2,
+        "other_pct": -0.6
+      },
+      "renegotiation_flags": [
+        {
+          "component": "ingredients",
+          "value": 3.2,
+          "pct_of_cogs": 49.5,
+          "recommendation": "Ingredients represents 49.5% of unit cost — consider renegotiating with supplier"
+        }
+      ],
+      "batch_cost_trend": {
+        "batches": [
+          {
+            "batch_id": "WE-003-B087",
+            "unit_cost": 6.4,
+            "production_date": "2025-12-20"
+          },
+          {
+            "batch_id": "WE-003-B088",
+            "unit_cost": 6.45,
+            "production_date": "2026-01-25"
+          },
+          {
+            "batch_id": "WE-003-B090",
+            "unit_cost": 6.5,
+            "production_date": "2026-03-10"
+          }
+        ],
+        "trend": "stable",
+        "trend_pct": 1.6
+      },
+      "margin_d2c_pct": 67.5,
+      "margin_b2b_pct": 53.5,
+      "margin_d2c_ok": true,
+      "margin_b2b_ok": true,
+      "breakeven": {
+        "units_d2c": 735,
+        "units_b2b": 1328,
+        "monthly_fixed_allocated": 9866.67
+      },
+      "alert": null
+    }
+  ],
+  "total_inventory_value": 221280.0,
+  "alerts": [],
+  "status": "ok",
+  "summary": "COGS tracked for 3 SKUs. 0 alerts."
+}

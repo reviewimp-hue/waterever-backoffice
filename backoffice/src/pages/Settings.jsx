@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import i18next from "i18next";
 import Badge from "../components/ui/Badge";
 
 const USERS = [
@@ -8,25 +10,43 @@ const USERS = [
 ];
 
 const INTEGRATIONS = [
-  { name: "Stripe Payments",   status: "active",  label: "Gateway Ativo" },
-  { name: "WhatsApp Business", status: "active",  label: "Sincronizado" },
-  { name: "ReceitaWS (CNPJ)",  status: "active",  label: "Conectado" },
-  { name: "Google Maps API",   status: "active",  label: "Conectado" },
-  { name: "Gmail (Outreach)",  status: "warning", label: "Configurar" },
+  { name: "Stripe Payments",   status: "active",  labelKey: "settings.connected" },
+  { name: "WhatsApp Business", status: "active",  labelKey: "settings.connected" },
+  { name: "ReceitaWS (CNPJ)",  status: "active",  labelKey: "settings.connected" },
+  { name: "Google Maps API",   status: "active",  labelKey: "settings.connected" },
+  { name: "Gmail (Outreach)",  status: "warning", labelKey: "settings.disconnected" },
 ];
 
-const SECTIONS = ["Identidade", "Acesso", "Integrações", "Avançado"];
+const LANG_OPTIONS = [
+  { code: "pt-BR", flag: "🇧🇷", name: "Português Brasileiro", native: "Português Brasileiro" },
+  { code: "en",    flag: "🇺🇸", name: "English",              native: "English" },
+  { code: "de",    flag: "🇩🇪", name: "Deutsch",              native: "Deutsch" },
+];
 
 export default function Settings() {
-  const [section, setSection] = useState("Identidade");
+  const { t, i18n } = useTranslation();
+  const [section, setSection] = useState("identity");
+
+  const SECTIONS = [
+    { id: "identity",     key: "settings.tab_identity" },
+    { id: "access",       key: "settings.tab_access" },
+    { id: "integrations", key: "settings.tab_integrations" },
+    { id: "language",     key: "settings.tab_language" },
+    { id: "advanced",     key: "settings.tab_advanced" },
+  ];
+
+  const handleLangChange = (code) => {
+    i18next.changeLanguage(code);
+    localStorage.setItem("we-lang", code);
+  };
 
   return (
     <div className="space-y-8 max-w-3xl">
       {/* Header */}
       <div>
-        <h1 className="font-display font-light text-3xl tracking-wide text-we-black">Settings</h1>
+        <h1 className="font-display font-light text-3xl tracking-wide text-we-black">{t('settings.title')}</h1>
         <p className="font-sans text-sm text-we-gray mt-1 tracking-wide">
-          Configurações da conta e integrações — Water Ever
+          {t('settings.subtitle')}
         </p>
       </div>
 
@@ -34,29 +54,29 @@ export default function Settings() {
       <div className="flex gap-0" style={{ borderBottom: "1px solid #E8E5E0" }}>
         {SECTIONS.map((s) => (
           <button
-            key={s}
-            onClick={() => setSection(s)}
+            key={s.id}
+            onClick={() => setSection(s.id)}
             className={`font-sans text-sm px-6 pb-3 tracking-wide transition-colors ${
-              section === s
+              section === s.id
                 ? "text-we-black border-b-2 border-we-gold"
                 : "text-we-mid-gray hover:text-we-charcoal border-b-2 border-transparent"
             }`}
           >
-            {s}
+            {t(s.key)}
           </button>
         ))}
       </div>
 
-      {/* Identidade */}
-      {section === "Identidade" && (
+      {/* Identity */}
+      {section === "identity" && (
         <div className="space-y-6">
           <div className="bg-we-pure-white rounded-md px-6 py-6 space-y-5" style={{ border: "1px solid #E8E5E0" }}>
-            <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray mb-2">Identidade Corporativa</p>
+            <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray mb-2">{t('settings.corporate_identity')}</p>
 
             {[
-              { label: "Nome da Entidade",       placeholder: "Water Ever Ltda.",            hint: "Razão social para distribuição e gestão digital" },
-              { label: "CNPJ",                   placeholder: "00.000.000/0001-00",           hint: "Identificador fiscal nacional" },
-              { label: "Endereço Fiscal",         placeholder: "Rua das Palmeiras, 80 — São Paulo, SP", hint: "Endereço para conformidade regulatória" },
+              { label: "Nome da Entidade",   placeholder: "Water Ever Ltda.",                         hint: "Razão social para distribuição e gestão digital" },
+              { label: "CNPJ",               placeholder: "00.000.000/0001-00",                       hint: "Identificador fiscal nacional" },
+              { label: "Endereço Fiscal",     placeholder: "Rua das Palmeiras, 80 — São Paulo, SP",   hint: "Endereço para conformidade regulatória" },
             ].map(({ label, placeholder, hint }) => (
               <div key={label}>
                 <label className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray block mb-1.5">
@@ -76,21 +96,21 @@ export default function Settings() {
 
             <div className="pt-2">
               <button className="bg-we-black text-we-soft-white font-sans text-xs tracking-widest uppercase px-6 py-2.5 rounded">
-                Salvar Alterações
+                {t('settings.save_changes')}
               </button>
             </div>
           </div>
         </div>
       )}
 
-      {/* Acesso */}
-      {section === "Acesso" && (
+      {/* Access */}
+      {section === "access" && (
         <div className="space-y-4">
           <div className="bg-we-pure-white rounded-md overflow-hidden" style={{ border: "1px solid #E8E5E0" }}>
             <div className="px-6 py-4 flex items-center justify-between" style={{ borderBottom: "1px solid #E8E5E0" }}>
-              <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray">Gestão de Acesso</p>
+              <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray">{t('settings.access_management')}</p>
               <button className="bg-we-black text-we-soft-white font-sans text-xs tracking-widest uppercase px-4 py-2 rounded">
-                + Convidar
+                + {t('settings.invite')}
               </button>
             </div>
             <table className="w-full">
@@ -125,8 +145,8 @@ export default function Settings() {
         </div>
       )}
 
-      {/* Integrações */}
-      {section === "Integrações" && (
+      {/* Integrations */}
+      {section === "integrations" && (
         <div className="space-y-3">
           {INTEGRATIONS.map((intg) => (
             <div
@@ -143,9 +163,9 @@ export default function Settings() {
                 </div>
               </div>
               <div className="flex items-center gap-3">
-                <Badge status={intg.status} label={intg.label} />
+                <Badge status={intg.status} label={t(intg.labelKey)} />
                 <button className="font-sans text-xs tracking-widest uppercase text-we-charcoal px-4 py-2 rounded hover:bg-we-warm-white" style={{ border: "1px solid #E8E5E0" }}>
-                  Configurar
+                  {t('settings.configure')}
                 </button>
               </div>
             </div>
@@ -157,11 +177,55 @@ export default function Settings() {
         </div>
       )}
 
-      {/* Avançado */}
-      {section === "Avançado" && (
+      {/* Language */}
+      {section === "language" && (
+        <div className="space-y-6">
+          <div className="bg-we-pure-white rounded-md px-6 py-6" style={{ border: "1px solid #E8E5E0" }}>
+            <p className="font-sans text-sm font-medium text-we-black mb-1">{t('settings.language_title')}</p>
+            <p className="font-sans text-xs text-we-mid-gray mb-6">{t('settings.language_desc')}</p>
+
+            <div className="space-y-3">
+              {LANG_OPTIONS.map(({ code, flag, name, native }) => {
+                const active = i18n.language === code;
+                return (
+                  <button
+                    key={code}
+                    onClick={() => handleLangChange(code)}
+                    className="w-full text-left rounded-md px-5 py-4 flex items-center gap-4 transition-colors hover:bg-we-soft-white"
+                    style={{
+                      border: "1px solid #E8E5E0",
+                      borderLeft: active ? "2px solid #C9A84C" : "1px solid #E8E5E0",
+                      background: active ? "#FEFCF8" : "#FFFFFF",
+                    }}
+                  >
+                    <span style={{ fontSize: 22 }}>{flag}</span>
+                    <div>
+                      <p className="font-sans text-sm font-medium text-we-black">{name}</p>
+                      {name !== native && (
+                        <p className="font-sans text-xs text-we-mid-gray">{native}</p>
+                      )}
+                    </div>
+                    {active && (
+                      <span
+                        className="ml-auto font-sans text-2xs uppercase tracking-widest rounded"
+                        style={{ fontSize: 9, padding: "2px 8px", background: "#F5EDD6", color: "#8A6820", letterSpacing: "0.08em" }}
+                      >
+                        ✓ Active
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Advanced */}
+      {section === "advanced" && (
         <div className="space-y-4">
           <div className="bg-we-pure-white rounded-md px-6 py-6 space-y-4" style={{ border: "1px solid #E8E5E0" }}>
-            <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray mb-2">Dados e Privacidade</p>
+            <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray mb-2">{t('settings.data_privacy')}</p>
             {[
               "Exportar todos os dados (CSV)",
               "Exportar registros de auditoria",
@@ -177,12 +241,12 @@ export default function Settings() {
             ))}
           </div>
           <div className="bg-we-pure-white rounded-md px-6 py-6" style={{ border: "1px solid #E8E5E0" }}>
-            <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray mb-3">Zona de Perigo</p>
+            <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray mb-3">{t('settings.danger_zone')}</p>
             <button
               className="font-sans text-xs tracking-widest uppercase px-5 py-2.5 rounded"
               style={{ border: "1px solid #8A3030", color: "#8A3030" }}
             >
-              Excluir Conta
+              {t('settings.delete_account')}
             </button>
           </div>
         </div>

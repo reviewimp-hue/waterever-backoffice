@@ -1,8 +1,13 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Plus, Download } from "lucide-react";
 import Badge from "../components/ui/Badge";
 
-const TABS = ["Equipe", "Payroll", "Onboarding"];
+const TABS = [
+  { id: "team",       key: "hr.tab_team" },
+  { id: "payroll",    key: "hr.tab_payroll" },
+  { id: "onboarding", key: "hr.tab_onboarding" },
+];
 
 const TEAM = [
   { name: "Alessandra V.", role: "Diretora Criativa",   location: "São Paulo, SP",   status: "active" },
@@ -28,45 +33,46 @@ const ONBOARDING = [
 const STATUS_LABEL = { active: "Ativo", warning: "Ausente", inactive: "Inativo" };
 
 export default function HR() {
-  const [tab, setTab] = useState("Equipe");
+  const { t } = useTranslation();
+  const [tab, setTab] = useState("team");
 
   return (
     <div className="space-y-8">
       {/* Header */}
       <div className="flex items-end justify-between">
         <div>
-          <h1 className="font-display font-light text-3xl tracking-wide text-we-black">HR</h1>
+          <h1 className="font-display font-light text-3xl tracking-wide text-we-black">{t('hr.title')}</h1>
           <p className="font-sans text-sm text-we-gray mt-1 tracking-wide">
-            Equipe, payroll e onboarding — Water Ever
+            {t('hr.subtitle')}
           </p>
         </div>
         <button className="inline-flex items-center gap-2 bg-we-black text-we-soft-white font-sans text-xs tracking-widest uppercase px-5 py-2.5 rounded">
-          <Plus size={13} /> Novo Colaborador
+          <Plus size={13} /> {t('hr.add_employee')}
         </button>
       </div>
 
       {/* Tabs */}
       <div className="flex gap-0" style={{ borderBottom: "1px solid #E8E5E0" }}>
-        {TABS.map((t) => (
+        {TABS.map((item) => (
           <button
-            key={t}
-            onClick={() => setTab(t)}
+            key={item.id}
+            onClick={() => setTab(item.id)}
             className={`font-sans text-sm px-6 pb-3 tracking-wide transition-colors ${
-              tab === t
+              tab === item.id
                 ? "text-we-black border-b-2 border-we-gold"
                 : "text-we-mid-gray hover:text-we-charcoal border-b-2 border-transparent"
             }`}
           >
-            {t}
+            {t(item.key)}
           </button>
         ))}
       </div>
 
       {/* Team */}
-      {tab === "Equipe" && (
+      {tab === "team" && (
         <div className="bg-we-pure-white rounded-md overflow-hidden" style={{ border: "1px solid #E8E5E0" }}>
           <div className="px-6 py-4" style={{ borderBottom: "1px solid #E8E5E0" }}>
-            <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray">Equipe Water Ever</p>
+            <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray">{t('hr.team_water_ever')}</p>
           </div>
           <table className="w-full">
             <thead>
@@ -104,12 +110,12 @@ export default function HR() {
       )}
 
       {/* Payroll */}
-      {tab === "Payroll" && (
+      {tab === "payroll" && (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <p className="font-sans text-sm text-we-gray">Q2 2026 — Abril</p>
             <button className="inline-flex items-center gap-2 font-sans text-xs tracking-widest uppercase text-we-charcoal px-4 py-2 rounded hover:bg-we-warm-white transition-colors" style={{ border: "1px solid #E8E5E0" }}>
-              <Download size={13} /> Exportar Folha
+              <Download size={13} /> {t('hr.export_payroll')}
             </button>
           </div>
           <div className="bg-we-pure-white rounded-md overflow-hidden" style={{ border: "1px solid #E8E5E0" }}>
@@ -139,7 +145,7 @@ export default function HR() {
       )}
 
       {/* Onboarding */}
-      {tab === "Onboarding" && (
+      {tab === "onboarding" && (
         <div className="space-y-4">
           {ONBOARDING.map((o, i) => (
             <div key={i} className="bg-we-pure-white rounded-md px-6 py-5" style={{ border: "1px solid #E8E5E0" }}>

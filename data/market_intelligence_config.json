@@ -1,0 +1,224 @@
+{
+  "segments": [
+    {
+      "id": "functional_beverages",
+      "label": "Functional Beverages",
+      "label_ptbr": "Bebidas Funcionais",
+      "label_de": "Funktionsgetränke",
+      "keywords": [
+        "functional water",
+        "protein water",
+        "enhanced water",
+        "agua funcional",
+        "bebida funcional"
+      ]
+    },
+    {
+      "id": "protein_water",
+      "label": "Protein Water",
+      "label_ptbr": "Água Proteica",
+      "label_de": "Proteinwasser",
+      "keywords": [
+        "protein water",
+        "agua com proteina",
+        "whey water",
+        "clear protein drink"
+      ]
+    },
+    {
+      "id": "wellness_hydration",
+      "label": "Wellness & Hydration",
+      "label_ptbr": "Wellness e Hidratação",
+      "label_de": "Wellness & Hydration",
+      "keywords": [
+        "wellness hydration",
+        "premium water",
+        "hydration wellness",
+        "agua premium",
+        "hidratacao funcional"
+      ]
+    },
+    {
+      "id": "sports_nutrition",
+      "label": "Sports Nutrition",
+      "label_ptbr": "Nutrição Esportiva",
+      "label_de": "Sporternährung",
+      "keywords": [
+        "sports nutrition",
+        "nutricao esportiva",
+        "sports drink",
+        "recovery drink"
+      ]
+    },
+    {
+      "id": "quiet_luxury_fmcg",
+      "label": "Quiet Luxury FMCG",
+      "label_ptbr": "Quiet Luxury FMCG",
+      "label_de": "Quiet Luxury FMCG",
+      "keywords": [
+        "quiet luxury brand",
+        "premium lifestyle drink",
+        "luxury wellness",
+        "luxury hydration"
+      ]
+    },
+    {
+      "id": "whey_protein",
+      "label": "whey protein",
+      "label_ptbr": "whey protein",
+      "label_de": "whey protein",
+      "keywords": [
+        "whey protein"
+      ],
+      "custom": true
+    }
+  ],
+  "countries": [
+    {
+      "code": "BR",
+      "label": "Brazil",
+      "language": "pt"
+    },
+    {
+      "code": "US",
+      "label": "United States",
+      "language": "en"
+    },
+    {
+      "code": "GB",
+      "label": "United Kingdom",
+      "language": "en"
+    },
+    {
+      "code": "DE",
+      "label": "Germany",
+      "language": "de"
+    },
+    {
+      "code": "FR",
+      "label": "France",
+      "language": "fr"
+    },
+    {
+      "code": "PT",
+      "label": "Portugal",
+      "language": "pt"
+    },
+    {
+      "code": "ES",
+      "label": "Spain",
+      "language": "es"
+    },
+    {
+      "code": "IT",
+      "label": "Italy",
+      "language": "it"
+    },
+    {
+      "code": "AU",
+      "label": "Australia",
+      "language": "en"
+    },
+    {
+      "code": "JP",
+      "label": "Japan",
+      "language": "ja"
+    },
+    {
+      "code": "MX",
+      "label": "Mexico",
+      "language": "es"
+    },
+    {
+      "code": "AR",
+      "label": "Argentina",
+      "language": "es"
+    },
+    {
+      "code": "CO",
+      "label": "Colombia",
+      "language": "es"
+    },
+    {
+      "code": "AE",
+      "label": "UAE",
+      "language": "en"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "Mamba Water",
+      "country": "BR",
+      "segment": "protein_water",
+      "instagram": "@mambawater"
+    },
+    {
+      "name": "Body Water",
+      "country": "BR",
+      "segment": "protein_water",
+      "instagram": "@bodywater"
+    },
+    {
+      "name": "Protein Water Co",
+      "country": "US",
+      "segment": "protein_water",
+      "instagram": "@proteinwaterco"
+    },
+    {
+      "name": "Functional Water",
+      "country": "US",
+      "segment": "functional_beverages",
+      "instagram": null
+    },
+    {
+      "name": "Perfectly Clear",
+      "country": "GB",
+      "segment": "protein_water",
+      "instagram": null
+    },
+    {
+      "name": "Lofidel Water",
+      "country": "DE",
+      "segment": "functional_beverages",
+      "instagram": null
+    },
+    {
+      "name": "Liquid I.V.",
+      "country": "US",
+      "segment": "wellness_hydration",
+      "instagram": "@liquidiv"
+    },
+    {
+      "name": "Primo Water",
+      "country": "US",
+      "segment": "wellness_hydration",
+      "instagram": null
+    },
+    {
+      "name": "Flow Water",
+      "country": "CA",
+      "segment": "wellness_hydration",
+      "instagram": "@flowwater"
+    }
+  ],
+  "target_audience": {
+    "age_range": "25-45",
+    "income": "medium-high to high",
+    "lifestyle": [
+      "wellness",
+      "fitness",
+      "urban professional",
+      "quiet luxury"
+    ],
+    "channels": [
+      "Instagram",
+      "TikTok",
+      "LinkedIn"
+    ],
+    "behavior": [
+      "health-conscious",
+      "brand-aware",
+      "premium product buyers"
+    ]
+  }
+}

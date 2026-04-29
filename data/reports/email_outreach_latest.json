@@ -1,0 +1,9 @@
+{
+  "run_at": "2026-04-21T11:42:09.956998+00:00",
+  "leads_processed": 0,
+  "emails_sent": 0,
+  "emails_failed": 0,
+  "results": [],
+  "status": "ok",
+  "summary": "Email outreach: 0 sent, 0 failed out of 0 leads."
+}

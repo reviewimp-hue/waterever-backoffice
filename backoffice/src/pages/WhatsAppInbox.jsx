@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 const CONVERSATIONS = [
   {
@@ -47,20 +48,26 @@ const MESSAGES = [
   { from: "client", text: "Perfeito. Obrigada, ficamos no aguardo!", time: "12:45" },
 ];
 
-const FILTER_TABS = ["Todos", "Não Lidos", "VIP", "Vendas"];
+const FILTER_TAB_KEYS = [
+  { id: "all",    key: "whatsapp.filter_all" },
+  { id: "unread", key: "whatsapp.filter_unread" },
+  { id: "b2b",    key: "whatsapp.filter_b2b" },
+  { id: "d2c",    key: "whatsapp.filter_d2c" },
+];
 
 export default function WhatsAppInbox() {
+  const { t } = useTranslation();
   const [activeConv, setActiveConv] = useState(CONVERSATIONS[0]);
-  const [filterTab, setFilterTab] = useState("Todos");
+  const [filterTab, setFilterTab] = useState("all");
   const [message, setMessage] = useState("");
 
   return (
     <div className="space-y-6 h-[calc(100vh-8rem)]">
       {/* Header */}
       <div>
-        <h1 className="font-display font-light text-3xl tracking-wide text-we-black">WhatsApp Inbox</h1>
+        <h1 className="font-display font-light text-3xl tracking-wide text-we-black">{t('whatsapp.title')}</h1>
         <p className="font-sans text-sm text-we-gray mt-1 tracking-wide">
-          Central de conversas — Water Ever Business
+          {t('whatsapp.subtitle')}
         </p>
       </div>
 
@@ -71,17 +78,17 @@ export default function WhatsAppInbox() {
         <div className="w-72 shrink-0 bg-we-warm-white flex flex-col" style={{ borderRight: "1px solid #E8E5E0" }}>
           {/* Filter tabs */}
           <div className="px-4 py-3 flex gap-1 flex-wrap" style={{ borderBottom: "1px solid #E8E5E0" }}>
-            {FILTER_TABS.map((t) => (
+            {FILTER_TAB_KEYS.map((tab) => (
               <button
-                key={t}
-                onClick={() => setFilterTab(t)}
+                key={tab.id}
+                onClick={() => setFilterTab(tab.id)}
                 className={`font-sans text-2xs uppercase tracking-widest px-3 py-1.5 rounded-full transition-colors ${
-                  filterTab === t
+                  filterTab === tab.id
                     ? "bg-we-black text-we-soft-white"
                     : "text-we-charcoal hover:bg-we-light-gray"
                 }`}
               >
-                {t}
+                {t(tab.key)}
               </button>
             ))}
           </div>
@@ -126,7 +133,7 @@ export default function WhatsAppInbox() {
             </div>
             <div className="flex gap-2">
               <button className="font-sans text-xs tracking-widest uppercase text-we-charcoal px-4 py-2 rounded hover:bg-we-warm-white" style={{ border: "1px solid #E8E5E0" }}>
-                Ver Perfil
+                {t('whatsapp.view_profile')}
               </button>
             </div>
           </div>
@@ -158,12 +165,12 @@ export default function WhatsAppInbox() {
               <input
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder="Escreva uma mensagem..."
+                placeholder={t('whatsapp.type_message')}
                 className="flex-1 h-10 px-4 font-sans text-sm text-we-charcoal placeholder-we-mid-gray rounded bg-we-soft-white focus:outline-none"
                 style={{ border: "1px solid #E8E5E0" }}
               />
               <button className="bg-we-black text-we-soft-white px-5 h-10 rounded font-sans text-xs tracking-widest uppercase">
-                Enviar
+                {t('whatsapp.send')}
               </button>
             </div>
           </div>
@@ -172,7 +179,7 @@ export default function WhatsAppInbox() {
         {/* Client profile panel */}
         <div className="w-64 shrink-0 bg-we-pure-white p-6 space-y-6" style={{ borderLeft: "1px solid #E8E5E0" }}>
           <div>
-            <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray mb-4">Perfil do Cliente</p>
+            <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray mb-4">{t('whatsapp.client_profile')}</p>
             <div className="w-12 h-12 rounded-full bg-we-warm-white flex items-center justify-center mb-3">
               <span className="font-display font-light text-lg text-we-charcoal">
                 {activeConv.name.charAt(0)}

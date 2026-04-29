@@ -1,18 +1,77 @@
-import { useState, useRef } from "react";
-import { Search, Star, X, ChevronDown } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
+import { useTranslation } from "react-i18next";
+import { Search, Star, X, ChevronDown, Plus } from "lucide-react";
 import LeadResults from "./LeadResults";
 
-// ─── Constants ───────────────────────────────────────────────────────────────
+// ─── Constants ────────────────────────────────────────────────────────────────
 
 const COUNTRIES = [
-  { code: "BR", label: "Brasil 🇧🇷" },
-  { code: "PT", label: "Portugal 🇵🇹" },
-  { code: "US", label: "USA 🇺🇸" },
+  { code: "BR", label: "🇧🇷 Brazil" },
+  { code: "PT", label: "🇵🇹 Portugal" },
+  { code: "US", label: "🇺🇸 United States" },
 ];
 
-const BR_STATES = ["SP","RJ","MG","RS","PR","SC","BA","GO","DF","PE","CE","AM","PA"];
+const BR_STATES_FULL = [
+  { abbr: "AC", name: "Acre" },
+  { abbr: "AL", name: "Alagoas" },
+  { abbr: "AP", name: "Amapá" },
+  { abbr: "AM", name: "Amazonas" },
+  { abbr: "BA", name: "Bahia" },
+  { abbr: "CE", name: "Ceará" },
+  { abbr: "DF", name: "Distrito Federal" },
+  { abbr: "ES", name: "Espírito Santo" },
+  { abbr: "GO", name: "Goiás" },
+  { abbr: "MA", name: "Maranhão" },
+  { abbr: "MT", name: "Mato Grosso" },
+  { abbr: "MS", name: "Mato Grosso do Sul" },
+  { abbr: "MG", name: "Minas Gerais" },
+  { abbr: "PA", name: "Pará" },
+  { abbr: "PB", name: "Paraíba" },
+  { abbr: "PR", name: "Paraná" },
+  { abbr: "PE", name: "Pernambuco" },
+  { abbr: "PI", name: "Piauí" },
+  { abbr: "RJ", name: "Rio de Janeiro" },
+  { abbr: "RN", name: "Rio Grande do Norte" },
+  { abbr: "RS", name: "Rio Grande do Sul" },
+  { abbr: "RO", name: "Rondônia" },
+  { abbr: "RR", name: "Roraima" },
+  { abbr: "SC", name: "Santa Catarina" },
+  { abbr: "SP", name: "São Paulo" },
+  { abbr: "SE", name: "Sergipe" },
+  { abbr: "TO", name: "Tocantins" },
+];
 
-const CATEGORIES = [
+const CITIES_BY_STATE = {
+  SP: ["São Paulo", "Campinas", "Santos", "Ribeirão Preto", "São José dos Campos", "Sorocaba", "Osasco", "São Bernardo do Campo", "Santo André", "Guarulhos"],
+  RJ: ["Rio de Janeiro", "Niterói", "Petrópolis", "Volta Redonda", "Nova Iguaçu", "Campos dos Goytacazes"],
+  MG: ["Belo Horizonte", "Uberlândia", "Contagem", "Juiz de Fora", "Betim", "Montes Claros", "Ribeirão das Neves"],
+  RS: ["Porto Alegre", "Caxias do Sul", "Pelotas", "Canoas", "Santa Maria", "Gravataí"],
+  PR: ["Curitiba", "Londrina", "Maringá", "Ponta Grossa", "Cascavel", "São José dos Pinhais"],
+  SC: ["Florianópolis", "Joinville", "Blumenau", "São José", "Criciúma", "Chapecó"],
+  BA: ["Salvador", "Feira de Santana", "Vitória da Conquista", "Camaçari", "Ilhéus"],
+  PE: ["Recife", "Caruaru", "Petrolina", "Olinda", "Paulista", "Jaboatão dos Guararapes"],
+  CE: ["Fortaleza", "Caucaia", "Juazeiro do Norte", "Maracanaú", "Sobral"],
+  GO: ["Goiânia", "Aparecida de Goiânia", "Anápolis", "Rio Verde", "Luziânia"],
+  DF: ["Brasília", "Taguatinga", "Ceilândia", "Samambaia", "Águas Claras"],
+  AM: ["Manaus", "Parintins", "Itacoatiara"],
+  PA: ["Belém", "Ananindeua", "Santarém", "Marabá"],
+  MA: ["São Luís", "Imperatriz", "Timon", "Caxias"],
+  MT: ["Cuiabá", "Várzea Grande", "Rondonópolis", "Sinop"],
+  MS: ["Campo Grande", "Dourados", "Três Lagoas", "Corumbá"],
+  ES: ["Vitória", "Vila Velha", "Cariacica", "Serra", "Cachoeiro de Itapemirim"],
+  RN: ["Natal", "Mossoró", "Parnamirim", "Caicó"],
+  PB: ["João Pessoa", "Campina Grande", "Santa Rita", "Patos"],
+  AL: ["Maceió", "Arapiraca", "Rio Largo", "Palmeira dos Índios"],
+  PI: ["Teresina", "Parnaíba", "Picos", "Floriano"],
+  SE: ["Aracaju", "Nossa Senhora do Socorro", "Lagarto", "Itabaiana"],
+  RO: ["Porto Velho", "Ji-Paraná", "Ariquemes", "Vilhena"],
+  AC: ["Rio Branco", "Cruzeiro do Sul", "Sena Madureira"],
+  AP: ["Macapá", "Santana", "Laranjal do Jari"],
+  RR: ["Boa Vista", "Rorainópolis", "Caracaraí"],
+  TO: ["Palmas", "Araguaína", "Gurupi", "Porto Nacional"],
+};
+
+const PREDEFINED_CATEGORIES = [
   "Academia",
   "Pilates Studio",
   "Yoga Studio",
@@ -30,7 +89,7 @@ const inputBase = {
   height: 44,
   borderRadius: 8,
   fontFamily: "DM Sans, sans-serif",
-  fontSize: 14,
+  fontSize: 13,
   color: "#3A3838",
   background: "#FFFFFF",
   width: "100%",
@@ -52,9 +111,34 @@ const labelStyle = {
   marginBottom: 6,
 };
 
-// ─── Micro-components ─────────────────────────────────────────────────────────
+const pillStyle = {
+  display: "inline-flex",
+  alignItems: "center",
+  gap: 5,
+  background: "#F5EDD6",
+  color: "#8A6820",
+  fontFamily: "DM Sans, sans-serif",
+  fontSize: 12,
+  fontWeight: 500,
+  padding: "3px 8px 3px 10px",
+  borderRadius: 4,
+};
 
-/** Single-select dropdown with gold focus */
+// ─── useClickOutside ──────────────────────────────────────────────────────────
+
+function useClickOutside(ref, handler) {
+  useEffect(() => {
+    const listener = (e) => {
+      if (!ref.current || ref.current.contains(e.target)) return;
+      handler();
+    };
+    document.addEventListener("mousedown", listener);
+    return () => document.removeEventListener("mousedown", listener);
+  }, [ref, handler]);
+}
+
+// ─── GoldSelect ───────────────────────────────────────────────────────────────
+
 function GoldSelect({ value, onChange, children }) {
   const [focused, setFocused] = useState(false);
   return (
@@ -79,18 +163,36 @@ function GoldSelect({ value, onChange, children }) {
   );
 }
 
-/** Multi-select state dropdown with checkboxes */
-function StateMultiSelect({ selected, onChange }) {
-  const [open, setOpen] = useState(false);
-  const ref = useRef(null);
+// ─── StateMultiSelect ─────────────────────────────────────────────────────────
 
-  const toggle = (s) => {
-    onChange(selected.includes(s) ? selected.filter((x) => x !== s) : [...selected, s]);
-  };
-  const clearAll = (e) => { e.stopPropagation(); onChange([]); };
+function StateMultiSelect({ selected, onChange }) {
+  const { t } = useTranslation();
+  const [open, setOpen] = useState(false);
+  const [search, setSearch] = useState("");
+  const ref = useRef(null);
+  useClickOutside(ref, () => { setOpen(false); setSearch(""); });
+
+  const filtered = BR_STATES_FULL.filter(
+    (s) =>
+      s.abbr.toLowerCase().includes(search.toLowerCase()) ||
+      s.name.toLowerCase().includes(search.toLowerCase())
+  );
+
+  const toggle = (abbr) =>
+    onChange(selected.includes(abbr) ? selected.filter((x) => x !== abbr) : [...selected, abbr]);
+
+  const selectAll = (e) => { e.stopPropagation(); onChange(BR_STATES_FULL.map((s) => s.abbr)); };
+  const clearAll  = (e) => { e.stopPropagation(); onChange([]); };
+  const removeState = (abbr) => onChange(selected.filter((x) => x !== abbr));
+
+  const triggerLabel =
+    selected.length === 0
+      ? t("sales.search_states_placeholder", "All Brazil")
+      : t("sales.states_selected", { count: selected.length, defaultValue: `${selected.length} states selected` });
 
   return (
-    <div className="relative" ref={ref}>
+    <div ref={ref} style={{ position: "relative" }}>
+      {/* Trigger */}
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
@@ -104,43 +206,318 @@ function StateMultiSelect({ selected, onChange }) {
           paddingRight: 12,
         }}
       >
-        <span style={{ color: selected.length ? "#3A3838" : "#B0ADA8" }}>
-          {selected.length === 0
-            ? "Selecione estados…"
-            : `${selected.length} estado${selected.length > 1 ? "s" : ""} selecionado${selected.length > 1 ? "s" : ""}`}
-        </span>
-        <span className="flex items-center gap-1">
-          {selected.length > 0 && (
-            <span
-              onClick={clearAll}
-              style={{ fontSize: 11, color: "#B0ADA8", cursor: "pointer", lineHeight: 1 }}
-            >
-              <X size={12} />
-            </span>
-          )}
-          <ChevronDown size={13} className="text-we-mid-gray" />
-        </span>
+        <span style={{ color: selected.length ? "#3A3838" : "#B0ADA8" }}>{triggerLabel}</span>
+        <ChevronDown size={13} className="text-we-mid-gray" />
       </button>
 
+      {/* Dropdown */}
       {open && (
         <div
-          className="absolute z-50 w-full bg-white rounded-md mt-1 shadow-md overflow-auto"
-          style={{ border: "1px solid #D0C5B2", maxHeight: 220 }}
+          style={{
+            position: "absolute",
+            zIndex: 50,
+            top: "100%",
+            left: 0,
+            right: 0,
+            marginTop: 4,
+            background: "#FFFFFF",
+            border: "1px solid #D0C5B2",
+            borderRadius: 8,
+            boxShadow: "0 4px 16px rgba(0,0,0,0.08)",
+            maxHeight: 300,
+            display: "flex",
+            flexDirection: "column",
+            overflow: "hidden",
+          }}
         >
-          {BR_STATES.map((s) => (
-            <label
-              key={s}
-              className="flex items-center gap-3 px-4 py-2.5 cursor-pointer hover:bg-[#F8F6F3]"
-              style={{ fontFamily: "DM Sans, sans-serif", fontSize: 13, color: "#3A3838" }}
+          {/* Search */}
+          <div style={{ padding: "8px 12px", borderBottom: "1px solid #E8E5E0", flexShrink: 0 }}>
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search states..."
+              autoFocus
+              style={{
+                width: "100%",
+                border: "none",
+                outline: "none",
+                fontFamily: "DM Sans, sans-serif",
+                fontSize: 13,
+                color: "#3A3838",
+                background: "transparent",
+              }}
+            />
+          </div>
+          {/* Select all / Clear all */}
+          <div style={{ display: "flex", gap: 16, padding: "6px 12px", borderBottom: "1px solid #E8E5E0", flexShrink: 0 }}>
+            <button
+              type="button"
+              onClick={selectAll}
+              style={{ fontFamily: "DM Sans, sans-serif", fontSize: 11, color: "#C9A84C", background: "none", border: "none", cursor: "pointer", padding: 0 }}
             >
-              <input
-                type="checkbox"
-                className="accent-we-gold"
-                checked={selected.includes(s)}
-                onChange={() => toggle(s)}
-              />
-              {s}
-            </label>
+              {t("sales.select_all", "Select all")}
+            </button>
+            <button
+              type="button"
+              onClick={clearAll}
+              style={{ fontFamily: "DM Sans, sans-serif", fontSize: 11, color: "#B0ADA8", background: "none", border: "none", cursor: "pointer", padding: 0 }}
+            >
+              {t("sales.clear_all", "Clear all")}
+            </button>
+          </div>
+          {/* State list */}
+          <div style={{ overflowY: "auto", flex: 1 }}>
+            {filtered.map((s) => (
+              <label
+                key={s.abbr}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 10,
+                  padding: "8px 12px",
+                  cursor: "pointer",
+                  fontFamily: "DM Sans, sans-serif",
+                  fontSize: 13,
+                  color: "#3A3838",
+                }}
+                className="hover:bg-[#F8F6F3]"
+              >
+                <input
+                  type="checkbox"
+                  className="accent-we-gold"
+                  checked={selected.includes(s.abbr)}
+                  onChange={() => toggle(s.abbr)}
+                  style={{ flexShrink: 0 }}
+                />
+                <span style={{ fontWeight: 600, minWidth: 28 }}>{s.abbr}</span>
+                <span style={{ color: "#6B6868" }}>— {s.name}</span>
+              </label>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Selected pills */}
+      {selected.length > 0 && (
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 8 }}>
+          {selected.map((abbr) => {
+            const stateObj = BR_STATES_FULL.find((s) => s.abbr === abbr);
+            return (
+              <span key={abbr} style={pillStyle}>
+                <span style={{ fontWeight: 600 }}>{abbr}</span>
+                {stateObj && ` — ${stateObj.name}`}
+                <button
+                  type="button"
+                  onClick={() => removeState(abbr)}
+                  style={{ lineHeight: 0, color: "#C9A84C", background: "none", border: "none", cursor: "pointer", padding: 0 }}
+                >
+                  <X size={11} />
+                </button>
+              </span>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ─── CitySearchDropdown ───────────────────────────────────────────────────────
+
+function CitySearchDropdown({ cities, onChange, selectedStates }) {
+  const { t } = useTranslation();
+  const [open, setOpen] = useState(false);
+  const [search, setSearch] = useState("");
+  const ref = useRef(null);
+  useClickOutside(ref, () => { setOpen(false); setSearch(""); });
+
+  // Selected states first, then the rest
+  const stateOrder =
+    selectedStates.length > 0
+      ? [...selectedStates, ...BR_STATES_FULL.map((s) => s.abbr).filter((a) => !selectedStates.includes(a))]
+      : BR_STATES_FULL.map((s) => s.abbr);
+
+  const matchedGroups = stateOrder
+    .filter((abbr) => CITIES_BY_STATE[abbr])
+    .map((abbr) => {
+      const stateName = BR_STATES_FULL.find((s) => s.abbr === abbr)?.name || abbr;
+      const matchingCities = search
+        ? CITIES_BY_STATE[abbr].filter((c) => c.toLowerCase().includes(search.toLowerCase()))
+        : CITIES_BY_STATE[abbr];
+      return { abbr, stateName, matchingCities };
+    })
+    .filter((g) => g.matchingCities.length > 0);
+
+  const addCity = (city) => {
+    if (!cities.includes(city)) onChange([...cities, city]);
+    setSearch("");
+  };
+
+  const removeCity = (city) => onChange(cities.filter((c) => c !== city));
+
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter" && search.trim()) {
+      e.preventDefault();
+      addCity(search.trim());
+    }
+  };
+
+  // Check if custom entry option should show
+  const exactMatch = matchedGroups.some((g) => g.matchingCities.some((c) => c.toLowerCase() === search.trim().toLowerCase()));
+  const showCustom = search.trim().length > 0 && !exactMatch;
+
+  const triggerLabel =
+    cities.length === 0
+      ? t("sales.search_cities_placeholder", "Optional — refine by city")
+      : t("sales.cities_selected", { count: cities.length, defaultValue: `${cities.length} cities selected` });
+
+  return (
+    <div ref={ref} style={{ position: "relative" }}>
+      {/* Trigger */}
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        style={{
+          ...inputBase,
+          border: open ? "1.5px solid #C9A84C" : "1px solid #D0C5B2",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          cursor: "pointer",
+          paddingRight: 12,
+        }}
+      >
+        <span style={{ color: cities.length ? "#3A3838" : "#B0ADA8" }}>{triggerLabel}</span>
+        <ChevronDown size={13} className="text-we-mid-gray" />
+      </button>
+
+      {/* Dropdown */}
+      {open && (
+        <div
+          style={{
+            position: "absolute",
+            zIndex: 50,
+            top: "100%",
+            left: 0,
+            right: 0,
+            marginTop: 4,
+            background: "#FFFFFF",
+            border: "1px solid #D0C5B2",
+            borderRadius: 8,
+            boxShadow: "0 4px 16px rgba(0,0,0,0.08)",
+            maxHeight: 340,
+            display: "flex",
+            flexDirection: "column",
+            overflow: "hidden",
+          }}
+        >
+          {/* Search input */}
+          <div style={{ padding: "8px 12px", borderBottom: "1px solid #E8E5E0", flexShrink: 0 }}>
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              onKeyDown={handleKeyDown}
+              placeholder={t("sales.search_cities_hint", "Select states or type any city")}
+              autoFocus
+              style={{
+                width: "100%",
+                border: "none",
+                outline: "none",
+                fontFamily: "DM Sans, sans-serif",
+                fontSize: 13,
+                color: "#3A3838",
+                background: "transparent",
+              }}
+            />
+          </div>
+
+          {/* List */}
+          <div style={{ overflowY: "auto", flex: 1 }}>
+            {/* Add custom city */}
+            {showCustom && (
+              <div
+                onClick={() => addCity(search.trim())}
+                style={{
+                  padding: "10px 12px",
+                  fontFamily: "DM Sans, sans-serif",
+                  fontSize: 13,
+                  color: "#C9A84C",
+                  cursor: "pointer",
+                  borderBottom: "1px solid #E8E5E0",
+                }}
+                className="hover:bg-[#F8F6F3]"
+              >
+                {t("sales.custom_city", { city: search.trim(), defaultValue: `Add "${search.trim()}"` })}
+              </div>
+            )}
+
+            {matchedGroups.map(({ abbr, stateName, matchingCities }) => (
+              <div key={abbr}>
+                <div
+                  style={{
+                    fontFamily: "DM Sans, sans-serif",
+                    fontSize: 10,
+                    fontWeight: 500,
+                    letterSpacing: "0.1em",
+                    textTransform: "uppercase",
+                    color: "#B0ADA8",
+                    padding: "8px 12px 3px",
+                  }}
+                >
+                  {abbr} — {stateName}
+                </div>
+                {matchingCities.map((city) => {
+                  const isSelected = cities.includes(city);
+                  return (
+                    <div
+                      key={city}
+                      onClick={() => (isSelected ? removeCity(city) : addCity(city))}
+                      style={{
+                        padding: "7px 16px",
+                        fontFamily: "DM Sans, sans-serif",
+                        fontSize: 13,
+                        color: isSelected ? "#C9A84C" : "#3A3838",
+                        fontWeight: isSelected ? 500 : 400,
+                        cursor: "pointer",
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                      }}
+                      className="hover:bg-[#F8F6F3]"
+                    >
+                      {city}
+                      {isSelected && <X size={11} color="#C9A84C" />}
+                    </div>
+                  );
+                })}
+              </div>
+            ))}
+
+            {matchedGroups.length === 0 && !showCustom && (
+              <div style={{ fontFamily: "DM Sans, sans-serif", fontSize: 13, color: "#B0ADA8", padding: "14px 16px" }}>
+                {t("sales.search_cities_hint", "Select states or type any city")}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Selected pills */}
+      {cities.length > 0 && (
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 8 }}>
+          {cities.map((city) => (
+            <span key={city} style={pillStyle}>
+              {city}
+              <button
+                type="button"
+                onClick={() => removeCity(city)}
+                style={{ lineHeight: 0, color: "#C9A84C", background: "none", border: "none", cursor: "pointer", padding: 0 }}
+              >
+                <X size={11} />
+              </button>
+            </span>
           ))}
         </div>
       )}
@@ -148,109 +525,41 @@ function StateMultiSelect({ selected, onChange }) {
   );
 }
 
-/** City tag input — type + Enter or comma to add */
-function CityTagInput({ cities, onChange }) {
-  const [draft, setDraft] = useState("");
-
-  const addCity = (raw) => {
-    const trimmed = raw.trim();
-    if (trimmed && !cities.includes(trimmed)) {
-      onChange([...cities, trimmed]);
-    }
-    setDraft("");
-  };
-
-  const handleKeyDown = (e) => {
-    if (e.key === "Enter" || e.key === ",") {
-      e.preventDefault();
-      addCity(draft);
-    } else if (e.key === "Backspace" && draft === "" && cities.length > 0) {
-      onChange(cities.slice(0, -1));
-    }
-  };
-
-  const removeCity = (city) => onChange(cities.filter((c) => c !== city));
-
-  return (
-    <div
-      style={{
-        minHeight: 44,
-        borderRadius: 8,
-        border: "1px solid #D0C5B2",
-        background: "#FFFFFF",
-        display: "flex",
-        flexWrap: "wrap",
-        alignItems: "center",
-        gap: 6,
-        padding: "6px 10px",
-        cursor: "text",
-        transition: "border 150ms",
-        boxSizing: "border-box",
-      }}
-      onClick={(e) => e.currentTarget.querySelector("input")?.focus()}
-    >
-      {cities.map((city) => (
-        <span
-          key={city}
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 5,
-            background: "#F5EDD6",
-            color: "#8A6820",
-            fontFamily: "DM Sans, sans-serif",
-            fontSize: 12,
-            fontWeight: 500,
-            padding: "3px 8px 3px 10px",
-            borderRadius: 999,
-          }}
-        >
-          {city}
-          <button type="button" onClick={() => removeCity(city)} style={{ lineHeight: 0, color: "#C9A84C", background: "none", border: "none", cursor: "pointer", padding: 0 }}>
-            <X size={11} />
-          </button>
-        </span>
-      ))}
-      <input
-        type="text"
-        value={draft}
-        onChange={(e) => setDraft(e.target.value)}
-        onKeyDown={handleKeyDown}
-        onBlur={() => { if (draft.trim()) addCity(draft); }}
-        placeholder={cities.length === 0 ? "Digite uma cidade e pressione Enter…" : ""}
-        style={{
-          flex: 1,
-          minWidth: 160,
-          border: "none",
-          outline: "none",
-          background: "transparent",
-          fontFamily: "DM Sans, sans-serif",
-          fontSize: 14,
-          color: "#3A3838",
-        }}
-      />
-    </div>
-  );
-}
-
 // ─── Main component ───────────────────────────────────────────────────────────
 
 export default function LeadGeneration({ onImport }) {
-  const [country, setCountry]     = useState("BR");
-  const [states, setStates]       = useState([]);
-  const [cities, setCities]       = useState([]);
-  const [radius, setRadius]       = useState(25);
-  const [categories, setCategories] = useState([]);
-  const [minRating, setMinRating] = useState(4.0);
+  const { t } = useTranslation();
 
-  const [loading, setLoading]   = useState(false);
-  const [leads, setLeads]       = useState(null);   // null = not searched yet
-  const [error, setError]       = useState("");
+  const [country, setCountry]           = useState("BR");
+  const [states, setStates]             = useState([]);
+  const [cities, setCities]             = useState([]);
+  const [categories, setCategories]     = useState([]);
+  const [customCatInput, setCustomCatInput] = useState("");
+  const [minRating, setMinRating]       = useState(0);
 
-  const canSearch = cities.length > 0 && categories.length > 0 && !loading;
+  const [loading, setLoading] = useState(false);
+  const [leads, setLeads]     = useState(null);
+  const [error, setError]     = useState("");
+
+  // Always enabled as long as at least one category is selected
+  const canSearch = categories.length > 0 && !loading;
 
   const toggleCategory = (cat) =>
-    setCategories((prev) => prev.includes(cat) ? prev.filter((c) => c !== cat) : [...prev, cat]);
+    setCategories((prev) =>
+      prev.includes(cat) ? prev.filter((c) => c !== cat) : [...prev, cat]
+    );
+
+  const addCustomCategory = () => {
+    const trimmed = customCatInput.trim();
+    if (trimmed && !categories.includes(trimmed)) {
+      setCategories((prev) => [...prev, trimmed]);
+    }
+    setCustomCatInput("");
+  };
+
+  const combinationCount = cities.length > 0
+    ? cities.length * categories.length
+    : (states.length > 0 ? states.length * categories.length : categories.length);
 
   const handleSearch = async () => {
     if (!canSearch) return;
@@ -266,25 +575,32 @@ export default function LeadGeneration({ onImport }) {
           countries: [country],
           states,
           cities,
-          radius_km: radius,
           categories,
           min_rating: minRating,
         }),
       });
 
+      if (!resp.ok) {
+        const data = await resp.json().catch(() => ({}));
+        setError(data.reason || data.message || t("sales.api_connection_error"));
+        return;
+      }
+
       const data = await resp.json();
 
-      if (!resp.ok || data.status === "error") {
-        setError(data.message || "Erro ao buscar leads. Verifique a API.");
+      if (data.status === "error") {
+        setError(data.reason || data.message || t("sales.api_connection_error"));
       } else {
         setLeads(data.leads || []);
       }
-    } catch (e) {
-      setError("Não foi possível conectar ao servidor. Verifique se a API está rodando.");
+    } catch {
+      setError(t("sales.api_connection_error"));
     } finally {
       setLoading(false);
     }
   };
+
+  const customCategories = categories.filter((c) => !PREDEFINED_CATEGORIES.includes(c));
 
   return (
     <div className="space-y-8">
@@ -294,11 +610,11 @@ export default function LeadGeneration({ onImport }) {
           Parâmetros de busca
         </p>
 
-        <div className="grid grid-cols-2 gap-5">
+        <div className="space-y-5">
 
-          {/* Country */}
-          <div className="col-span-2">
-            <label style={labelStyle}>País</label>
+          {/* 1. Country */}
+          <div>
+            <label style={labelStyle}>{t("sales.search_country", "Country")}</label>
             <GoldSelect value={country} onChange={(e) => setCountry(e.target.value)}>
               {COUNTRIES.map((c) => (
                 <option key={c.code} value={c.code}>{c.label}</option>
@@ -306,49 +622,24 @@ export default function LeadGeneration({ onImport }) {
             </GoldSelect>
           </div>
 
-          {/* States multi-select */}
-          <div className="col-span-2">
-            <label style={labelStyle}>Estados</label>
+          {/* 2. States */}
+          <div>
+            <label style={labelStyle}>{t("sales.search_states", "States")}</label>
             <StateMultiSelect selected={states} onChange={setStates} />
           </div>
 
-          {/* Cities tag input */}
-          <div className="col-span-2">
-            <label style={labelStyle}>Cidades</label>
-            <CityTagInput cities={cities} onChange={setCities} />
-            {cities.length === 0 && (
-              <p style={{ fontFamily: "DM Sans", fontSize: 11, color: "#B0ADA8", marginTop: 4 }}>
-                Adicione ao menos uma cidade para buscar.
-              </p>
-            )}
+          {/* 3. Cities */}
+          <div>
+            <label style={labelStyle}>{t("sales.search_cities", "Cities")}</label>
+            <CitySearchDropdown cities={cities} onChange={setCities} selectedStates={states} />
           </div>
 
-          {/* Radius slider */}
-          <div className="col-span-2">
-            <label style={labelStyle}>
-              Raio de busca —{" "}
-              <span style={{ color: "#C9A84C", fontWeight: 500 }}>{radius} km</span>
-            </label>
-            <div className="flex items-center gap-4">
-              <span className="font-mono text-xs text-we-mid-gray">1km</span>
-              <input
-                type="range"
-                min={1}
-                max={100}
-                value={radius}
-                onChange={(e) => setRadius(Number(e.target.value))}
-                className="flex-1 accent-we-gold"
-                style={{ height: 4, cursor: "pointer" }}
-              />
-              <span className="font-mono text-xs text-we-mid-gray">100km</span>
-            </div>
-          </div>
-
-          {/* Category pills */}
-          <div className="col-span-2">
-            <label style={labelStyle}>Categoria (múltipla seleção)</label>
+          {/* 4. Business Category */}
+          <div>
+            <label style={labelStyle}>{t("sales.search_category", "Business Category")}</label>
             <div className="flex flex-wrap gap-2 mt-1">
-              {CATEGORIES.map((cat) => {
+              {/* Pre-defined category pills */}
+              {PREDEFINED_CATEGORIES.map((cat) => {
                 const active = categories.includes(cat);
                 return (
                   <button
@@ -362,8 +653,8 @@ export default function LeadGeneration({ onImport }) {
                       letterSpacing: "0.04em",
                       padding: "6px 14px",
                       borderRadius: 999,
-                      border: active ? "1px solid #C9A84C" : "1px solid #D0C5B2",
-                      background: active ? "#C9A84C" : "#FFFFFF",
+                      border: active ? "none" : "1px solid #D0C5B2",
+                      background: active ? "#111110" : "#FFFFFF",
                       color: active ? "#FFFFFF" : "#6B6868",
                       cursor: "pointer",
                       transition: "all 150ms",
@@ -373,19 +664,106 @@ export default function LeadGeneration({ onImport }) {
                   </button>
                 );
               })}
+              {/* Custom category pills */}
+              {customCategories.map((cat) => (
+                <span
+                  key={cat}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 5,
+                    fontFamily: "DM Sans, sans-serif",
+                    fontSize: 12,
+                    fontWeight: 500,
+                    letterSpacing: "0.04em",
+                    padding: "6px 8px 6px 14px",
+                    borderRadius: 999,
+                    background: "#111110",
+                    color: "#FFFFFF",
+                  }}
+                >
+                  {cat}
+                  <button
+                    type="button"
+                    onClick={() => setCategories((prev) => prev.filter((c) => c !== cat))}
+                    style={{ lineHeight: 0, color: "rgba(255,255,255,0.6)", background: "none", border: "none", cursor: "pointer", padding: 0 }}
+                  >
+                    <X size={11} />
+                  </button>
+                </span>
+              ))}
             </div>
-            {categories.length === 0 && (
-              <p style={{ fontFamily: "DM Sans", fontSize: 11, color: "#B0ADA8", marginTop: 4 }}>
-                Selecione ao menos uma categoria.
-              </p>
-            )}
+
+            {/* Custom category input */}
+            <div style={{ display: "flex", gap: 8, marginTop: 10 }}>
+              <input
+                type="text"
+                value={customCatInput}
+                onChange={(e) => setCustomCatInput(e.target.value)}
+                onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); addCustomCategory(); } }}
+                placeholder={t("sales.category_custom_placeholder", "Add custom category...")}
+                style={{
+                  ...inputBase,
+                  border: "1px solid #D0C5B2",
+                  flex: 1,
+                }}
+                onFocus={(e) => (e.currentTarget.style.border = "1.5px solid #C9A84C")}
+                onBlur={(e) => (e.currentTarget.style.border = "1px solid #D0C5B2")}
+              />
+              <button
+                type="button"
+                onClick={addCustomCategory}
+                style={{
+                  width: 44,
+                  height: 44,
+                  borderRadius: 8,
+                  border: "1px solid #D0C5B2",
+                  background: "#FFFFFF",
+                  cursor: "pointer",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  flexShrink: 0,
+                  transition: "border 150ms",
+                }}
+              >
+                <Plus size={16} color="#6B6868" />
+              </button>
+            </div>
+            <p style={{ fontFamily: "DM Sans", fontSize: 11, color: "#B0ADA8", marginTop: 4 }}>
+              {t("sales.category_custom_hint", "Press Enter to add")}
+            </p>
           </div>
 
-          {/* Min Rating */}
-          <div className="col-span-2">
-            <label style={labelStyle}>Rating mínimo Google</label>
-            <div className="flex items-center gap-3 mt-1">
-              {[3.0, 3.5, 4.0, 4.5, 5.0].map((r) => (
+          {/* 5. Min Rating */}
+          <div>
+            <label style={labelStyle}>{t("sales.search_rating", "Min Rating")}</label>
+            <div className="flex items-center flex-wrap gap-2 mt-1">
+              {/* "All" option */}
+              <button
+                type="button"
+                onClick={() => setMinRating(0)}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  padding: "7px 14px",
+                  borderRadius: 8,
+                  border: "none",
+                  background: minRating === 0 ? "#111110" : "#FFFFFF",
+                  color: minRating === 0 ? "#FFFFFF" : "#6B6868",
+                  fontFamily: "DM Sans, sans-serif",
+                  fontSize: 12,
+                  fontWeight: 500,
+                  cursor: "pointer",
+                  transition: "all 150ms",
+                  ...(minRating !== 0 && { border: "1px solid #D0C5B2" }),
+                }}
+              >
+                {t("sales.rating_all", "All")}
+              </button>
+
+              {/* Star options */}
+              {[1.0, 2.0, 3.0, 3.5, 4.0, 4.5, 5.0].map((r) => (
                 <button
                   key={r}
                   type="button"
@@ -415,7 +793,7 @@ export default function LeadGeneration({ onImport }) {
                       fontWeight: 500,
                     }}
                   >
-                    {r.toFixed(1)}+
+                    {r % 1 === 0 ? `${r.toFixed(0)}` : `${r}`}+
                   </span>
                 </button>
               ))}
@@ -423,7 +801,7 @@ export default function LeadGeneration({ onImport }) {
           </div>
         </div>
 
-        {/* Search button */}
+        {/* 6. Search button — always enabled when category selected */}
         <button
           onClick={handleSearch}
           disabled={!canSearch}
@@ -461,19 +839,23 @@ export default function LeadGeneration({ onImport }) {
                   display: "inline-block",
                 }}
               />
-              Buscando…
+              {t("sales.searching_combinations", { count: combinationCount })}
+            </>
+          ) : leads !== null ? (
+            <>
+              <Search size={15} />
+              {t("sales.leads_found", { count: leads.length, defaultValue: `${leads.length} leads found` })}
             </>
           ) : (
             <>
               <Search size={15} />
-              Buscar Leads
+              {t("sales.search_button", "Search")}
             </>
           )}
         </button>
 
-        {/* Inline error */}
         {error && (
-          <p style={{ fontFamily: "DM Sans", fontSize: 12, color: "#C0504D", marginTop: 10, textAlign: "center" }}>
+          <p style={{ fontFamily: "DM Sans", fontSize: 12, color: "#8A3030", marginTop: 10, textAlign: "center" }}>
             {error}
           </p>
         )}
@@ -483,11 +865,13 @@ export default function LeadGeneration({ onImport }) {
       {leads !== null && (
         <div className="space-y-3">
           <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray">
-            Resultados — {cities.join(", ")}
-            {states.length > 0 && ` · ${states.join(", ")}`}
-            {` · ${radius}km · ★ ${minRating.toFixed(1)}+`}
+            {states.length > 0
+              ? states.join(", ")
+              : t("sales.all_brazil", "All Brazil")}
+            {cities.length > 0 && ` · ${cities.join(", ")}`}
+            {` · ★ ${minRating.toFixed(1)}+`}
           </p>
-          <LeadResults leads={leads} onImport={onImport} />
+          <LeadResults leads={leads} onImport={onImport} categories={categories} states={states} />
         </div>
       )}
 

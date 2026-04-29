@@ -48,3 +48,11 @@ Thumbs.db
 
 # Claude Code local state
 .claude/settings.local.json
+
+# Gmail OAuth credentials & tokens
+config/gmail_credentials.json
+config/gmail_token.json
+
+# Duplicate files with spaces
+backoffice/package-lock\ 2.json
+backoffice/src/pages/Dashboard\ 2.jsx

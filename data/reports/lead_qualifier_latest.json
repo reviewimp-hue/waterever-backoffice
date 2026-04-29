@@ -1,0 +1,13 @@
+{
+  "run_at": "2026-04-21T11:42:10.939939+00:00",
+  "leads_evaluated": 1,
+  "leads_classified": 0,
+  "qualified": 0,
+  "hot": 0,
+  "cold": 0,
+  "hot_leads": [],
+  "qualified_leads": [],
+  "all_results": [],
+  "status": "ok",
+  "summary": "Qualified 0 leads: 0 qualified, 0 hot, 0 cold."
+}

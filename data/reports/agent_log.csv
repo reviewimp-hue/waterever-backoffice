@@ -1,0 +1,322 @@
+timestamp,agent,department,status,summary
+2026-04-20T11:57:11.135248+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T11:57:14.505356+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T11:57:17.853379+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T11:57:22.550971+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T11:58:22.059518+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T11:58:22.098888+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T11:58:22.137328+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T11:58:22.175314+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:10:03.001440+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:10:03.002595+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:10:03.003430+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:10:03.004218+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:11:49.142881+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:11:49.144998+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:11:49.146319+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:11:49.147341+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:11:50.084946+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:11:50.086960+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:11:50.088764+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:11:50.090146+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:11:52.744160+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:11:52.746188+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:11:52.747639+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:11:52.748470+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:11:53.277325+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:11:53.278696+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:11:53.279563+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:11:53.280105+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:11:53.790099+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:11:53.791237+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:11:53.792270+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:11:53.792916+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:12:29.265233+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:12:29.267822+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:12:29.269490+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:12:29.270480+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:12:29.914983+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:12:29.917780+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:12:29.919425+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:12:29.920534+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:13:30.017611+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:13:30.019837+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:13:30.021229+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:13:30.022118+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:13:30.889390+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:13:30.891149+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:13:30.892631+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:13:30.893655+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:13:31.891956+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:13:31.893705+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:13:31.894944+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:13:31.895753+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:13:32.859418+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:13:32.863051+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:13:32.864941+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:13:32.866372+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:13:33.506765+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:13:33.509108+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:13:33.510674+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:13:33.512149+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:13:34.474836+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:13:34.479234+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:13:34.480996+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:13:34.483853+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:13:34.657977+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:13:34.659431+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:13:34.660500+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:13:34.661217+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:13:34.839482+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:13:34.840811+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:13:34.842183+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:13:34.843081+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:13:35.023758+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:13:35.026432+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:13:35.046283+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:13:35.047416+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:13:35.188557+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:13:35.190241+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:13:35.191409+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:13:35.192115+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:13:35.360750+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:13:35.362426+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:13:35.363797+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:13:35.364690+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:13:35.507156+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:13:35.508542+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:13:35.509668+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:13:35.510378+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:13:35.681272+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:13:35.682537+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:13:35.683714+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:13:35.684548+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:13:35.835803+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:13:35.837359+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:13:35.838458+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:13:35.839402+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:14:19.726358+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:14:19.731033+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:14:19.732788+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:14:19.733737+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:14:20.976195+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:14:20.977297+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:14:20.978050+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:14:20.978561+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:14:21.870531+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:14:21.875153+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:14:21.876634+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:14:21.877512+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:14:22.623383+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:14:22.627350+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:14:22.628921+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:14:22.630004+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:14:23.397314+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:14:23.400884+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:14:23.403096+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:14:23.404612+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:14:24.226617+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:14:24.229926+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:14:24.231906+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:14:24.233248+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:14:24.688836+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:14:24.691140+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:14:24.692793+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:14:24.694465+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:14:25.339479+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:14:25.341135+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:14:25.342111+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:14:25.342660+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:14:25.702486+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:14:25.706884+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:14:25.708350+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:14:25.709475+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:14:25.955112+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:14:25.956632+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:14:25.958604+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:14:25.959620+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:14:26.120115+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:14:26.121812+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:14:26.124031+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:14:26.125323+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:14:26.295678+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:14:26.297669+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:14:26.299499+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:14:26.300516+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:14:26.479307+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:14:26.481303+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:14:26.482570+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:14:26.483341+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:14:26.659080+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:14:26.660964+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:14:26.662234+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:14:26.663211+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:14:59.895097+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:14:59.896447+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:14:59.897238+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:14:59.897805+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:16:08.598482+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:16:08.600440+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:16:08.601492+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:16:08.602236+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:20:14.476592+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:20:14.478923+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:20:14.480553+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:20:14.481509+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:20:21.855423+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:20:21.859064+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:20:21.861123+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:20:21.862370+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:20:27.300662+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:20:27.302770+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:20:27.304874+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:20:27.305763+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:20:28.804986+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:20:28.807961+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:20:28.809548+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:20:28.810932+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:21:09.532236+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:21:09.535977+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:21:09.537403+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:21:09.538683+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:21:10.673385+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:21:10.676149+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:21:10.677745+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:21:10.678711+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:21:10.886235+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:21:10.887799+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:21:10.889293+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:21:10.890278+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:21:11.479286+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:21:11.481022+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:21:11.482022+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:21:11.482692+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:21:54.430764+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:21:54.433864+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:21:54.434736+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:21:54.435306+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T12:23:21.833078+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T12:23:21.836409+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T12:23:21.838035+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T12:23:21.838847+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T13:00:18.390482+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T13:00:22.677275+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T13:00:25.626948+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T13:00:31.527515+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T13:00:31.529426+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T13:00:31.530456+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T13:00:31.531095+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T13:07:31.513621+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T13:07:31.517661+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T13:07:31.519582+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T13:07:31.521375+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T13:08:17.137826+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T13:08:17.222564+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T13:08:17.262824+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T15:00:30.720314+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T15:00:30.723720+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T15:00:30.725832+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T15:00:30.726948+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-20T15:01:22.876179+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-20T15:01:22.880411+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-20T15:01:22.883650+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,859.44."
+2026-04-20T15:01:22.885371+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,158.06 | 60d: R$ -8,934.26 | 90d: R$ -36,254.23"
+2026-04-21T05:36:05.015185+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-21T05:36:05.017560+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-21T05:36:05.018936+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -25,859.44."
+2026-04-21T05:36:05.019584+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 19,158.06 | 60d: R$ -6,934.26 | 90d: R$ -33,254.23"
+2026-04-21T06:39:28.387135+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-21T06:39:28.390069+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-21T06:39:28.392105+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -27,249.44."
+2026-04-21T06:39:28.393440+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 17,768.06 | 60d: R$ -9,714.26 | 90d: R$ -37,424.23"
+2026-04-21T06:40:24.171836+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-21T06:40:24.176988+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-21T06:40:24.179203+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -26,359.44."
+2026-04-21T06:40:24.180435+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 18,658.06 | 60d: R$ -7,934.26 | 90d: R$ -34,754.23"
+2026-04-21T06:40:43.364347+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-21T06:40:43.368996+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-21T06:40:43.371230+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -27,249.44."
+2026-04-21T06:40:43.372452+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 17,768.06 | 60d: R$ -9,714.26 | 90d: R$ -37,424.23"
+2026-04-21T06:41:19.782609+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-21T06:41:19.784957+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-21T06:41:19.787229+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -27,249.44."
+2026-04-21T06:41:19.788487+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 17,768.06 | 60d: R$ -9,714.26 | 90d: R$ -37,424.23"
+2026-04-21T07:16:24.269790+00:00,cogs_tracker,finance,ok,COGS tracked for 3 SKUs. 0 alerts.
+2026-04-21T07:16:24.271244+00:00,revenue_consolidator,finance,ok,"Revenue consolidated. 2026-04: R$ 5,230.07 across 10 orders. MoM: -9.1%"
+2026-04-21T07:16:24.273480+00:00,pl_report,finance,warning,"P&L generated for 2026-04. Net revenue: R$ 5,125.47. Gross margin: 53.5%. EBITDA: R$ -29,259.44."
+2026-04-21T07:16:24.274499+00:00,cashflow_projection,finance,warning,"Cash flow projected 90 days. 30d: R$ 15,758.06 | 60d: R$ -13,734.26 | 90d: R$ -43,454.23"
+2026-04-21T11:08:15.743484+00:00,email_outreach,sales,ok,"Email outreach: 0 sent, 0 failed out of 0 leads."
+2026-04-21T11:09:50.995301+00:00,email_outreach,sales,warning,"Email outreach: 0 sent, 1 failed out of 1 leads."
+2026-04-21T11:11:44.323038+00:00,email_outreach,sales,warning,"Email outreach: 0 sent, 1 failed out of 1 leads."
+2026-04-21T11:12:03.770735+00:00,email_outreach,sales,ok,"Email outreach: 1 sent, 0 failed out of 1 leads."
+2026-04-21T11:18:27.489075+00:00,email_outreach,sales,ok,"Email outreach: 0 sent, 0 failed out of 0 leads."
+2026-04-21T11:18:29.748087+00:00,email_outreach,sales,ok,"Email outreach: 0 sent, 0 failed out of 0 leads."
+2026-04-21T11:20:28.662093+00:00,lead_qualifier,sales,ok,"Qualified 1 leads: 0 qualified, 1 hot, 0 cold."
+2026-04-21T11:23:55.801756+00:00,lead_qualifier,sales,ok,"Qualified 1 leads: 0 qualified, 1 hot, 0 cold."
+2026-04-21T11:24:00.238176+00:00,email_outreach,sales,ok,"Email outreach: 0 sent, 0 failed out of 0 leads."
+2026-04-21T11:41:18.677243+00:00,lead_qualifier,sales,ok,"Qualified 0 leads: 0 qualified, 0 hot, 0 cold."
+2026-04-21T11:41:20.508749+00:00,lead_qualifier,sales,ok,"Qualified 0 leads: 0 qualified, 0 hot, 0 cold."
+2026-04-21T11:41:26.517731+00:00,lead_qualifier,sales,ok,"Qualified 0 leads: 0 qualified, 0 hot, 0 cold."
+2026-04-21T11:42:09.957743+00:00,email_outreach,sales,ok,"Email outreach: 0 sent, 0 failed out of 0 leads."
+2026-04-21T11:42:11.425034+00:00,lead_qualifier,sales,ok,"Qualified 0 leads: 0 qualified, 0 hot, 0 cold."
+2026-04-21T11:55:10.276446+00:00,inventory_tracker,supply_chain,ok,Stock scan: 3 SKUs. 0 alerts. 0 POs created.
+2026-04-21T11:55:10.768704+00:00,expiry_monitor,supply_chain,ok,"Expiry scan: 0 at-risk batches, R$ 0.00 at risk."
+2026-04-21T11:55:10.903155+00:00,production_scheduler,supply_chain,ok,Production schedule: 3 SKUs analyzed. 0 require attention.
+2026-04-21T11:55:10.977039+00:00,copacker_log,supply_chain,ok,Copacker log: 1 batches analyzed. Avg yield: 100.0%. 0 alerts.
+2026-04-21T11:55:11.050085+00:00,supplier_tracker,supply_chain,warning,Supplier tracker: 4 evaluated. 1 flagged for review.
+2026-04-21T12:10:14.982957+00:00,inventory_tracker,supply_chain,ok,Stock scan: 3 SKUs. 0 alerts. 0 POs created.
+2026-04-21T12:10:14.983340+00:00,low_stock_alert,supply_chain,ok,No stock alerts to send.
+2026-04-21T12:10:14.984066+00:00,expiry_monitor,supply_chain,ok,"Expiry scan: 0 at-risk batches, R$ 0.00 at risk."
+2026-04-21T12:10:14.985014+00:00,production_scheduler,supply_chain,ok,Production schedule: 3 SKUs analyzed. 0 require attention.
+2026-04-21T12:10:14.985592+00:00,copacker_log,supply_chain,ok,Copacker log: 1 batches analyzed. Avg yield: 100.0%. 0 alerts.
+2026-04-21T12:10:14.986084+00:00,supplier_tracker,supply_chain,warning,Supplier tracker: 4 evaluated. 1 flagged for review.
+2026-04-21T12:35:37.121163+00:00,inventory_tracker,supply_chain,ok,Stock scan: 3 SKUs. 0 alerts. 0 POs created.
+2026-04-21T12:35:37.122064+00:00,low_stock_alert,supply_chain,ok,No stock alerts to send.
+2026-04-21T12:35:37.122869+00:00,expiry_monitor,supply_chain,ok,"Expiry scan: 0 at-risk batches, R$ 0.00 at risk."
+2026-04-21T12:35:37.124741+00:00,production_scheduler,supply_chain,ok,Production schedule: 3 SKUs analyzed. 0 require attention.
+2026-04-21T12:35:37.125660+00:00,copacker_log,supply_chain,ok,Copacker log: 1 batches analyzed. Avg yield: 100.0%. 0 alerts.
+2026-04-21T12:35:37.127361+00:00,supplier_tracker,supply_chain,warning,Supplier tracker: 4 evaluated. 1 flagged for review.
+2026-04-21T15:11:27.557100+00:00,content_calendar,marketing,ok,Content calendar generated: 0 posts for week 2026-04-27.
+2026-04-21T15:11:36.853525+00:00,instagram_caption,marketing,ok,Caption generated for WE-001 reels (brand_awareness) — pending approval.
+2026-04-21T15:12:01.211323+00:00,tiktok_script,marketing,ok,TikTok script generated for WE-003 30s — pending approval.
+2026-04-21T15:12:26.643665+00:00,performance_report,marketing,ok,Performance report generated. Overall score: 62/100.
+2026-04-21T15:12:54.061342+00:00,content_calendar,marketing,ok,Content calendar generated: 0 posts for week 2026-04-27.
+2026-04-21T15:13:02.525151+00:00,instagram_caption,marketing,ok,Caption generated for WE-001 reels (brand_awareness) — pending approval.
+2026-04-21T15:13:12.894516+00:00,instagram_caption,marketing,ok,Caption generated for WE-002 feed (conversion) — pending approval.
+2026-04-21T15:13:22.915795+00:00,instagram_caption,marketing,ok,Caption generated for WE-003 carousel (engagement) — pending approval.
+2026-04-21T15:13:46.019303+00:00,tiktok_script,marketing,ok,TikTok script generated for WE-001 30s — pending approval.
+2026-04-21T15:14:13.096447+00:00,performance_report,marketing,ok,Performance report generated. Overall score: 62/100.
+2026-04-21T15:31:05.989618+00:00,content_calendar,marketing,ok,Content calendar generated: 0 posts for week 2026-04-27.
+2026-04-21T15:34:07.751976+00:00,content_calendar,marketing,ok,Content calendar generated: 7 posts for week 2026-04-27.
+2026-04-21T15:34:56.907155+00:00,content_calendar,marketing,ok,Content calendar generated: 7 posts for week 2026-04-27.
+2026-04-21T15:35:05.525572+00:00,instagram_caption,marketing,ok,Caption generated for WE-001 reels (brand_awareness) — pending approval.
+2026-04-21T15:35:28.166935+00:00,tiktok_script,marketing,ok,TikTok script generated for WE-003 30s — pending approval.
+2026-04-21T15:35:52.179400+00:00,performance_report,marketing,ok,Performance report generated. Overall score: 67/100.
+2026-04-22T07:04:52.676821+00:00,market_intelligence,marketing,warning,"Market intelligence: 0 articles, 0 trends found."
+2026-04-22T07:06:27.136653+00:00,market_intelligence,marketing,warning,"Market intelligence: 0 articles, 0 trends found."
+2026-04-22T07:06:51.373286+00:00,market_intelligence,marketing,warning,"Market intelligence: 0 articles, 0 trends found."
+2026-04-22T07:07:58.605533+00:00,market_intelligence,marketing,warning,"Market intelligence: 0 articles, 0 trends found."
+2026-04-22T07:11:27.717061+00:00,market_intelligence,marketing,warning,"Market intelligence: 0 articles, 0 trends found."
+2026-04-22T07:16:39.849478+00:00,market_intelligence,marketing,warning,"Market intelligence: 0 articles, 0 trends found."
+2026-04-22T07:24:05.373571+00:00,market_intelligence,marketing,warning,"Market intelligence: 0 articles, 0 trends found."
+2026-04-22T07:35:28.100401+00:00,market_intelligence,marketing,warning,"Market intelligence: 0 articles, 0 trends found."
+2026-04-22T08:27:02.124262+00:00,market_intelligence,marketing,warning,"Market intelligence: 0 articles, 0 trends found."
+2026-04-22T08:29:23.444600+00:00,market_intelligence,marketing,warning,"Market intelligence: 0 articles, 0 trends found."
+2026-04-22T08:30:53.178286+00:00,market_intelligence,marketing,warning,"Market intelligence: 0 articles, 0 trends found."
+2026-04-24T06:58:25.036426+00:00,market_intelligence,marketing,warning,"Market intelligence: 0 articles, 0 trends found."
+2026-04-24T11:16:08.125781+00:00,market_intelligence,marketing,warning,"Market intelligence: 0 articles, 0 trends found."
+2026-04-24T11:16:44.505631+00:00,market_intelligence,marketing,warning,"Market intelligence: 0 articles, 0 trends found."
+2026-04-24T11:21:33.644042+00:00,market_intelligence,marketing,warning,"Market intelligence: 0 articles, 0 trends found."
+2026-04-24T13:11:23.990217+00:00,market_intelligence,marketing,warning,"Market intelligence: 0 articles, 0 trends found."
+2026-04-24T13:14:49.350198+00:00,market_intelligence,marketing,warning,"Market intelligence: 0 articles, 0 trends found."
+2026-04-28T08:51:04.181847+00:00,content_calendar,marketing,ok,Content calendar generated: 7 posts for week 2026-05-04.
+2026-04-28T11:20:44.839220+00:00,market_intelligence,marketing,warning,"Market intelligence: 0 articles, 0 trends found."
+2026-04-28T11:48:53.199706+00:00,market_intelligence,marketing,warning,"Market intelligence: 0 articles, 0 trends found."
+2026-04-28T11:49:05.597173+00:00,market_intelligence,marketing,warning,"Market intelligence: 0 articles, 0 trends found."
+2026-04-28T11:49:55.695850+00:00,market_intelligence,marketing,warning,"Market intelligence: 0 articles, 0 trends found."
+2026-04-28T11:50:08.870504+00:00,market_intelligence,marketing,warning,"Market intelligence: 0 articles, 0 trends found."
+2026-04-28T11:50:10.748493+00:00,market_intelligence,marketing,warning,"Market intelligence: 0 articles, 0 trends found."
+2026-04-28T11:54:27.795617+00:00,market_intelligence,marketing,warning,"Market intelligence: 0 articles, 0 trends found."
+2026-04-28T11:55:32.424885+00:00,market_intelligence,marketing,warning,"Market intelligence: 0 articles, 0 trends found."
+2026-04-28T11:57:55.088992+00:00,market_intelligence,marketing,ok,"Market intelligence: 10 articles, 3 trends found."
+2026-04-28T12:00:29.360542+00:00,market_intelligence,marketing,ok,"Market intelligence: 10 articles, 3 trends found."

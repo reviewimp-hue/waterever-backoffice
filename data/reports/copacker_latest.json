@@ -1,0 +1,25 @@
+{
+  "run_at": "2026-04-21T12:35:37.125218+00:00",
+  "batches_analyzed": 1,
+  "avg_yield_pct": 100.0,
+  "batch_reports": [
+    {
+      "po_number": "WE-PO-003",
+      "sku_id": "WE-001",
+      "ordered_qty": 12000,
+      "received_qty": 12000,
+      "rejected_qty": 0,
+      "yield_rate_pct": 100.0,
+      "yield_ok": true,
+      "budgeted_unit_cost": 1.5,
+      "actual_unit_cost": 1.5,
+      "cost_variance_pct": 0.0,
+      "cost_variance_ok": true,
+      "total_actual_cost": 18000.0,
+      "status": "pending"
+    }
+  ],
+  "alerts": [],
+  "status": "ok",
+  "summary": "Copacker log: 1 batches analyzed. Avg yield: 100.0%. 0 alerts."
+}

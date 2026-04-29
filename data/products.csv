@@ -1,0 +1,4 @@
+id,sku_id,name,size_ml,protein_g,flavor,unit_cost,unit_price_d2c,unit_price_b2b,cogs_packaging,cogs_ingredients,cogs_copacker,active,created_at
+a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d,WE-001,Noir Citrus 269ml,269,35,Citrus,6.20,18.90,12.90,1.80,2.90,1.50,true,2025-09-01T00:00:00-03:00
+b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e,WE-002,Pure Mineral 269ml,269,35,Mineral,5.80,17.90,11.90,1.80,2.50,1.50,true,2025-09-01T00:00:00-03:00
+c3d4e5f6-a7b8-4c9d-0e1f-2a3b4c5d6e7f,WE-003,Soft Bergamot 269ml,269,35,Bergamot,6.50,19.90,13.90,1.80,3.20,1.50,true,2025-09-01T00:00:00-03:00

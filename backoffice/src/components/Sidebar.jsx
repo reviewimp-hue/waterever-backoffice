@@ -1,30 +1,38 @@
 import { NavLink } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import logo from "../assets/logo waterever transp.png";
+import LanguageSelector from "./LanguageSelector";
 import {
   LayoutDashboard,
   Wallet,
   ShoppingBag,
+  FileText,
   Users,
   MessageCircle,
   Megaphone,
+  TrendingUp,
   Package,
   UserCheck,
   Settings,
 } from "lucide-react";
 
 const NAV_ITEMS = [
-  { to: "/dashboard",    label: "Dashboard",      Icon: LayoutDashboard },
-  { to: "/finance",      label: "Finance",        Icon: Wallet },
-  { to: "/sales",        label: "Sales & CRM",    Icon: ShoppingBag },
-  { to: "/customers",    label: "Customers",      Icon: Users },
-  { to: "/whatsapp",     label: "WhatsApp Inbox", Icon: MessageCircle },
-  { to: "/marketing",    label: "Marketing",      Icon: Megaphone },
-  { to: "/supply-chain", label: "Supply Chain",   Icon: Package },
-  { to: "/hr",           label: "HR",             Icon: UserCheck },
-  { to: "/settings",     label: "Settings",       Icon: Settings },
+  { to: "/dashboard",    key: "nav.dashboard",    Icon: LayoutDashboard },
+  { to: "/finance",      key: "nav.finance",      Icon: Wallet },
+  { to: "/sales",        key: "nav.sales",        Icon: ShoppingBag },
+  { to: "/quotes",       key: "nav.quotes",       Icon: FileText },
+  { to: "/customers",    key: "nav.customers",    Icon: Users },
+  { to: "/whatsapp",     key: "nav.whatsapp",     Icon: MessageCircle },
+  { to: "/marketing",            key: "nav.marketing",           Icon: Megaphone },
+  { to: "/market-intelligence",  key: "nav.market_intelligence", Icon: TrendingUp },
+  { to: "/supply-chain",         key: "nav.supply_chain",        Icon: Package },
+  { to: "/hr",           key: "nav.hr",           Icon: UserCheck },
+  { to: "/settings",     key: "nav.settings",     Icon: Settings },
 ];
 
 export default function Sidebar() {
+  const { t } = useTranslation();
+
   return (
     <aside className="flex flex-col w-64 min-h-screen bg-we-warm-white px-0 py-8 shrink-0">
 
@@ -47,7 +55,7 @@ export default function Sidebar() {
 
       {/* Navigation */}
       <nav className="flex flex-col gap-0.5">
-        {NAV_ITEMS.map(({ to, label, Icon }) => (
+        {NAV_ITEMS.map(({ to, key, Icon }) => (
           <NavLink
             key={to}
             to={to}
@@ -65,15 +73,16 @@ export default function Sidebar() {
             {({ isActive }) => (
               <>
                 <Icon size={16} className={isActive ? "text-we-soft-white" : "text-we-mid-gray"} />
-                {label}
+                {t(key)}
               </>
             )}
           </NavLink>
         ))}
       </nav>
 
-      {/* Bottom spacer / version */}
-      <div className="mt-auto px-6">
+      {/* Language selector + version */}
+      <div className="mt-auto px-6 space-y-3">
+        <LanguageSelector />
         <p className="font-sans text-2xs text-we-mid-gray tracking-widest uppercase">
           v0.2.0
         </p>

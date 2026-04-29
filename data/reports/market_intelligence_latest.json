@@ -1,0 +1,245 @@
+{
+  "run_at": "2026-04-28T12:00:29.356343+00:00",
+  "params": {
+    "segments": [
+      "Functional Beverages"
+    ],
+    "countries": [
+      "Brazil"
+    ],
+    "custom_segment": "",
+    "max_articles": 10,
+    "timeframe": "7d"
+  },
+  "searched_at": "2026-04-28T12:00:29.356288+00:00",
+  "segments": [
+    "Functional Beverages"
+  ],
+  "countries": [
+    "Brazil"
+  ],
+  "summary": "Market intelligence: 10 articles, 3 trends found.",
+  "articles": [
+    {
+      "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "headline": "Flavored Functional Water Market Growth Driven by Food Wellness Trends to 2033",
+      "source_name": "openPR.com",
+      "source_url": "https://www.openpr.com/news/4492712/flavored-functional-water-market-growth-driven-by-food-wellness",
+      "published_date": "2026-04-28",
+      "published_date_display": "April 28, 2026",
+      "country": "US",
+      "segment": "Functional Water",
+      "category": "market_data",
+      "summary": "The flavored functional water market is projected to grow significantly through 2033, fueled by rising consumer demand for food-as-wellness products. This report highlights long-term structural tailwinds for the entire functional hydration category.",
+      "relevance": "Validates Water Ever's market positioning and supports investment case for continued brand building in the premium functional hydration space.",
+      "relevance_score": 8,
+      "is_highlighted": true
+    },
+    {
+      "id": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
+      "headline": "High-Dose Relaxation Beverages",
+      "source_name": "Trend Hunter",
+      "source_url": "https://www.trendhunter.com/trends/launched-calm-water",
+      "published_date": "2026-04-22",
+      "published_date_display": "April 22, 2026",
+      "country": "US",
+      "segment": "Functional Beverages",
+      "category": "innovation",
+      "summary": "A new trend of high-dose relaxation beverages is emerging, positioning calm and stress-relief as core functional water benefits. This signals growing consumer appetite for mood-based functional hydration beyond energy and protein.",
+      "relevance": "Indicates a potential whitespace opportunity for Water Ever to explore relaxation or recovery-oriented product extensions alongside its protein water line.",
+      "relevance_score": 6,
+      "is_highlighted": false
+    },
+    {
+      "id": "c3d4e5f6-a7b8-9012-cdef-123456789012",
+      "headline": "ROC-certified functional beverages from maple tree water",
+      "source_name": "New Hope Network",
+      "source_url": "https://www.newhope.com/toolkits-downloads/recoup-redefines-the-hydration-experience",
+      "published_date": "2026-04-15",
+      "published_date_display": "April 15, 2026",
+      "country": "US",
+      "segment": "Functional Beverages",
+      "category": "innovation",
+      "summary": "New Hope Network covers Recoup's ROC-certified functional beverage made from maple tree water, emphasizing sustainability credentials as a key differentiator. Regenerative sourcing is emerging as a premium positioning lever in functional hydration.",
+      "relevance": "Water Ever should monitor sustainability-led positioning as a competitive differentiator, especially as quiet luxury consumers increasingly value ethical sourcing.",
+      "relevance_score": 6,
+      "is_highlighted": false
+    },
+    {
+      "id": "d4e5f6a7-b8c9-0123-defa-234567890123",
+      "headline": "Global Cold Water Swelling Starch Market Set for Steady Growth as Functional Performance and Instant Solubility Drive Demand",
+      "source_name": "Yahoo Finance",
+      "source_url": "https://finance.yahoo.com/markets/commodities/articles/global-cold-water-swelling-starch-152700895.html",
+      "published_date": "2026-04-13",
+      "published_date_display": "April 13, 2026",
+      "country": "US",
+      "segment": "Ingredients",
+      "category": "market_data",
+      "summary": "The cold water swelling starch market is growing due to demand for functional performance and instant solubility in food and beverage applications. This is an ingredient-level trend relevant to formulation innovation in functional drinks.",
+      "relevance": "Relevant for Water Ever's R&D and formulation team as solubility technology advances could improve protein water texture and consumer experience.",
+      "relevance_score": 4,
+      "is_highlighted": false
+    },
+    {
+      "id": "e5f6a7b8-c9d0-1234-efab-345678901234",
+      "headline": "Non-functional water schemes leave residents in despair in Gujar Khan",
+      "source_name": "Dawn",
+      "source_url": "https://www.dawn.com/news/1995393/non-functional-water-schemes-leave-residents-in-despair",
+      "published_date": "2026-04-27",
+      "published_date_display": "April 27, 2026",
+      "country": "PK",
+      "segment": "Public Infrastructure",
+      "category": "regulatory",
+      "summary": "This article covers public water infrastructure failures in Pakistan and is unrelated to the functional beverage industry. It refers to non-operational municipal water supply systems, not functional water as a product category.",
+      "relevance": "Not relevant to Water Ever's business or competitive landscape.",
+      "relevance_score": 1,
+      "is_highlighted": false
+    },
+    {
+      "id": "f6a7b8c9-d0e1-2345-fabc-456789012345",
+      "headline": "Hydrogen water: Is 2026 the breakout year for a new functional beverage category?",
+      "source_name": "Food Ingredients First",
+      "source_url": "https://www.foodingredientsfirst.com/news/hydrogen-water-moves-into-mainstream.html",
+      "published_date": "2026-02-23",
+      "published_date_display": "February 23, 2026",
+      "country": "US",
+      "segment": "Functional Water",
+      "category": "trend",
+      "summary": "Hydrogen water is gaining mainstream traction in 2026, with industry analysts suggesting this could be its breakout year as a distinct functional beverage category. Growing consumer awareness of hydrogen's antioxidant and recovery benefits is driving product launches globally.",
+      "relevance": "A rapidly emerging functional water sub-category could fragment consumer attention and budget away from protein water, requiring Water Ever to reinforce its unique functional benefit proposition.",
+      "relevance_score": 7,
+      "is_highlighted": false
+    },
+    {
+      "id": "a7b8c9d0-e1f2-3456-abcd-567890123456",
+      "headline": "Vital Proteins adds functional sparkling water",
+      "source_name": "Food Business News",
+      "source_url": "https://www.foodbusinessnews.net/articles/30033-vital-proteins-adds-functional-sparkling-water",
+      "published_date": "2026-03-23",
+      "published_date_display": "March 23, 2026",
+      "country": "US",
+      "segment": "Protein Water",
+      "category": "competitor",
+      "summary": "Vital Proteins, a major collagen and protein supplement brand, has launched a functional sparkling water product, directly entering the protein-enhanced hydration space. This move by an established wellness brand signals intensifying competition in the protein water category globally.",
+      "relevance": "Vital Proteins' entry into functional sparkling water represents a direct competitive threat to Water Ever's core product, backed by significant brand equity and distribution muscle.",
+      "relevance_score": 9,
+      "is_highlighted": true
+    },
+    {
+      "id": "b8c9d0e1-f2a3-4567-bcde-678901234567",
+      "headline": "OVIO Expands Beyond Water Purifiers, Strengthening Global ODM and OEM Capabilities in Ice and Functional Water Solutions",
+      "source_name": "Business Wire",
+      "source_url": "https://www.businesswire.com/news/home/20260212721892/en/OVIO-Expands-Beyond-Water-Purifiers-Strengthening-Global-ODM-and-OEM-Capabilities-in-Ice-and-Functional-Water-Solutions",
+      "published_date": "2026-02-20",
+      "published_date_display": "February 20, 2026",
+      "country": "US",
+      "segment": "Functional Water",
+      "category": "innovation",
+      "summary": "OVIO is expanding its global ODM and OEM manufacturing capabilities into functional water solutions, lowering barriers for new brands to enter the functional water market. This signals increasing commoditization risk at the manufacturing level for functional water products.",
+      "relevance": "Lower manufacturing barriers could accelerate new entrants into the protein and functional water space in Brazil, increasing competitive pressure on Water Ever.",
+      "relevance_score": 6,
+      "is_highlighted": false
+    },
+    {
+      "id": "c9d0e1f2-a3b4-5678-cdef-789012345678",
+      "headline": "How to create a functional water regulator",
+      "source_name": "CapX",
+      "source_url": "https://capx.co/how-to-create-a-functional-water-regulator",
+      "published_date": "2026-01-16",
+      "published_date_display": "January 16, 2026",
+      "country": "GB",
+      "segment": "Regulatory",
+      "category": "regulatory",
+      "summary": "This CapX opinion piece discusses policy frameworks for regulating functional water utilities and infrastructure, not functional beverage products. The article is focused on public utility governance and is tangential to the premium beverage industry.",
+      "relevance": "Not directly relevant to Water Ever, though evolving beverage regulatory frameworks globally should be monitored for potential spillover into functional drink labeling standards in Brazil.",
+      "relevance_score": 2,
+      "is_highlighted": false
+    },
+    {
+      "id": "d0e1f2a3-b4c5-6789-defa-890123456789",
+      "headline": "Super Seltzer Gains Rapid Northeast Momentum With Next-Generation Functional Sparkling Water Led by Proven Beverage Founders",
+      "source_name": "BevNET.com",
+      "source_url": "https://www.bevnet.com/pr/2026/02/18/super-seltzer-gains-rapid-northeast-momentum-with-nextgeneration-functional-sparkling-water-led-by-proven-beverage-founders",
+      "published_date": "2026-02-18",
+      "published_date_display": "February 18, 2026",
+      "country": "US",
+      "segment": "Functional Sparkling Water",
+      "category": "competitor",
+      "summary": "Super Seltzer, a next-generation functional sparkling water brand led by experienced beverage founders, is achieving rapid regional distribution momentum in the US Northeast. The brand's growth demonstrates that functional sparkling water can scale quickly with the right founding team and trade strategy.",
+      "relevance": "Super Seltzer's rapid regional growth illustrates a playbook that competitors could replicate in Brazil, accelerating the timeline for competitive pressure in Water Ever's home market.",
+      "relevance_score": 7,
+      "is_highlighted": true
+    }
+  ],
+  "highlighted": [
+    {
+      "headline": "Vital Proteins adds functional sparkling water",
+      "source_url": "https://www.foodbusinessnews.net/articles/30033-vital-proteins-adds-functional-sparkling-water",
+      "published_date": "2026-03-23",
+      "summary": "A globally recognized protein and wellness brand entering the functional sparkling water space signals that Water Ever's category is attracting serious, well-capitalized competition with strong consumer trust and retail relationships.",
+      "relevance": "Water Ever must accelerate brand differentiation, premium positioning, and Brazil-market distribution depth before established global brands expand into the region.",
+      "category": "competitor",
+      "is_highlighted": true
+    },
+    {
+      "headline": "Flavored Functional Water Market Growth Driven by Food Wellness Trends to 2033",
+      "source_url": "https://www.openpr.com/news/4492712/flavored-functional-water-market-growth-driven-by-food-wellness",
+      "published_date": "2026-04-28",
+      "summary": "Long-term market data confirming sustained category growth through 2033 validates Water Ever's strategic bet on functional hydration and supports the business case for aggressive investment in brand awareness and market penetration now.",
+      "relevance": "Water Ever should use this market validation to support investor narratives, retail partnerships, and marketing campaigns emphasizing category leadership in Brazil.",
+      "category": "market_data",
+      "is_highlighted": true
+    },
+    {
+      "headline": "Super Seltzer Gains Rapid Northeast Momentum With Next-Generation Functional Sparkling Water Led by Proven Beverage Founders",
+      "source_url": "https://www.bevnet.com/pr/2026/02/18/super-seltzer-gains-rapid-northeast-momentum-with-nextgeneration-functional-sparkling-water-led-by-proven-beverage-founders",
+      "published_date": "2026-02-18",
+      "summary": "This brand's rapid US regional scale-up demonstrates that agile, founder-led functional water brands can capture significant market share quickly, a dynamic that could manifest in Brazil as the category grows.",
+      "relevance": "Water Ever should strengthen its first-mover quiet luxury positioning and deepen retail and on-premise distribution before similar founder-led challengers emerge in the Brazilian market.",
+      "category": "trend",
+      "is_highlighted": true
+    }
+  ],
+  "trends": [
+    {
+      "trend": "Protein and Collagen Brands Entering Functional Water",
+      "description": "Established wellness and supplement brands like Vital Proteins are launching functional water products, blurring category lines and bringing significant brand equity into the space.",
+      "evidence": "Article 7 (Vital Proteins adds functional sparkling water)",
+      "impact_for_waterever": "Water Ever must sharpen its quiet luxury and Brazil-native brand identity to differentiate from global supplement brands entering functional water with mass-market reach.",
+      "urgency": "high"
+    },
+    {
+      "trend": "Functional Water Category Proliferation and Sub-Category Fragmentation",
+      "description": "Multiple new functional water sub-categories are emerging simultaneously — hydrogen water, relaxation water, ROC-certified botanical water — creating a fragmented but growing consumer landscape.",
+      "evidence": "Articles 1, 2, 3, 6 (market growth report, calm water trend, maple water, hydrogen water)",
+      "impact_for_waterever": "Water Ever should clearly own the protein hydration positioning and avoid brand dilution, while monitoring emerging sub-categories for future line extension opportunities.",
+      "urgency": "medium"
+    },
+    {
+      "trend": "Founder-Led Agile Brands Scaling Functional Water Rapidly",
+      "description": "New functional water brands backed by experienced beverage founders are achieving rapid regional distribution, demonstrating that speed-to-market and trade expertise are critical competitive advantages.",
+      "evidence": "Article 10 (Super Seltzer Northeast momentum)",
+      "impact_for_waterever": "Water Ever should invest in trade marketing, distributor relationships, and on-premise visibility in Brazil's key urban markets to build defensible distribution before challenger brands emerge locally.",
+      "urgency": "medium"
+    }
+  ],
+  "competitor_activity": [
+    {
+      "competitor": "Vital Proteins",
+      "activity": "Launched a functional sparkling water product, entering the protein-enhanced hydration category directly and leveraging its established consumer base in the wellness and supplement space.",
+      "source_url": "https://www.foodbusinessnews.net/articles/30033-vital-proteins-adds-functional-sparkling-water",
+      "date": "2026-03-23",
+      "threat_level": "high",
+      "recommended_response": "Water Ever should accelerate retail placement in premium Brazilian channels, reinforce the 269ml premium format as a differentiated experience, and develop marketing content that highlights local brand story and quiet luxury values that global supplement brands cannot authentically replicate."
+    },
+    {
+      "competitor": "Super Seltzer",
+      "activity": "Achieved rapid Northeast US distribution momentum with a next-generation functional sparkling water, demonstrating fast regional scaling potential for founder-led functional water brands.",
+      "source_url": "https://www.bevnet.com/pr/2026/02/18/super-seltzer-gains-rapid-northeast-momentum-with-nextgeneration-functional-sparkling-water-led-by-proven-beverage-founders",
+      "date": "2026-02-18",
+      "threat_level": "medium",
+      "recommended_response": "Water Ever should monitor this brand's international expansion plans and use its playbook as a benchmark for accelerating its own distribution strategy in Brazil's Southeast region before similar entrants arrive."
+    }
+  ],
+  "status": "ok"
+}

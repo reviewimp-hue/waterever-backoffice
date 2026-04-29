@@ -2,68 +2,99 @@
 Tool: enrich_lead
 Merges Google Maps place data with ReceitaWS company data into a unified lead record.
 
+Strategy:
+  1. Check if place_data already has a CNPJ → use it directly
+  2. If no CNPJ → search by company name + city via BrasilAPI
+  3. If CNPJ found → call ReceitaWS for full company data
+  4. If nothing found → mark as partial / none
+
 Usage:
     from tools.enrich_lead import enrich_lead
-    lead = enrich_lead(place_data, company_data)
+    lead = enrich_lead(place_data)
 """
 
+import time
 import uuid
 from datetime import datetime, timezone
 
 
-def enrich_lead(place_data: dict, company_data: dict) -> dict:
+def enrich_lead(place_data: dict) -> dict:
     """
-    Merge Google Maps place data and ReceitaWS company data.
+    Enrich a lead with ReceitaWS company data.
 
-    Returns a unified lead dict with enrichment_status, lead_status,
-    source, and created_at fields.
+    Returns a unified lead dict with all FIELDS-compatible keys,
+    enrichment_status, lead_status, source, and created_at.
     """
-    enrichment_status = company_data.get("enrichment_status", "none")
+    from tools.fetch_receitaws import fetch_receitaws, search_cnpj_by_name
+    from tools.scrape_email import scrape_email
 
-    # Phone: prefer ReceitaWS if Maps didn't have one
-    phone = place_data.get("phone") or company_data.get("phone") or None
+    lead = dict(place_data)
 
-    # Address: prefer Maps (more precise location)
-    address = place_data.get("address") or company_data.get("address") or ""
+    cnpj = lead.get("cnpj", "").strip() if lead.get("cnpj") else ""
 
-    lead = {
-        "id": str(uuid.uuid4()),
-        "place_id": place_data.get("place_id", ""),
-        "name": place_data.get("name") or company_data.get("company_name", ""),
-        "company_name": company_data.get("company_name") or place_data.get("name", ""),
-        "cnpj": company_data.get("cnpj") or None,
-        "address": address,
-        "city": place_data.get("city", ""),
-        "state": place_data.get("state", ""),
-        "phone": phone,
-        "email": company_data.get("email") or None,
-        "google_rating": place_data.get("rating"),
-        "lat": place_data.get("lat"),
-        "lng": place_data.get("lng"),
-        "category": place_data.get("category", ""),
-        "company_size": company_data.get("size") or None,
-        "company_status": _map_company_status(company_data.get("status", "")),
-        "registration_date": company_data.get("registration_date") or None,
-        "enrichment_status": enrichment_status,
-        "lead_status": "new",
-        "source": "google_maps",
-        "contact_missing": phone is None,
-        "email_invalid": False,
-        "email_bounced": False,
-        "created_at": datetime.now(timezone.utc).isoformat(),
-        "last_contact": None,
-    }
+    # Step 1: try to find CNPJ by name if not already present
+    if not cnpj:
+        company_name = lead.get("name", "")
+        city = lead.get("city", "")
+        if company_name:
+            print(f"[enrich_lead] Searching CNPJ for: {company_name}")
+            cnpj = search_cnpj_by_name(company_name, city) or ""
+            if cnpj:
+                print(f"[enrich_lead] Found CNPJ: {cnpj} for {company_name}")
+            time.sleep(1)  # rate limit between BrasilAPI calls
+
+    # Step 2: fetch full data from ReceitaWS if CNPJ found
+    if cnpj:
+        time.sleep(20)  # ReceitaWS free tier rate limit
+        company_data = fetch_receitaws(cnpj)
+
+        if company_data.get("enrichment_status") == "full":
+            lead.update({
+                "id":               lead.get("id") or str(uuid.uuid4()),
+                "cnpj":             company_data.get("cnpj", cnpj),
+                "company_name":     company_data.get("company_name", ""),
+                "company_email":    company_data.get("email", ""),
+                "company_size":     company_data.get("size", ""),
+                "phone":            lead.get("phone") or company_data.get("phone"),
+                "enrichment_status": "full",
+                "lead_status":      lead.get("lead_status") or "new",
+                "source":           lead.get("source") or "google_maps",
+                "created_at":       lead.get("created_at") or datetime.now(timezone.utc).isoformat(),
+            })
+            lead.setdefault("contact_missing", lead.get("phone") is None)
+            # Step 3a: scrape email if ReceitaWS didn't provide one
+            if not lead.get("company_email"):
+                website = lead.get("website", "")
+                if website:
+                    print(f"[enrich_lead] Scraping email from: {website}")
+                    email = scrape_email(website)
+                    if email:
+                        lead["company_email"] = email
+                        print(f"[enrich_lead] Email found: {email}")
+            return lead
+
+    # Step 3: partial enrichment — save CNPJ if found, mark enrichment accordingly
+    lead.update({
+        "id":               lead.get("id") or str(uuid.uuid4()),
+        "cnpj":             cnpj,
+        "company_name":     lead.get("company_name", ""),
+        "company_email":    lead.get("company_email", ""),
+        "company_size":     lead.get("company_size", ""),
+        "enrichment_status": "partial" if cnpj else "none",
+        "lead_status":      lead.get("lead_status") or "new",
+        "source":           lead.get("source") or "google_maps",
+        "created_at":       lead.get("created_at") or datetime.now(timezone.utc).isoformat(),
+    })
+    lead.setdefault("contact_missing", lead.get("phone") is None)
+
+    # Step 4: scrape email as fallback even without ReceitaWS data
+    if not lead.get("company_email"):
+        website = lead.get("website", "")
+        if website:
+            print(f"[enrich_lead] Scraping email from: {website}")
+            email = scrape_email(website)
+            if email:
+                lead["company_email"] = email
+                print(f"[enrich_lead] Email found: {email}")
 
     return lead
-
-
-def _map_company_status(raw: str) -> str:
-    """Normalize ReceitaWS situacao to active/inactive/unknown."""
-    if not raw:
-        return "unknown"
-    lower = raw.lower()
-    if "ativa" in lower:
-        return "active"
-    if "inapta" in lower or "baixada" in lower or "suspensa" in lower:
-        return "inactive"
-    return "unknown"

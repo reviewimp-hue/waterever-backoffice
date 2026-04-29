@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import Badge from "../components/ui/Badge";
 import AgentFeed from "../components/AgentFeed";
 import ApprovalCard from "../components/ApprovalCard";
@@ -10,12 +11,12 @@ import {
 // ─── Data ────────────────────────────────────────────────────────────────────
 
 const KPI_CARDS = [
-  { label: "Receita Total",        value: "R$ 1,2M",   delta: "+12.4%",  up: true },
-  { label: "Ticket Médio",         value: "R$ 84,50",  delta: "+2.1%",   up: true },
-  { label: "Total de Pedidos",     value: "14.200",    delta: "+8.9%",   up: true },
-  { label: "Margem (R$)",          value: "R$ 420k",   delta: "Estável", up: null },
-  { label: "Margem %",             value: "35,0%",     delta: "-1.2pp",  up: false },
-  { label: "Volume Produzido",     value: "850 kL",    delta: "+5.5%",   up: true },
+  { key: "dashboard.kpi_revenue",    value: "R$ 1,2M",   delta: "+12.4%",  up: true },
+  { key: "dashboard.kpi_ticket",     value: "R$ 84,50",  delta: "+2.1%",   up: true },
+  { key: "dashboard.kpi_orders",     value: "14.200",    delta: "+8.9%",   up: true },
+  { key: "dashboard.kpi_margin_usd", value: "R$ 420k",   delta: "Estável", up: null },
+  { key: "dashboard.kpi_margin_pct", value: "35,0%",     delta: "-1.2pp",  up: false },
+  { key: "dashboard.kpi_production", value: "850 kL",    delta: "+5.5%",   up: true },
 ];
 
 const REVENUE_ORDERS = [
@@ -170,6 +171,7 @@ const GRID_STYLE = { stroke: "#E5E2DD", strokeDasharray: "0" };
 
 // ─── Component ───────────────────────────────────────────────────────────────
 export default function Dashboard() {
+  const { t } = useTranslation();
   const [pendingItems, setPendingItems] = useState(PENDING_APPROVALS);
 
   const handleApprove = (id) => {
@@ -184,19 +186,19 @@ export default function Dashboard() {
       {/* Page Title */}
       <div>
         <h1 className="font-display font-light text-3xl tracking-widest text-we-black">
-          Dashboard
+          {t('dashboard.title')}
         </h1>
         <p className="font-sans text-sm text-we-gray mt-1 tracking-wide">
-          Visão geral operacional — Water Ever
+          {t('dashboard.subtitle')}
         </p>
       </div>
 
       {/* KPI Cards */}
       <div className="grid grid-cols-6 gap-3">
         {KPI_CARDS.map((kpi) => (
-          <div key={kpi.label} className="bg-we-pure-white rounded-md px-4 py-5" style={{ border: "1px solid #E8E5E0" }}>
+          <div key={kpi.key} className="bg-we-pure-white rounded-md px-4 py-5" style={{ border: "1px solid #E8E5E0" }}>
             <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray mb-3 leading-tight">
-              {kpi.label}
+              {t(kpi.key)}
             </p>
             <p className="font-display font-light text-2xl text-we-black tracking-wide leading-none">
               {kpi.value}
@@ -215,7 +217,7 @@ export default function Dashboard() {
         {/* ComposedChart */}
         <div className="col-span-2 bg-we-pure-white rounded-md px-6 pt-6 pb-4" style={{ border: "1px solid #E8E5E0" }}>
           <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray mb-5">
-            Receita (R$ mil) &amp; Pedidos por Mês
+            {t('dashboard.chart_revenue_orders')}
           </p>
           <ResponsiveContainer width="100%" height={200}>
             <ComposedChart data={REVENUE_ORDERS} margin={{ top: 0, right: 8, left: -12, bottom: 0 }}>
@@ -233,7 +235,7 @@ export default function Dashboard() {
         {/* Donut — Canal */}
         <div className="col-span-1 bg-we-pure-white rounded-md px-6 pt-6 pb-4" style={{ border: "1px solid #E8E5E0" }}>
           <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray mb-4">
-            Receita por Canal
+            {t('dashboard.chart_revenue_channel')}
           </p>
           <ResponsiveContainer width="100%" height={140}>
             <PieChart>
@@ -267,7 +269,7 @@ export default function Dashboard() {
         {/* LineChart — Trends */}
         <div className="bg-we-pure-white rounded-md px-6 pt-6 pb-4" style={{ border: "1px solid #E8E5E0" }}>
           <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray mb-5">
-            Tendências Mensais (R$ mil)
+            {t('dashboard.chart_monthly_trends')}
           </p>
           <ResponsiveContainer width="100%" height={180}>
             <LineChart data={MONTHLY_TRENDS} margin={{ top: 0, right: 8, left: -12, bottom: 0 }}>
@@ -286,7 +288,7 @@ export default function Dashboard() {
         {/* BarChart — Region */}
         <div className="bg-we-pure-white rounded-md px-6 pt-6 pb-4" style={{ border: "1px solid #E8E5E0" }}>
           <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray mb-5">
-            Análise Regional (pedidos)
+            {t('dashboard.chart_regional')}
           </p>
           <ResponsiveContainer width="100%" height={180}>
             <BarChart data={REGION_DATA} margin={{ top: 0, right: 8, left: -12, bottom: 0 }}>
@@ -307,7 +309,7 @@ export default function Dashboard() {
         {/* Inventory Alert */}
         <div className="bg-we-pure-white rounded-md" style={{ border: "1px solid #E8E5E0" }}>
           <div className="px-6 py-4" style={{ borderBottom: "1px solid #E8E5E0" }}>
-            <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray">Alerta de Estoque</p>
+            <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray">{t('dashboard.inventory_alert')}</p>
           </div>
           <table className="w-full">
             <thead>
@@ -328,7 +330,7 @@ export default function Dashboard() {
                     {item.available.toLocaleString("pt-BR")}
                   </td>
                   <td className="px-6 py-4 text-right">
-                    <Badge status={item.status} label={item.status === "error" ? "Crítico" : "Atenção"} />
+                    <Badge status={item.status} label={item.status === "error" ? t('supply_chain.critical_stock') : t('common.status')} />
                   </td>
                 </tr>
               ))}
@@ -339,7 +341,7 @@ export default function Dashboard() {
         {/* Execution Log */}
         <div className="bg-we-pure-white rounded-md" style={{ border: "1px solid #E8E5E0" }}>
           <div className="px-6 py-4" style={{ borderBottom: "1px solid #E8E5E0" }}>
-            <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray">Log de Execução</p>
+            <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray">{t('dashboard.execution_log')}</p>
           </div>
           <div className="divide-y divide-we-light-gray">
             {EXECUTION_LOG.map((item, i) => (
@@ -361,13 +363,13 @@ export default function Dashboard() {
       {/* Agent Activity */}
       <section>
         <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray mb-5">
-          Agent Activity
+          {t('dashboard.agent_activity')}
         </p>
         <div className="grid gap-5" style={{ gridTemplateColumns: "60% 1fr" }}>
           {/* Feed — last 15 executions */}
           <div>
             <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray mb-3">
-              Recent executions
+              {t('dashboard.recent_executions')}
             </p>
             <AgentFeed items={AGENT_FEED_ITEMS} maxItems={15} showDepartment />
           </div>
@@ -376,7 +378,7 @@ export default function Dashboard() {
           <div>
             <div className="flex items-center gap-2 mb-3">
               <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray">
-                Pending approvals
+                {t('dashboard.pending_approvals')}
               </p>
               {pendingItems.length > 0 && (
                 <span
@@ -394,7 +396,7 @@ export default function Dashboard() {
                 style={{ border: "1px solid #E8E5E0" }}
               >
                 <p className="font-display font-light text-we-mid-gray" style={{ fontSize: 18 }}>
-                  All clear — no pending approvals
+                  {t('dashboard.all_clear')}
                 </p>
               </div>
             ) : (
@@ -414,7 +416,7 @@ export default function Dashboard() {
       </section>
 
       <p className="font-sans text-2xs text-we-mid-gray tracking-widest uppercase text-right">
-        Última sincronização: hoje, 08:00 · Water Ever Backoffice v0.2.0
+        {t('dashboard.last_sync')}
       </p>
     </div>
   );
