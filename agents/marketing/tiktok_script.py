@@ -53,6 +53,14 @@ def _log(status, summary):
         })
 
 
+def _load_json(filename):
+    path = os.path.join(REPORTS_DIR, filename)
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding='utf-8') as f:
+        return json.load(f)
+
+
 def run(params=None):
     """Generate TikTok video script for approval queue."""
     params = params or {}
@@ -61,6 +69,11 @@ def run(params=None):
     hook_style = params.get('hook_style', 'statement')
 
     sku = SKU_MAP.get(sku_id, SKU_MAP['WE-001'])
+
+    mi_report = _load_json('mi_report_latest.json')
+    mi_context = ''
+    if mi_report and mi_report.get('content_inspiration'):
+        mi_context = f"\nMarket intelligence brief (use as creative direction): {mi_report['content_inspiration']}"
 
     try:
         client = anthropic.Anthropic()
@@ -78,7 +91,7 @@ SKU: {sku_id} — {sku['name']}
 Vibe: {sku['vibe']}
 
 Duration: {duration} seconds
-Hook style: {hook_style}
+Hook style: {hook_style}{mi_context}
 
 Write a TikTok video script with:
 1. HOOK (0-3s): {hook_style} hook — must stop the scroll

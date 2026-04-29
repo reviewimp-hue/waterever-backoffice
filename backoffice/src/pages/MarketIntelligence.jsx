@@ -490,6 +490,178 @@ function SearchPanel({ config, selectedSegments, setSelectedSegments, selectedCo
   );
 }
 
+// ─── MI Report tab ────────────────────────────────────────────────────────────
+
+const PRIORITY_STYLE = {
+  high:   { bg: "#F5E8E8", color: "#8A3030" },
+  medium: { bg: "#F5EDD6", color: "#8A6820" },
+  low:    { bg: "#E8F5EE", color: "#4A9E6B" },
+};
+
+const WORD_WEIGHT_COLOR = {
+  high:   { bg: "#C9A84C", color: "#111110" },
+  medium: { bg: "#3A3838", color: "#FFFFFF" },
+  low:    { bg: "#E8E5E0", color: "#6B6868" },
+};
+
+function MIReportTab({ reportData, generatingReport, onGenerate }) {
+  if (generatingReport) {
+    return (
+      <div style={{ textAlign: "center", padding: "64px 0", color: "#B0ADA8" }}>
+        <div style={{ fontSize: 32, marginBottom: 12 }}>📊</div>
+        <p style={{ fontSize: 15, color: "#111110", marginBottom: 4 }}>Gerando relatório...</p>
+        <p style={{ fontSize: 13 }}>Analisando artigos com Claude</p>
+      </div>
+    );
+  }
+
+  if (!reportData) {
+    return (
+      <div style={{ textAlign: "center", padding: "80px 0", color: "#B0ADA8" }}>
+        <p style={{ fontSize: 15, color: "#6B6868", maxWidth: 360, margin: "0 auto 24px" }}>
+          Nenhum relatório gerado ainda. Rode uma busca de artigos primeiro, depois clique em Gerar Relatório.
+        </p>
+        <button
+          onClick={onGenerate}
+          style={{ padding: "10px 24px", background: "#C9A84C", color: "#111110", border: "none", borderRadius: 4, fontFamily: "DM Sans, sans-serif", fontSize: 12, fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", cursor: "pointer" }}
+        >
+          Gerar Relatório
+        </button>
+      </div>
+    );
+  }
+
+  const { topic_summary = [], bag_of_words = [], trends = [], action_recommendations = [], content_inspiration, articles_analyzed, run_at } = reportData;
+
+  return (
+    <div>
+      {/* Report header */}
+      <div style={{ background: "#FFFFFF", border: "1px solid #E8E5E0", borderRadius: 8, padding: "16px 20px", marginBottom: 20, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <div>
+          <p style={{ fontSize: 12, color: "#8A8A8A", marginBottom: 2 }}>
+            <span style={{ fontFamily: "DM Mono, monospace", fontWeight: 600, color: "#111110" }}>{articles_analyzed}</span> artigos analisados · {timeAgo(run_at)}
+          </p>
+        </div>
+        <button
+          onClick={onGenerate}
+          style={{ padding: "8px 18px", background: "#F0EDE8", color: "#3A3838", border: "1px solid #D0C5B2", borderRadius: 4, fontFamily: "DM Sans, sans-serif", fontSize: 11, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", cursor: "pointer" }}
+        >
+          Regenerar
+        </button>
+      </div>
+
+      {/* Content inspiration brief */}
+      {content_inspiration && (
+        <div style={{ background: "#FFFBF2", border: "2px solid #C9A84C", borderRadius: 8, padding: "16px 20px", marginBottom: 24 }}>
+          <p style={{ fontSize: 10, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: "#8A6820", marginBottom: 8 }}>
+            Brief para agentes de conteúdo
+          </p>
+          <p style={{ fontSize: 13, color: "#3A3838", lineHeight: 1.7, fontStyle: "italic" }}>"{content_inspiration}"</p>
+        </div>
+      )}
+
+      {/* Topic summary */}
+      {topic_summary.length > 0 && (
+        <div style={{ marginBottom: 28 }}>
+          <p style={{ fontSize: 10, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: "#8A8A8A", marginBottom: 12 }}>Principais Temas</p>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 12 }}>
+            {topic_summary.map((topic, i) => (
+              <div key={i} style={{ background: "#FFFFFF", border: "1px solid #E8E5E0", borderRadius: 8, padding: "16px 18px" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 8 }}>
+                  <p style={{ fontSize: 13, fontWeight: 500, color: "#111110", lineHeight: 1.4, flex: 1 }}>{topic.topic}</p>
+                  <span style={{ fontSize: 10, fontFamily: "DM Mono, monospace", background: "#F0EDE8", color: "#6B6868", padding: "2px 7px", borderRadius: 4, marginLeft: 8, whiteSpace: "nowrap" }}>
+                    {topic.article_count} artigos
+                  </span>
+                </div>
+                <p style={{ fontSize: 12, color: "#6B6868", lineHeight: 1.6, marginBottom: 8 }}>{topic.description}</p>
+                {topic.relevance_for_waterever && (
+                  <p style={{ fontSize: 11, color: "#C9A84C", fontStyle: "italic" }}>→ {topic.relevance_for_waterever}</p>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Bag of words */}
+      {bag_of_words.length > 0 && (
+        <div style={{ marginBottom: 28 }}>
+          <p style={{ fontSize: 10, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: "#8A8A8A", marginBottom: 12 }}>Bag of Words</p>
+          <div style={{ background: "#FFFFFF", border: "1px solid #E8E5E0", borderRadius: 8, padding: "20px", display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
+            {bag_of_words.map((w, i) => {
+              const ws = WORD_WEIGHT_COLOR[w.weight] ?? WORD_WEIGHT_COLOR.low;
+              const fontSize = w.weight === "high" ? 15 : w.weight === "medium" ? 13 : 11;
+              return (
+                <span key={i} style={{ padding: "4px 10px", borderRadius: 4, background: ws.bg, color: ws.color, fontSize, fontWeight: 500, fontFamily: "DM Mono, monospace" }}>
+                  {w.word}
+                  <span style={{ fontSize: 9, opacity: 0.7, marginLeft: 4 }}>{w.count}</span>
+                </span>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Trends with content angle */}
+      {trends.length > 0 && (
+        <div style={{ marginBottom: 28 }}>
+          <p style={{ fontSize: 10, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: "#8A8A8A", marginBottom: 12 }}>Tendências</p>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 12 }}>
+            {trends.map((trend, i) => {
+              const us = URGENCY_STYLE[trend.urgency] ?? URGENCY_STYLE.medium;
+              return (
+                <div key={i} style={{ background: "#FFFFFF", border: "1px solid #E8E5E0", borderRadius: 8, padding: "16px 18px" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 8 }}>
+                    <p style={{ fontSize: 13, fontWeight: 500, color: "#111110" }}>{trend.trend}</p>
+                    <Pill label={trend.urgency} bg={us.bg} color={us.color} />
+                  </div>
+                  <p style={{ fontSize: 12, color: "#6B6868", lineHeight: 1.6, marginBottom: 8 }}>{trend.description}</p>
+                  {trend.content_angle && (
+                    <div style={{ background: "#F8F6F3", borderRadius: 4, padding: "8px 10px", borderLeft: "3px solid #C9A84C" }}>
+                      <p style={{ fontSize: 10, fontWeight: 600, color: "#8A6820", marginBottom: 3, textTransform: "uppercase", letterSpacing: "0.06em" }}>Ângulo de conteúdo</p>
+                      <p style={{ fontSize: 11, color: "#3A3838", lineHeight: 1.5 }}>{trend.content_angle}</p>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Action recommendations */}
+      {action_recommendations.length > 0 && (
+        <div style={{ marginBottom: 28 }}>
+          <p style={{ fontSize: 10, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: "#8A8A8A", marginBottom: 12 }}>Recomendações de Ação</p>
+          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+            {action_recommendations.map((rec, i) => {
+              const ps = PRIORITY_STYLE[rec.priority] ?? PRIORITY_STYLE.medium;
+              return (
+                <div key={i} style={{ background: "#FFFFFF", border: "1px solid #E8E5E0", borderRadius: 8, padding: "14px 18px", display: "flex", gap: 14, alignItems: "flex-start" }}>
+                  <div style={{ paddingTop: 2 }}>
+                    <Pill label={rec.priority} bg={ps.bg} color={ps.color} />
+                  </div>
+                  <div style={{ flex: 1 }}>
+                    <p style={{ fontSize: 13, fontWeight: 500, color: "#111110", marginBottom: 4 }}>{rec.action}</p>
+                    <p style={{ fontSize: 12, color: "#6B6868", lineHeight: 1.5, marginBottom: 6 }}>{rec.rationale}</p>
+                    {rec.applicable_to?.length > 0 && (
+                      <div style={{ display: "flex", gap: 5, flexWrap: "wrap" }}>
+                        {rec.applicable_to.map((tag) => (
+                          <span key={tag} style={{ fontSize: 9, padding: "2px 6px", borderRadius: 3, background: "#EEF2FF", color: "#3C3489", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em" }}>{tag}</span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 // ─── Main component ───────────────────────────────────────────────────────────
 
 const FEED_TABS = ["all", "trend", "competitor", "market_data", "consumer_behavior", "innovation"];
@@ -502,6 +674,9 @@ export default function MarketIntelligence() {
   const [running, setRunning] = useState(false);
   const [toast, setToast] = useState(null);
   const [activeTab, setActiveTab] = useState("all");
+  const [viewTab, setViewTab] = useState("articles");
+  const [miReport, setMiReport] = useState(null);
+  const [generatingReport, setGeneratingReport] = useState(false);
 
   // Search params
   const [selectedSegments, setSelectedSegments] = useState(["functional_beverages"]);
@@ -544,11 +719,39 @@ export default function MarketIntelligence() {
     } catch { /* keep */ }
   }, []);
 
+  const loadMiReport = useCallback(async () => {
+    try {
+      const res = await fetch(`${API}/market-intelligence/report`);
+      const data = await res.json();
+      if (data.data) setMiReport(data.data);
+    } catch { /* keep */ }
+  }, []);
+
+  const generateMiReport = async () => {
+    setGeneratingReport(true);
+    setViewTab("report");
+    try {
+      const res = await fetch(`${API}/market-intelligence/generate-report`, { method: "POST" });
+      const data = await res.json();
+      if (data.status === "ok") {
+        setMiReport(data.result);
+        showToast(`Relatório gerado: ${data.result.articles_analyzed} artigos analisados`);
+      } else {
+        showToast(data.reason ?? "Erro ao gerar relatório");
+      }
+    } catch {
+      showToast("Erro ao gerar relatório — verifique o servidor Flask");
+    } finally {
+      setGeneratingReport(false);
+    }
+  };
+
   useEffect(() => {
     loadConfig();
     loadLatest();
     loadHistory();
-  }, [loadConfig, loadLatest, loadHistory]);
+    loadMiReport();
+  }, [loadConfig, loadLatest, loadHistory, loadMiReport]);
 
   const runAnalysis = async () => {
     setRunning(true);
@@ -650,104 +853,157 @@ export default function MarketIntelligence() {
 
         {/* Right — Results */}
         <div>
-          {/* Loading state */}
-          {running && (
-            <div style={{ textAlign: "center", padding: "64px 0", color: "#B0ADA8" }}>
-              <div style={{ fontSize: 32, marginBottom: 12 }}>🔍</div>
-              <p style={{ fontSize: 16, fontWeight: 500, color: "#111110", marginBottom: 4 }}>{t("mi.searching_web")}</p>
-              <p style={{ fontSize: 13 }}>This may take 30–60 seconds</p>
-            </div>
+          {/* View tabs */}
+          <div style={{ display: "flex", gap: 0, borderBottom: "1px solid #E8E5E0", marginBottom: 20 }}>
+            {[
+              { id: "articles", label: `Artigos${report ? ` (${articles.length})` : ""}` },
+              { id: "trends", label: `Tendências${report ? ` (${report.trends?.length ?? 0})` : ""}` },
+              { id: "competitors", label: "Competidores" },
+              { id: "report", label: miReport ? "Relatório ✓" : "Relatório" },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setViewTab(tab.id)}
+                style={{
+                  padding: "8px 16px",
+                  fontSize: 12,
+                  fontFamily: "DM Sans, sans-serif",
+                  background: "none",
+                  border: "none",
+                  borderBottom: viewTab === tab.id ? "2px solid #C9A84C" : "2px solid transparent",
+                  color: viewTab === tab.id ? "#111110" : "#8A8A8A",
+                  cursor: "pointer",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          {/* Relatório tab */}
+          {viewTab === "report" && (
+            <MIReportTab
+              reportData={miReport}
+              generatingReport={generatingReport}
+              onGenerate={generateMiReport}
+            />
           )}
 
-          {/* Empty state */}
-          {!running && !report && (
-            <div style={{ textAlign: "center", padding: "80px 0", color: "#B0ADA8" }}>
-              <TrendingUp size={40} style={{ color: "#D0C5B2", margin: "0 auto 16px" }} />
-              <p style={{ fontSize: 15, color: "#6B6868", maxWidth: 340, margin: "0 auto" }}>{t("mi.no_report_yet")}</p>
-            </div>
-          )}
-
-          {/* Report */}
-          {!running && report && (
-            <div>
-              {/* Summary card */}
-              <div style={{ background: "#FFFFFF", border: "1px solid #E8E5E0", borderRadius: 8, padding: "20px 24px", marginBottom: 20 }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 12 }}>
-                  <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                    {(report.segments ?? []).map((s) => <Pill key={s} label={s} bg="#F0EDE8" color="#444441" />)}
-                    {(report.countries ?? []).map((c) => <Pill key={c} label={c} bg="#E6F1FB" color="#0C447C" />)}
-                  </div>
-                  <span style={{ fontSize: 11, color: "#B0ADA8", whiteSpace: "nowrap" }}>{timeAgo(report.run_at)}</span>
+          {/* Articles tab */}
+          {viewTab === "articles" && (
+            <>
+              {running && (
+                <div style={{ textAlign: "center", padding: "64px 0", color: "#B0ADA8" }}>
+                  <div style={{ fontSize: 32, marginBottom: 12 }}>🔍</div>
+                  <p style={{ fontSize: 16, fontWeight: 500, color: "#111110", marginBottom: 4 }}>{t("mi.searching_web")}</p>
+                  <p style={{ fontSize: 13 }}>This may take 30–60 seconds</p>
                 </div>
-                {report && (
-                  <div style={{ fontSize: 12, color: '#B0ADA8', marginBottom: 8 }}>
-                    {report.params?.segments?.join(' · ')} · {report.params?.countries?.join(', ')} · {TIMEFRAMES.find(tf => tf.value === report.params?.timeframe)?.label}
-                  </div>
-                )}
-                <p style={{ fontSize: 14, color: "#3A3838", lineHeight: 1.6 }}>{report.summary ?? report.analysis?.summary}</p>
-                <div style={{ display: "flex", gap: 20, marginTop: 12 }}>
-                  <span style={{ fontSize: 12, color: "#8A8A8A" }}>
-                    <span style={{ fontFamily: "DM Mono, monospace", fontWeight: 600, color: "#111110" }}>{articles.length}</span> {t("mi.articles_found")}
-                  </span>
-                  <span style={{ fontSize: 12, color: "#8A8A8A" }}>
-                    <span style={{ fontFamily: "DM Mono, monospace", fontWeight: 600, color: "#111110" }}>{report.trends?.length ?? 0}</span> {t("mi.trends_found")}
-                  </span>
-                </div>
-              </div>
-
-              {/* Highlighted */}
-              <HighlightedSection items={report.highlighted} />
-
-              {/* Feed tabs */}
-              <div style={{ display: "flex", gap: 0, borderBottom: "1px solid #E8E5E0", marginBottom: 20 }}>
-                {FEED_TABS.map((tab) => (
-                  <button
-                    key={tab}
-                    onClick={() => setActiveTab(tab)}
-                    style={{
-                      padding: "8px 14px",
-                      fontSize: 12,
-                      fontFamily: "DM Sans, sans-serif",
-                      background: "none",
-                      border: "none",
-                      borderBottom: activeTab === tab ? "2px solid #C9A84C" : "2px solid transparent",
-                      color: activeTab === tab ? "#111110" : "#8A8A8A",
-                      cursor: "pointer",
-                      whiteSpace: "nowrap",
-                    }}
-                  >
-                    {tabLabel(tab)}
-                  </button>
-                ))}
-              </div>
-
-              {/* Article feed */}
-              {filteredArticles.length === 0 ? (
-                <p className="font-sans text-sm text-we-gray py-6 text-center">No articles in this category.</p>
-              ) : (
-                filteredArticles.map((article) => (
-                  <ArticleCard key={article.id} article={article} onBookmark={handleBookmark} />
-                ))
               )}
 
-              {/* Trends */}
-              <div style={{ marginTop: 32 }}>
-                <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray mb-4">Tendências identificadas</p>
-                <TrendsSection trends={report.trends} />
-              </div>
-
-              {/* Competitor activity */}
-              <div style={{ marginTop: 32 }}>
-                <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray mb-4">{t("mi.competitor_activity")}</p>
-                <CompetitorTable activity={report.competitor_activity} />
-              </div>
-
-              {/* Search history */}
-              {history.length > 0 && (
-                <div style={{ marginTop: 32 }}>
-                  <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray mb-4">{t("mi.search_history")}</p>
-                  <SearchHistory history={history} />
+              {!running && !report && (
+                <div style={{ textAlign: "center", padding: "80px 0", color: "#B0ADA8" }}>
+                  <TrendingUp size={40} style={{ color: "#D0C5B2", margin: "0 auto 16px" }} />
+                  <p style={{ fontSize: 15, color: "#6B6868", maxWidth: 340, margin: "0 auto" }}>{t("mi.no_report_yet")}</p>
                 </div>
+              )}
+
+              {!running && report && (
+                <div>
+                  <div style={{ background: "#FFFFFF", border: "1px solid #E8E5E0", borderRadius: 8, padding: "20px 24px", marginBottom: 20 }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 12 }}>
+                      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                        {(report.segments ?? []).map((s) => <Pill key={s} label={s} bg="#F0EDE8" color="#444441" />)}
+                        {(report.countries ?? []).map((c) => <Pill key={c} label={c} bg="#E6F1FB" color="#0C447C" />)}
+                      </div>
+                      <span style={{ fontSize: 11, color: "#B0ADA8", whiteSpace: "nowrap" }}>{timeAgo(report.run_at)}</span>
+                    </div>
+                    <div style={{ fontSize: 12, color: '#B0ADA8', marginBottom: 8 }}>
+                      {report.params?.segments?.join(' · ')} · {report.params?.countries?.join(', ')} · {TIMEFRAMES.find(tf => tf.value === report.params?.timeframe)?.label}
+                    </div>
+                    <p style={{ fontSize: 14, color: "#3A3838", lineHeight: 1.6 }}>{report.summary ?? report.analysis?.summary}</p>
+                    <div style={{ display: "flex", gap: 20, marginTop: 12 }}>
+                      <span style={{ fontSize: 12, color: "#8A8A8A" }}>
+                        <span style={{ fontFamily: "DM Mono, monospace", fontWeight: 600, color: "#111110" }}>{articles.length}</span> {t("mi.articles_found")}
+                      </span>
+                      <span style={{ fontSize: 12, color: "#8A8A8A" }}>
+                        <span style={{ fontFamily: "DM Mono, monospace", fontWeight: 600, color: "#111110" }}>{report.trends?.length ?? 0}</span> {t("mi.trends_found")}
+                      </span>
+                    </div>
+                    {report && (
+                      <div style={{ marginTop: 12 }}>
+                        <button
+                          onClick={generateMiReport}
+                          disabled={generatingReport}
+                          style={{ padding: "6px 14px", background: "#C9A84C", color: "#111110", border: "none", borderRadius: 4, fontFamily: "DM Sans, sans-serif", fontSize: 11, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", cursor: "pointer" }}
+                        >
+                          {generatingReport ? "Gerando..." : "Gerar Relatório"}
+                        </button>
+                      </div>
+                    )}
+                  </div>
+
+                  <HighlightedSection items={report.highlighted} />
+
+                  <div style={{ display: "flex", gap: 0, borderBottom: "1px solid #E8E5E0", marginBottom: 20 }}>
+                    {FEED_TABS.map((tab) => (
+                      <button
+                        key={tab}
+                        onClick={() => setActiveTab(tab)}
+                        style={{
+                          padding: "8px 14px",
+                          fontSize: 12,
+                          fontFamily: "DM Sans, sans-serif",
+                          background: "none",
+                          border: "none",
+                          borderBottom: activeTab === tab ? "2px solid #C9A84C" : "2px solid transparent",
+                          color: activeTab === tab ? "#111110" : "#8A8A8A",
+                          cursor: "pointer",
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        {tabLabel(tab)}
+                      </button>
+                    ))}
+                  </div>
+
+                  {filteredArticles.length === 0 ? (
+                    <p className="font-sans text-sm text-we-gray py-6 text-center">No articles in this category.</p>
+                  ) : (
+                    filteredArticles.map((article) => (
+                      <ArticleCard key={article.id} article={article} onBookmark={handleBookmark} />
+                    ))
+                  )}
+
+                  {history.length > 0 && (
+                    <div style={{ marginTop: 32 }}>
+                      <p className="font-sans text-2xs uppercase tracking-widest text-we-mid-gray mb-4">{t("mi.search_history")}</p>
+                      <SearchHistory history={history} />
+                    </div>
+                  )}
+                </div>
+              )}
+            </>
+          )}
+
+          {/* Trends tab */}
+          {viewTab === "trends" && (
+            <div>
+              {!report ? (
+                <p className="font-sans text-sm text-we-gray py-6 text-center">{t("mi.no_report_yet")}</p>
+              ) : (
+                <TrendsSection trends={report.trends} />
+              )}
+            </div>
+          )}
+
+          {/* Competitors tab */}
+          {viewTab === "competitors" && (
+            <div>
+              {!report ? (
+                <p className="font-sans text-sm text-we-gray py-6 text-center">{t("mi.no_report_yet")}</p>
+              ) : (
+                <CompetitorTable activity={report.competitor_activity} />
               )}
             </div>
           )}

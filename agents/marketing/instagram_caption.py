@@ -80,6 +80,14 @@ def _log(status, summary):
         })
 
 
+def _load_json(filename):
+    path = os.path.join(REPORTS_DIR, filename)
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding='utf-8') as f:
+        return json.load(f)
+
+
 def run(params=None):
     """Generate Instagram caption for approval queue."""
     params = params or {}
@@ -89,6 +97,11 @@ def run(params=None):
     brief = params.get('brief', '')
 
     sku = SKU_MAP.get(sku_id, SKU_MAP['WE-001'])
+
+    mi_report = _load_json('mi_report_latest.json')
+    mi_context = ''
+    if mi_report and mi_report.get('content_inspiration'):
+        mi_context = f"\nMarket intelligence brief (use as creative direction): {mi_report['content_inspiration']}"
 
     try:
         client = anthropic.Anthropic()
@@ -112,7 +125,7 @@ Format guidance: {FORMAT_GUIDANCE.get(format_, '')}
 Objective: {objective}
 Objective guidance: {OBJECTIVE_GUIDANCE.get(objective, '')}
 
-Additional brief: {brief if brief else 'None'}
+Additional brief: {brief if brief else 'None'}{mi_context}
 
 Generate ONE Instagram caption following all guidelines above.
 The caption must feel editorial, not commercial.

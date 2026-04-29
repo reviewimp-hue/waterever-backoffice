@@ -120,6 +120,26 @@ def get_history():
     return jsonify({"status": "ok", "history": data or []})
 
 
+@mi_bp.route('/market-intelligence/generate-report', methods=['POST'])
+def generate_report():
+    """Generate strategic MI report from latest market intelligence articles."""
+    from agents.marketing.mi_report import run
+    try:
+        result = run()
+        return jsonify({'status': 'ok', 'result': result})
+    except Exception as e:
+        return jsonify({'status': 'error', 'reason': str(e)}), 500
+
+
+@mi_bp.route('/market-intelligence/report', methods=['GET'])
+def get_report():
+    """Return latest MI report."""
+    data = _load_json(os.path.join(REPORTS_DIR, 'mi_report_latest.json'))
+    if not data:
+        return jsonify({'status': 'error', 'reason': 'No report yet. Generate one first.'}), 404
+    return jsonify({'status': 'ok', 'data': data})
+
+
 @mi_bp.route('/market-intelligence/articles/<article_id>/bookmark', methods=['PATCH'])
 def bookmark_article(article_id):
     """Bookmark or unbookmark an article."""

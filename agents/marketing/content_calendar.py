@@ -53,6 +53,7 @@ def _log(status, summary):
 def run(params=None):
     """Generate weekly content calendar."""
     revenue_data = _load_json('revenue_latest.json')
+    mi_report = _load_json('mi_report_latest.json')
 
     today = date.today()
     days_until_monday = (7 - today.weekday()) % 7 or 7
@@ -63,6 +64,15 @@ def run(params=None):
     worst_sku = revenue_data.get('worst_sku', {})
     insights = revenue_data.get('insights', [])
 
+    mi_context = ''
+    if mi_report and mi_report.get('content_inspiration'):
+        inspiration = mi_report['content_inspiration']
+        top_recs = mi_report.get('action_recommendations', [])[:3]
+        recs_text = '; '.join(r['action'] for r in top_recs) if top_recs else ''
+        mi_context = f"\nMarket intelligence context (use as creative direction):\n{inspiration}"
+        if recs_text:
+            mi_context += f"\nTop recommendations from market analysis: {recs_text}"
+
     try:
         client = anthropic.Anthropic()
 
@@ -71,7 +81,7 @@ You are the marketing agent for Water Ever — quiet luxury hydration brand.
 Slogan: "Hydration with intention"
 SKUs: WE-001 Noir Citrus, WE-002 Pure Mineral, WE-003 Soft Bergamot
 
-Week: {week_start.isoformat()} to {week_end.isoformat()}
+Week: {week_start.isoformat()} to {week_end.isoformat()}{mi_context}
 Focus SKU this week: {worst_sku.get('sku_name', 'Soft Bergamot')} (needs more visibility)
 Top performer: {best_sku.get('sku_name', 'Noir Citrus')}
 
