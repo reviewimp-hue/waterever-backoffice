@@ -20,8 +20,7 @@ Output: structured news feed with articles, trends, competitor insights.
 import os, csv, json, uuid, re, time
 import anthropic
 from datetime import datetime, timezone
-from dotenv import load_dotenv
-load_dotenv()
+from tools.logger import log_agent_run
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), '..', '..', 'data')
 REPORTS_DIR = os.path.join(DATA_DIR, 'reports')
@@ -33,25 +32,6 @@ def _load_config() -> dict:
         return {"segments": [], "countries": [], "competitors": []}
     with open(CONFIG_PATH) as f:
         return json.load(f)
-
-
-def _log(status, summary):
-    log_path = os.path.join(REPORTS_DIR, 'agent_log.csv')
-    os.makedirs(REPORTS_DIR, exist_ok=True)
-    file_exists = os.path.exists(log_path)
-    with open(log_path, 'a', newline='', encoding='utf-8') as f:
-        writer = csv.DictWriter(f, fieldnames=[
-            'timestamp', 'agent', 'department', 'status', 'summary'
-        ])
-        if not file_exists:
-            writer.writeheader()
-        writer.writerow({
-            'timestamp': datetime.now(timezone.utc).isoformat(),
-            'agent': 'market_intelligence',
-            'department': 'marketing',
-            'status': status,
-            'summary': summary
-        })
 
 
 def _build_search_queries(
@@ -496,7 +476,7 @@ def run(params=None) -> dict:
     with open(history_path, 'w', encoding='utf-8') as f:
         json.dump(history, f, indent=2, ensure_ascii=False)
 
-    _log(output['status'], output['summary'])
+    log_agent_run("market_intelligence", "marketing", output['status'], output['summary'])
     return output
 
 

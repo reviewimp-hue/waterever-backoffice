@@ -8,14 +8,13 @@ Description: Project cash flow for the next 30/60/90 days using revenue trend,
 """
 
 import os
-from dotenv import load_dotenv
-load_dotenv()
 
 import csv
 import json
 import sys
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
+from tools.logger import log_agent_run
 
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
@@ -53,25 +52,6 @@ def _load_json(path: Path) -> dict:
         return {}
     with open(path, encoding="utf-8") as f:
         return json.load(f)
-
-
-def _log(status: str, output: dict) -> None:
-    log_path = REPORTS_DIR / "agent_log.csv"
-    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
-    file_exists = log_path.exists()
-    with open(log_path, "a", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=[
-            "timestamp", "agent", "department", "status", "summary"
-        ])
-        if not file_exists:
-            writer.writeheader()
-        writer.writerow({
-            "timestamp": datetime.now(timezone.utc).isoformat(),
-            "agent": "cashflow_projection",
-            "department": "finance",
-            "status": status,
-            "summary": output.get("summary", ""),
-        })
 
 
 def run(params: dict = None) -> dict:
@@ -156,7 +136,7 @@ def run(params: dict = None) -> dict:
     with open(REPORTS_DIR / "cashflow_latest.json", "w", encoding="utf-8") as f:
         json.dump(output, f, indent=2, ensure_ascii=False)
 
-    _log(output["status"], output)
+    log_agent_run("cashflow_projection", "finance", output["status"], output.get("summary", ""))
     return output
 
 

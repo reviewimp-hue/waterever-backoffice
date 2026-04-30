@@ -21,8 +21,7 @@ Input params:
 import os, csv, json, uuid
 import anthropic
 from datetime import datetime, timezone
-from dotenv import load_dotenv
-load_dotenv()
+from tools.logger import log_agent_run
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), '..', '..', 'data')
 REPORTS_DIR = os.path.join(DATA_DIR, 'reports')
@@ -32,25 +31,6 @@ SKU_MAP = {
     "WE-002": {"name": "Pure Mineral", "vibe": "minimalist, pure, effortless routine"},
     "WE-003": {"name": "Soft Bergamot", "vibe": "luxury, sensorial, elevated self-care"}
 }
-
-
-def _log(status, summary):
-    log_path = os.path.join(REPORTS_DIR, 'agent_log.csv')
-    os.makedirs(REPORTS_DIR, exist_ok=True)
-    file_exists = os.path.exists(log_path)
-    with open(log_path, 'a', newline='', encoding='utf-8') as f:
-        writer = csv.DictWriter(f, fieldnames=[
-            'timestamp', 'agent', 'department', 'status', 'summary'
-        ])
-        if not file_exists:
-            writer.writeheader()
-        writer.writerow({
-            'timestamp': datetime.now(timezone.utc).isoformat(),
-            'agent': 'tiktok_script',
-            'department': 'marketing',
-            'status': status,
-            'summary': summary
-        })
 
 
 def _load_json(filename):
@@ -204,7 +184,7 @@ Return ONLY valid JSON:
         "summary": f"TikTok script generated for {sku_id} {duration}s — pending approval."
     }
 
-    _log("ok", output['summary'])
+    log_agent_run("tiktok_script", "marketing", "ok", output['summary'])
     return output
 
 

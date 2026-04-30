@@ -5,7 +5,10 @@ Runs on port 5000.
 
 import os
 
+from dotenv import load_dotenv
 from flask import Flask
+
+load_dotenv()
 from flask_cors import CORS
 
 from api.routes.crm import crm_bp
@@ -19,9 +22,13 @@ from api.routes.supply_chain_agents import sc_agents_bp
 from api.routes.whatsapp import whatsapp_bp
 from api.routes.marketing_agents import marketing_bp
 from api.routes.market_intelligence import mi_bp
+from api.routes.auth import auth_bp
 
 app = Flask(__name__)
-app.secret_key = os.environ.get("FLASK_SECRET_KEY", "dev-secret-change-in-production")
+_secret = os.environ.get("FLASK_SECRET_KEY")
+if not _secret:
+    raise RuntimeError("FLASK_SECRET_KEY env var is required")
+app.secret_key = _secret
 
 CORS(app)
 
@@ -39,6 +46,7 @@ app.register_blueprint(sc_agents_bp, url_prefix="/api")
 app.register_blueprint(whatsapp_bp, url_prefix="/api")
 app.register_blueprint(marketing_bp, url_prefix="/api")
 app.register_blueprint(mi_bp, url_prefix="/api")
+app.register_blueprint(auth_bp, url_prefix="/api/auth")
 
 
 # ---------------------------------------------------------------------------

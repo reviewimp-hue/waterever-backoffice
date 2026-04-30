@@ -12,8 +12,7 @@ import os, csv, json, re
 import anthropic
 from collections import Counter
 from datetime import datetime, timezone
-from dotenv import load_dotenv
-load_dotenv()
+from tools.logger import log_agent_run
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), '..', '..', 'data')
 REPORTS_DIR = os.path.join(DATA_DIR, 'reports')
@@ -31,25 +30,6 @@ STOPWORDS = {
     'de', 'da', 'do', 'em', 'no', 'na', 'os', 'as', 'um', 'uma', 'com',
     'por', 'para', 'que', 'se', 'ao', 'dos', 'das',
 }
-
-
-def _log(status, summary):
-    log_path = os.path.join(REPORTS_DIR, 'agent_log.csv')
-    os.makedirs(REPORTS_DIR, exist_ok=True)
-    file_exists = os.path.exists(log_path)
-    with open(log_path, 'a', newline='', encoding='utf-8') as f:
-        writer = csv.DictWriter(f, fieldnames=[
-            'timestamp', 'agent', 'department', 'status', 'summary'
-        ])
-        if not file_exists:
-            writer.writeheader()
-        writer.writerow({
-            'timestamp': datetime.now(timezone.utc).isoformat(),
-            'agent': 'mi_report',
-            'department': 'marketing',
-            'status': status,
-            'summary': summary,
-        })
 
 
 def _load_json(filename):
@@ -231,7 +211,7 @@ def run(params=None) -> dict:
             'status': 'warning',
             'summary': 'No market intelligence data found. Run a search first.',
         }
-        _log('warning', output['summary'])
+        log_agent_run("mi_report", "marketing", 'warning', output['summary'])
         return output
 
     articles = mi_data.get('articles', [])
@@ -248,7 +228,7 @@ def run(params=None) -> dict:
             'status': 'warning',
             'summary': 'No articles in latest MI report to analyze.',
         }
-        _log('warning', output['summary'])
+        log_agent_run("mi_report", "marketing", 'warning', output['summary'])
         return output
 
     print(f'[mi_report] Analyzing {len(articles)} articles...')
@@ -276,7 +256,7 @@ def run(params=None) -> dict:
         json.dump(output, f, indent=2, ensure_ascii=False)
 
     print(f'[mi_report] Done. {output["summary"]}')
-    _log('ok', output['summary'])
+    log_agent_run("mi_report", "marketing", 'ok', output['summary'])
     return output
 
 

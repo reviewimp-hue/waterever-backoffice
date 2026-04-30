@@ -8,8 +8,6 @@ Description: Calculate weighted average COGS per SKU across active batches,
 """
 
 import os
-from dotenv import load_dotenv
-load_dotenv()
 
 import csv
 import json
@@ -17,6 +15,7 @@ import math
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from tools.logger import log_agent_run
 
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
@@ -35,25 +34,6 @@ def _load_csv(filename: str) -> list[dict]:
         return []
     with open(path, newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
-
-
-def _log(status: str, output: dict) -> None:
-    log_path = REPORTS_DIR / "agent_log.csv"
-    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
-    file_exists = log_path.exists()
-    with open(log_path, "a", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=[
-            "timestamp", "agent", "department", "status", "summary"
-        ])
-        if not file_exists:
-            writer.writeheader()
-        writer.writerow({
-            "timestamp": datetime.now(timezone.utc).isoformat(),
-            "agent": "cogs_tracker",
-            "department": "finance",
-            "status": status,
-            "summary": output.get("summary", ""),
-        })
 
 
 def run(params: dict = None) -> dict:
@@ -212,7 +192,7 @@ def run(params: dict = None) -> dict:
     with open(REPORTS_DIR / "cogs_latest.json", "w", encoding="utf-8") as f:
         json.dump(output, f, indent=2, ensure_ascii=False)
 
-    _log(output["status"], output)
+    log_agent_run("cogs_tracker", "finance", output["status"], output.get("summary", ""))
     return output
 
 

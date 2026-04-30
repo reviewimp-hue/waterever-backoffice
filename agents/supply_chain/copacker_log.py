@@ -14,8 +14,7 @@ SOP:
 
 import os, csv, json
 from datetime import datetime, timezone
-from dotenv import load_dotenv
-load_dotenv()
+from tools.logger import log_agent_run
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), '..', '..', 'data')
 REPORTS_DIR = os.path.join(DATA_DIR, 'reports')
@@ -30,25 +29,6 @@ def _load_csv(filename):
         return []
     with open(path, newline='', encoding='utf-8') as f:
         return list(csv.DictReader(f))
-
-
-def _log(status, summary):
-    log_path = os.path.join(REPORTS_DIR, 'agent_log.csv')
-    os.makedirs(REPORTS_DIR, exist_ok=True)
-    file_exists = os.path.exists(log_path)
-    with open(log_path, 'a', newline='', encoding='utf-8') as f:
-        writer = csv.DictWriter(f, fieldnames=[
-            'timestamp', 'agent', 'department', 'status', 'summary'
-        ])
-        if not file_exists:
-            writer.writeheader()
-        writer.writerow({
-            'timestamp': datetime.now(timezone.utc).isoformat(),
-            'agent': 'copacker_log',
-            'department': 'supply_chain',
-            'status': status,
-            'summary': summary
-        })
 
 
 def run(params=None):
@@ -147,7 +127,7 @@ def run(params=None):
     with open(os.path.join(REPORTS_DIR, 'copacker_latest.json'), 'w') as f:
         json.dump(output, f, indent=2)
 
-    _log(output['status'], output['summary'])
+    log_agent_run("copacker_log", "supply_chain", output['status'], output['summary'])
     return output
 
 

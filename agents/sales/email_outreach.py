@@ -31,11 +31,10 @@ import time
 import sys
 import anthropic
 from datetime import datetime, timezone, timedelta
+from tools.logger import log_agent_run
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..'))
 
-from dotenv import load_dotenv
-load_dotenv()
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), '..', '..', 'data')
 REPORTS_DIR = os.path.join(DATA_DIR, 'reports')
@@ -152,25 +151,6 @@ def _generate_email(lead: dict) -> dict | None:
         return None
 
 
-def _log(status: str, output: dict):
-    log_path = os.path.join(REPORTS_DIR, 'agent_log.csv')
-    os.makedirs(REPORTS_DIR, exist_ok=True)
-    file_exists = os.path.exists(log_path)
-    with open(log_path, 'a', newline='', encoding='utf-8') as f:
-        writer = csv.DictWriter(f, fieldnames=[
-            'timestamp', 'agent', 'department', 'status', 'summary'
-        ])
-        if not file_exists:
-            writer.writeheader()
-        writer.writerow({
-            'timestamp': datetime.now(timezone.utc).isoformat(),
-            'agent': 'email_outreach',
-            'department': 'sales',
-            'status': status,
-            'summary': output.get('summary', '')
-        })
-
-
 def run(params=None):
     """Send personalized cold emails to B2B leads."""
     from tools.send_email import send_email
@@ -254,7 +234,7 @@ def run(params=None):
     with open(os.path.join(REPORTS_DIR, 'email_outreach_latest.json'), 'w') as f:
         json.dump(output, f, indent=2)
 
-    _log(output['status'], output)
+    log_agent_run("email_outreach", "sales", output['status'], output.get("summary", ""))
     return output
 
 

@@ -22,8 +22,7 @@ Input params:
 import os, csv, json, uuid
 import anthropic
 from datetime import datetime, timezone
-from dotenv import load_dotenv
-load_dotenv()
+from tools.logger import log_agent_run
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), '..', '..', 'data')
 REPORTS_DIR = os.path.join(DATA_DIR, 'reports')
@@ -59,25 +58,6 @@ FORMAT_GUIDANCE = {
     "story": "Ultra short. 1-2 sentences max. Direct and visual.",
     "carousel": "Each slide has a line. Build a narrative across slides. Caption introduces the story."
 }
-
-
-def _log(status, summary):
-    log_path = os.path.join(REPORTS_DIR, 'agent_log.csv')
-    os.makedirs(REPORTS_DIR, exist_ok=True)
-    file_exists = os.path.exists(log_path)
-    with open(log_path, 'a', newline='', encoding='utf-8') as f:
-        writer = csv.DictWriter(f, fieldnames=[
-            'timestamp', 'agent', 'department', 'status', 'summary'
-        ])
-        if not file_exists:
-            writer.writeheader()
-        writer.writerow({
-            'timestamp': datetime.now(timezone.utc).isoformat(),
-            'agent': 'instagram_caption',
-            'department': 'marketing',
-            'status': status,
-            'summary': summary
-        })
 
 
 def _load_json(filename):
@@ -228,7 +208,7 @@ Return ONLY valid JSON:
         "summary": f"Caption generated for {sku_id} {format_} ({objective}) — pending approval."
     }
 
-    _log("ok", output['summary'])
+    log_agent_run("instagram_caption", "marketing", "ok", output['summary'])
     return output
 
 

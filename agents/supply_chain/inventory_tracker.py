@@ -20,8 +20,7 @@ Thresholds (from config/company.yaml or defaults):
 
 import os, csv, json, uuid
 from datetime import datetime, timezone, timedelta
-from dotenv import load_dotenv
-load_dotenv()
+from tools.logger import log_agent_run
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), '..', '..', 'data')
 REPORTS_DIR = os.path.join(DATA_DIR, 'reports')
@@ -47,25 +46,6 @@ def _save_csv(filename, rows, fieldnames):
         writer = csv.DictWriter(f, fieldnames=fieldnames, extrasaction='ignore')
         writer.writeheader()
         writer.writerows(rows)
-
-
-def _log(status, summary):
-    log_path = os.path.join(REPORTS_DIR, 'agent_log.csv')
-    os.makedirs(REPORTS_DIR, exist_ok=True)
-    file_exists = os.path.exists(log_path)
-    with open(log_path, 'a', newline='', encoding='utf-8') as f:
-        writer = csv.DictWriter(f, fieldnames=[
-            'timestamp', 'agent', 'department', 'status', 'summary'
-        ])
-        if not file_exists:
-            writer.writeheader()
-        writer.writerow({
-            'timestamp': datetime.now(timezone.utc).isoformat(),
-            'agent': 'inventory_tracker',
-            'department': 'supply_chain',
-            'status': status,
-            'summary': summary
-        })
 
 
 def _create_draft_po(sku_id, sku_name, qty, unit_cost):
@@ -193,7 +173,7 @@ def run(params=None):
     with open(os.path.join(REPORTS_DIR, 'inventory_latest.json'), 'w') as f:
         json.dump(output, f, indent=2)
 
-    _log(status, output['summary'])
+    log_agent_run("inventory_tracker", "supply_chain", status, output['summary'])
     return output
 
 

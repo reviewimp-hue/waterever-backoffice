@@ -36,3 +36,7 @@ google-search-results==2.4.2
 beautifulsoup4==4.12.3
 lxml==5.3.0
 
+
+# Auth
+bcrypt==4.3.0
+PyJWT==2.10.1

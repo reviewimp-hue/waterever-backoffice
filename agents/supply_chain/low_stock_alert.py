@@ -13,30 +13,10 @@ SOP:
 
 import os, csv, json
 from datetime import datetime, timezone
-from dotenv import load_dotenv
-load_dotenv()
+from tools.logger import log_agent_run
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), '..', '..', 'data')
 REPORTS_DIR = os.path.join(DATA_DIR, 'reports')
-
-
-def _log(status, summary):
-    log_path = os.path.join(REPORTS_DIR, 'agent_log.csv')
-    os.makedirs(REPORTS_DIR, exist_ok=True)
-    file_exists = os.path.exists(log_path)
-    with open(log_path, 'a', newline='', encoding='utf-8') as f:
-        writer = csv.DictWriter(f, fieldnames=[
-            'timestamp', 'agent', 'department', 'status', 'summary'
-        ])
-        if not file_exists:
-            writer.writeheader()
-        writer.writerow({
-            'timestamp': datetime.now(timezone.utc).isoformat(),
-            'agent': 'low_stock_alert',
-            'department': 'supply_chain',
-            'status': status,
-            'summary': summary
-        })
 
 
 def run(params=None):
@@ -61,7 +41,7 @@ def run(params=None):
             "status": "ok",
             "summary": "No stock alerts to send."
         }
-        _log("ok", output['summary'])
+        log_agent_run("low_stock_alert", "supply_chain", "ok", output['summary'])
         return output
 
     alert_lines = []
@@ -109,7 +89,7 @@ def run(params=None):
         "summary": f"Stock alert: {len(alerts)} alerts, {alerts_sent} sent via WhatsApp."
     }
 
-    _log("ok", output['summary'])
+    log_agent_run("low_stock_alert", "supply_chain", "ok", output['summary'])
     return output
 
 

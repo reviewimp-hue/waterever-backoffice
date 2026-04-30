@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "name": "Egidio S.",
+    "role": "Admin / Superuser",
+    "permission": "Superuser",
+    "username": "egidio",
+    "password_hash": "$2b$12$3sbZFjLKM/IyErhH06abMO1yJ/3p/AH5DWHp0MSjGtU.dwtQD3mCu",
+    "active": true
+  },
+  {
+    "id": 2,
+    "name": "Elena Laurent",
+    "role": "Gestora de Supply Chain",
+    "permission": "Editor",
+    "username": "elena",
+    "password_hash": "$2b$12$TuTwOjU5/b4RYNEKNKHtTeikuNPfGvWPiLCzBK/OLSvO5VUJThjo6",
+    "active": true
+  },
+  {
+    "id": 3,
+    "name": "Marc Biver",
+    "role": "Auditor de Inventário",
+    "permission": "Viewer",
+    "username": "marc",
+    "password_hash": "$2b$12$XKSKDh7GkK6BJKQYDeKes.icQ2uMKI2b3PWw3X9nNaL82ZX5mmfRK",
+    "active": true
+  }
+]
