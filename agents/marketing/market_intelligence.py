@@ -60,11 +60,12 @@ def _build_search_queries(
     custom_segment: str,
     custom_countries: list,
     config: dict
-) -> tuple[list[str], list[str]]:
+) -> tuple[list[dict], list[str]]:
     """
     Build Google News search queries.
-    Returns (segment_queries, competitor_queries) separately so they can
-    be fetched with different article budgets.
+    Returns:
+      - segment_queries: list of dicts {query, gl, hl} — one per keyword/country combo
+      - competitor_queries: list of query strings (no locale override needed)
     """
     segment_keywords = []
     for seg_id in segments:
@@ -74,21 +75,51 @@ def _build_search_queries(
     if custom_segment:
         segment_keywords.append(custom_segment)
 
-    country_labels = []
+    # Build per-country locale map from config
+    country_locale_map = {}
     for code in countries:
         country = next((c for c in config['countries'] if c['code'] == code), None)
         if country:
-            country_labels.append(country['label'])
-    country_labels.extend(custom_countries or [])
+            country_locale_map[code] = {
+                "label": country['label'],
+                "gl": code.lower(),
+                "hl": country.get('language', 'en'),
+            }
+
+    # Fallback locale: use first selected country, or en/us
+    if country_locale_map:
+        first = next(iter(country_locale_map.values()))
+        default_gl = first['gl']
+        default_hl = first['hl']
+    else:
+        default_gl = "us"
+        default_hl = "en"
 
     segment_queries = []
     for keyword in segment_keywords[:3]:
-        segment_queries.append(keyword)
-        if country_labels:
-            segment_queries.append(f"{keyword} {country_labels[0]}")
-    segment_queries = segment_queries[:6]
+        if country_locale_map:
+            for locale in list(country_locale_map.values())[:2]:
+                segment_queries.append({
+                    "query": f"{keyword} {locale['label']}",
+                    "gl": locale['gl'],
+                    "hl": locale['hl'],
+                })
+        else:
+            segment_queries.append({"query": keyword, "gl": default_gl, "hl": default_hl})
+        # Also a generic (non-country-qualified) query in default locale
+        segment_queries.append({"query": keyword, "gl": default_gl, "hl": default_hl})
 
-    # One explicit query per competitor (max 5)
+    # Deduplicate and cap at 8 queries
+    seen_q = set()
+    unique_queries = []
+    for q in segment_queries:
+        key = (q['query'], q['gl'], q['hl'])
+        if key not in seen_q:
+            seen_q.add(key)
+            unique_queries.append(q)
+    segment_queries = unique_queries[:8]
+
+    # One explicit query per competitor (max 5) — always in default locale
     competitor_names = [c['name'] for c in config.get('competitors', [])]
     competitor_queries = competitor_names[:5]
 
@@ -105,12 +136,15 @@ TIMEFRAME_MAP = {
 
 
 def _fetch_news_serpapi(
-    queries: list[str],
+    queries: list,
     max_per_query: int = 4,
-    timeframe: str = "7d"
+    timeframe: str = "7d",
+    default_gl: str = "us",
+    default_hl: str = "en",
 ) -> list[dict]:
     """
     Fetch news articles from Google News via SerpAPI.
+    queries: list of str OR list of dicts {query, gl, hl}
     timeframe: "24h" | "7d" | "30d" | "90d" | "1y"
     """
     from serpapi import GoogleSearch
@@ -124,17 +158,26 @@ def _fetch_news_serpapi(
     all_articles = []
     seen_urls = set()
 
-    for query in queries:
-        print(f"[market_intelligence] Searching ({timeframe}): {query}")
+    for q in queries:
+        if isinstance(q, dict):
+            query_str = q['query']
+            gl = q.get('gl', default_gl)
+            hl = q.get('hl', default_hl)
+        else:
+            query_str = q
+            gl = default_gl
+            hl = default_hl
+
+        print(f"[market_intelligence] Searching ({timeframe}, gl={gl}, hl={hl}): {query_str}")
 
         try:
             params = {
                 "engine": "google_news",
-                "q": query,
+                "q": query_str,
                 "api_key": api_key,
                 "num": max_per_query,
-                "gl": "us",
-                "hl": "en",
+                "gl": gl,
+                "hl": hl,
                 "tbs": tbs_value
             }
 
@@ -175,7 +218,7 @@ def _fetch_news_serpapi(
                     "date_display": date_display,
                     "snippet": item.get("snippet", item.get("title", "")),
                     "thumbnail": item.get("thumbnail", ""),
-                    "query": query
+                    "query": query_str
                 })
 
                 # Also check nested stories
@@ -196,13 +239,13 @@ def _fetch_news_serpapi(
                         "date_display": story.get("date", date_display),
                         "snippet": story.get("snippet", story.get("title", "")),
                         "thumbnail": story.get("thumbnail", ""),
-                        "query": query
+                        "query": query_str
                     })
 
             time.sleep(0.5)
 
         except Exception as e:
-            print(f"[market_intelligence] SerpAPI error for '{query}': {e}")
+            print(f"[market_intelligence] SerpAPI error for '{query_str}': {e}")
             continue
 
     print(f"[market_intelligence] Fetched {len(all_articles)} raw articles")
@@ -412,8 +455,13 @@ def run(params=None) -> dict:
         print(f"[market_intelligence] {len(segment_queries)} segment queries, {len(competitor_queries)} competitor queries")
 
         # Step 2: Fetch articles — segment budget + competitor budget (2 articles each)
-        segment_budget = max(1, max_articles // len(segment_queries)) if segment_queries else 1
+        segment_budget = max(2, max_articles // len(segment_queries)) if segment_queries else 2
         raw_articles = _fetch_news_serpapi(segment_queries, max_per_query=segment_budget, timeframe=timeframe)
+
+        # Hard limit: cap segment articles to max_articles before adding competitors
+        if len(raw_articles) > max_articles:
+            print(f"[market_intelligence] Trimming {len(raw_articles)} raw articles to max_articles={max_articles}")
+            raw_articles = raw_articles[:max_articles]
 
         if competitor_queries:
             print(f"[market_intelligence] Searching competitors: {competitor_queries}")
@@ -422,6 +470,8 @@ def run(params=None) -> dict:
             for a in competitor_articles:
                 a['_competitor_search'] = True
             raw_articles = raw_articles + competitor_articles
+
+        print(f"[market_intelligence] Total raw articles to analyze: {len(raw_articles)} (segment cap: {max_articles})")
 
         if not raw_articles:
             print(f"[market_intelligence] No articles fetched")
