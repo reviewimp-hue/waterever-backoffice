@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import { useParams, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Plus, Download, Filter, Camera, MessageCircle, Check, X } from "lucide-react";
 import Badge from "../components/ui/Badge";
@@ -476,7 +477,8 @@ const TABS = [
 
 export default function Marketing() {
   const { t } = useTranslation();
-  const [activeTab, setActiveTab] = useState("overview");
+  const { tab: activeTab = "overview" } = useParams();
+  const navigate = useNavigate();
   const [running, setRunning] = useState(false);
   const [toast, setToast] = useState(null);
   const [calendarData, setCalendarData] = useState(null);
@@ -559,7 +561,7 @@ export default function Marketing() {
         {TABS.map((tab) => (
           <button
             key={tab.id}
-            onClick={() => setActiveTab(tab.id)}
+            onClick={() => navigate(`/marketing/${tab.id}`)}
             className={`font-sans text-sm px-6 pb-3 tracking-wide transition-colors relative ${
               activeTab === tab.id
                 ? "text-we-black border-b-2 border-we-gold"
