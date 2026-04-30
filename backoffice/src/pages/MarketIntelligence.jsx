@@ -457,6 +457,20 @@ function SearchPanel({ config, selectedSegments, setSelectedSegments, selectedCo
             </button>
           ))}
         </div>
+        {timeframe === '24h' && (
+          <div style={{
+            marginTop: '8px',
+            padding: '8px 10px',
+            background: '#FFF8E7',
+            border: '1px solid #F0D080',
+            borderRadius: '4px',
+            fontSize: '11px',
+            color: '#7A6020',
+            lineHeight: '1.4'
+          }}>
+            ⚠️ {t('mi.timeframe_24h_warning')}
+          </div>
+        )}
       </div>
 
       <button

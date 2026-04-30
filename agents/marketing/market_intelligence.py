@@ -40,8 +40,11 @@ def _build_search_queries(
     custom_segment: str,
     custom_countries: list,
     config: dict
-) -> list[str]:
-    """Build Google News search queries from selected segments and countries."""
+) -> list[dict]:
+    """
+    Build Google News search queries from selected segments and countries.
+    Returns list of dicts {query, gl, hl} so each call uses the correct locale.
+    """
     segment_keywords = []
     for seg_id in segments:
         seg = next((s for s in config['segments'] if s['id'] == seg_id), None)
@@ -50,20 +53,46 @@ def _build_search_queries(
     if custom_segment:
         segment_keywords.append(custom_segment)
 
-    country_labels = []
+    # Build per-country locale map from config
+    country_locale_map = {}
     for code in countries:
         country = next((c for c in config['countries'] if c['code'] == code), None)
         if country:
-            country_labels.append(country['label'])
-    country_labels.extend(custom_countries or [])
+            country_locale_map[code] = {
+                "label": country['label'],
+                "gl": code.lower(),
+                "hl": country.get('language', 'en'),
+            }
+
+    # Fallback locale: first selected country, or en/us
+    if country_locale_map:
+        first = next(iter(country_locale_map.values()))
+        default_gl, default_hl = first['gl'], first['hl']
+    else:
+        default_gl, default_hl = "us", "en"
 
     queries = []
     for keyword in segment_keywords[:3]:
-        queries.append(keyword)
-        if country_labels:
-            queries.append(f"{keyword} {country_labels[0]}")
+        if country_locale_map:
+            for locale in list(country_locale_map.values())[:2]:
+                queries.append({
+                    "query": f"{keyword} {locale['label']}",
+                    "gl": locale['gl'],
+                    "hl": locale['hl'],
+                })
+        # Generic (non-country-qualified) query in default locale
+        queries.append({"query": keyword, "gl": default_gl, "hl": default_hl})
 
-    return queries[:6]
+    # Deduplicate and cap at 8 queries
+    seen_q: set = set()
+    unique: list = []
+    for q in queries:
+        key = (q['query'], q['gl'], q['hl'])
+        if key not in seen_q:
+            seen_q.add(key)
+            unique.append(q)
+
+    return unique[:8]
 
 
 TIMEFRAME_MAP = {
@@ -76,12 +105,15 @@ TIMEFRAME_MAP = {
 
 
 def _fetch_news_serpapi(
-    queries: list[str],
+    queries: list,
     max_per_query: int = 4,
-    timeframe: str = "7d"
+    timeframe: str = "7d",
+    default_gl: str = "us",
+    default_hl: str = "en",
 ) -> list[dict]:
     """
     Fetch news articles from Google News via SerpAPI.
+    queries: list of str OR list of dicts {query, gl, hl}
     timeframe: "24h" | "7d" | "30d" | "90d" | "1y"
     """
     from serpapi import GoogleSearch
@@ -95,17 +127,26 @@ def _fetch_news_serpapi(
     all_articles = []
     seen_urls = set()
 
-    for query in queries:
-        print(f"[market_intelligence] Searching ({timeframe}): {query}")
+    for q in queries:
+        if isinstance(q, dict):
+            query_str = q['query']
+            gl = q.get('gl', default_gl)
+            hl = q.get('hl', default_hl)
+        else:
+            query_str = q
+            gl = default_gl
+            hl = default_hl
+
+        print(f"[market_intelligence] Searching ({timeframe}, gl={gl}, hl={hl}): {query_str}")
 
         try:
             params = {
                 "engine": "google_news",
-                "q": query,
+                "q": query_str,
                 "api_key": api_key,
                 "num": max_per_query,
-                "gl": "us",
-                "hl": "en",
+                "gl": gl,
+                "hl": hl,
                 "tbs": tbs_value
             }
 
@@ -146,7 +187,7 @@ def _fetch_news_serpapi(
                     "date_display": date_display,
                     "snippet": item.get("snippet", item.get("title", "")),
                     "thumbnail": item.get("thumbnail", ""),
-                    "query": query
+                    "query": query_str
                 })
 
                 # Also check nested stories
@@ -167,13 +208,13 @@ def _fetch_news_serpapi(
                         "date_display": story.get("date", date_display),
                         "snippet": story.get("snippet", story.get("title", "")),
                         "thumbnail": story.get("thumbnail", ""),
-                        "query": query
+                        "query": query_str
                     })
 
             time.sleep(0.5)
 
         except Exception as e:
-            print(f"[market_intelligence] SerpAPI error for '{query}': {e}")
+            print(f"[market_intelligence] SerpAPI error for '{query_str}': {e}")
             continue
 
     print(f"[market_intelligence] Fetched {len(all_articles)} raw articles")
@@ -381,8 +422,13 @@ def run(params=None) -> dict:
         print(f"[market_intelligence] Running {len(queries)} searches via SerpAPI")
 
         # Step 2: Fetch articles from Google News
-        max_per_query = max(1, max_articles // len(queries)) if queries else 1
+        max_per_query = max(2, max_articles // len(queries)) if queries else 2
         raw_articles = _fetch_news_serpapi(queries, max_per_query=max_per_query, timeframe=timeframe)
+
+        # Hard limit: cap to max_articles before sending to Claude
+        if len(raw_articles) > max_articles:
+            print(f"[market_intelligence] Trimming {len(raw_articles)} → {max_articles} articles")
+            raw_articles = raw_articles[:max_articles]
 
         if not raw_articles:
             print(f"[market_intelligence] No articles fetched")

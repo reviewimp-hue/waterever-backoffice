@@ -627,6 +627,7 @@
     "urgency_low": "Baixa",
     "timeframe": "Período",
     "timeframe_24h": "Últimas 24h",
+    "timeframe_24h_warning": "Resultados para 24h podem ser limitados. O Google News nem sempre indexa notícias recentes imediatamente — se retornar poucos artigos, tente 7 dias.",
     "timeframe_7d": "Últimos 7 dias",
     "timeframe_30d": "Últimos 30 dias",
     "timeframe_90d": "Últimos 90 dias",
