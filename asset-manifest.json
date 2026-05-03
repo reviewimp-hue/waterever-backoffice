@@ -1,0 +1,14 @@
+{
+  "files": {
+    "main.css": "/waterever-backoffice/static/css/main.d977372b.css",
+    "main.js": "/waterever-backoffice/static/js/main.de5a5e72.js",
+    "static/media/logo waterever transp.png": "/waterever-backoffice/static/media/logo waterever transp.e60b02a962ae80674aa6.png",
+    "index.html": "/waterever-backoffice/index.html",
+    "main.d977372b.css.map": "/waterever-backoffice/static/css/main.d977372b.css.map",
+    "main.de5a5e72.js.map": "/waterever-backoffice/static/js/main.de5a5e72.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.d977372b.css",
+    "static/js/main.de5a5e72.js"
+  ]
+}
