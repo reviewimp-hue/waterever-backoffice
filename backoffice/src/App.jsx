@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { HashRouter as BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Layout from "./components/Layout";
 import { RefreshProvider } from "./context/RefreshContext";
 
@@ -23,7 +23,7 @@ import Settings      from "./pages/Settings";
 export default function App() {
   return (
     <RefreshProvider>
-    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+    <BrowserRouter>
       <Layout>
         <Routes>
           <Route path="/"                element={<Navigate to="/dashboard" replace />} />
