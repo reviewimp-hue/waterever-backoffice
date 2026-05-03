@@ -28,16 +28,20 @@ export default function App() {
         <Routes>
           <Route path="/"                element={<Navigate to="/dashboard" replace />} />
           <Route path="/dashboard"       element={<Dashboard />} />
-          <Route path="/finance"         element={<Finance />} />
-          <Route path="/sales"           element={<SalesCRM />} />
+          <Route path="/finance"         element={<Navigate to="/finance/pl" replace />} />
+          <Route path="/finance/:tab"    element={<Finance />} />
+          <Route path="/sales"           element={<Navigate to="/sales/leads" replace />} />
+          <Route path="/sales/:tab"      element={<SalesCRM />} />
           <Route path="/quotes"          element={<Quotes />} />
           <Route path="/crm"             element={<CRM />} />
           <Route path="/leads"           element={<LeadGeneration />} />
           <Route path="/leads/results"   element={<LeadResults />} />
           <Route path="/customers"       element={<Customers />} />
           <Route path="/whatsapp"        element={<WhatsAppInbox />} />
-          <Route path="/marketing"            element={<Marketing />} />
-          <Route path="/market-intelligence" element={<MarketIntelligence />} />
+          <Route path="/marketing"              element={<Navigate to="/marketing/overview" replace />} />
+          <Route path="/marketing/:tab"         element={<Marketing />} />
+          <Route path="/market-intelligence"    element={<Navigate to="/market-intelligence/articles" replace />} />
+          <Route path="/market-intelligence/:tab" element={<MarketIntelligence />} />
           <Route path="/supply-chain"    element={<SupplyChain />} />
           <Route path="/hr"              element={<HR />} />
           <Route path="/settings"        element={<Settings />} />
